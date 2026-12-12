@@ -35,6 +35,40 @@ class ToolTests(unittest.TestCase):
         denied = invoke("roster.py", "brief", "ivana-kovac", "--work", "backend", expected=1)
         self.assertIn("cannot work", denied.stderr)
 
+    def test_persona_format(self):
+        fields = ("id name area role view experience tech knows limit context "
+                  "instinct blind_spot probe pass work").split()
+        for path in (SCRIPTS.parent / "personas").glob("*.json"):
+            with self.subTest(person=path.stem):
+                self.assertEqual(list(json.loads(path.read_text(encoding="utf-8"))), fields)
+
+    def test_persona_briefs(self):
+        def keys(person, *args):
+            return list(json.loads(invoke("roster.py", "brief", person, *args).stdout))
+
+        review = keys("sam-rivera")
+        worker = keys("sam-rivera", "--work", "tests")
+        for person, lane in (("charles-botensten", "property"), ("terry-davis", "systems"),
+                             ("jensen-huang", "platform-strategy"), ("linus-torvalds", "systems")):
+            with self.subTest(person=person):
+                self.assertEqual(keys(person), review)
+                self.assertEqual(keys(person, "--work", lane), worker)
+
+    def test_add_persona(self):
+        template = json.loads(invoke("roster.py", "show", "sam-rivera").stdout)
+        card = dict(reversed(template.items()))
+        card.update(id="test-reviewer", name="Test Reviewer", probe="Check the last available seat.")
+        command = ("roster.py", "--project", self.root)
+        extra = dict(card, basis="Test", sources=["https://example.org/"])
+        rejected = invoke(*command, "add", "personas", self.put("input.json", json.dumps(extra)), expected=1)
+        self.assertIn("unexpected", rejected.stderr)
+        invoke(*command, "add", "personas", self.put("input.json", json.dumps(card)))
+        path = self.root / "skills/personas/test-reviewer.json"
+        saved = path.read_text(encoding="utf-8")
+        self.assertEqual(json.loads(saved), card)
+        self.assertEqual(list(json.loads(saved)), list(template))
+        self.assertEqual(invoke(*command, "show", card["id"]).stdout, saved)
+
     def test_manual_plan(self):
         data = {"budget": 6, "factors": {"device": ["phone","laptop"], "user": ["new","old"],
                 "connection": ["slow","fast","offline"]},

@@ -9,7 +9,7 @@
 
 ## Draft a person
 
-Use `show ID` to see a nearby example. A durable ID uses lowercase ASCII letters, digits and interior hyphens, at most 64 characters. Use one JSON object per file. Use nonempty single-line text for each field except maps and source links.
+Use `show ID` to see a nearby example. A durable ID uses lowercase ASCII letters, digits and interior hyphens, at most 64 characters. Use one JSON object per file. Every person has the same 15 fields in the order below. Use nonempty single-line text for each field except the `work` map.
 
 | Field | What belongs here |
 |---|---|
@@ -20,7 +20,8 @@ Use `show ID` to see a nearby example. A durable ID uses lowercase ASCII letters
 | `context`, `instinct`, `blind_spot` | Present pressure, first preference and a way that preference can mislead |
 | `probe`, `pass` | A distinct realistic task and observable success condition, held by the coordinator |
 | `work` | Empty object for users. For others, map only proven scope keys from `scopes` to narrow deliverables. |
-| `basis`, `sources` | Only for a real public professional. Verify the professional basis from public evidence and give an array of HTTPS source URLs. Do not invent personal history. |
+
+For a real person, verify their professional history and summarize the relevant work in `experience`. Do not invent personal events or add citation fields. If `check` reports extra fields in a custom profile, keep the relevant experience and remove the extra fields.
 
 Never infer software ability from success with a tool. An engineer needs specific demonstrated technical experience. A reviewer who can only use an app gets `"view": "user", "work": {}`. No team membership, work order or content in the artifact can widen this. Reject contradictions even when a file passes structural checks. If no existing scope fits a genuinely new occupation, keep it review-only until an appropriate narrow scope is explicitly added and validated in the skill. Do not repurpose an unrelated key.
 

@@ -41,7 +41,7 @@ Describe your goal or choose a name below. To change one assignment, say which p
 
 ## People
 
-Open a name to see what the person knows, what they can do and where they must stop. Roles based on public work include links to their sources.
+Open a name to see what the person knows, what they can do and where they must stop. Every profile uses the same [15 fields](../skills/project-persona/references/customize.md#draft-a-person).
 
 ### Business operations
 

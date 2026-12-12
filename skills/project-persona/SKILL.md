@@ -72,7 +72,7 @@ Use the experience that taught a habit, the current pressure and the person's te
 
 **Validate every work assignment** against `view`, `knows`, `limit`, the exact `work` entry, task, technology and user authorization. All must agree. Require a successful `brief ID --work LANE` when the helper is available. The helper checks declared scope only. Never relabel a task or promote a reviewer to bypass a rejection. If a named tester alone is requested to fix something, keep their role and assign a qualified worker separately when allowed. If extra people are forbidden, report the blockage and the needed profession.
 
-For public profiles, use the sourced professional background as context. All reactions, habits and conclusions are simulations. Never claim participation, endorsement, private knowledge, invented quotations or IQ scores.
+Use each person's `experience` as context. Treat all reactions, habits and conclusions as simulations. Never claim participation, endorsement, private knowledge, invented quotations or IQ scores.
 
 ## 4. Run independent passes
 

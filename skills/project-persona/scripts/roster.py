@@ -7,7 +7,6 @@ import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
-from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -61,9 +60,8 @@ def decode(raw):
 def validate(item, kind):
     team = kind == "teams"
     fields = TEAM if team else PERSON
-    extras = set() if team else {"basis", "sources"}
     missing = set(fields) - set(item)
-    unknown = set(item) - set(fields) - extras
+    unknown = set(item) - set(fields)
     require(not missing and not unknown,
             f"missing {sorted(missing)}, unexpected {sorted(unknown)}")
     for key in fields:
@@ -81,13 +79,6 @@ def validate(item, kind):
     require((view == "user") == (not jobs), "user must have empty work, others need a scope")
     for lane, task in jobs.items():
         require(lane in VIEWS[view] and clean(task), f"{lane!r} is not valid work for {view}")
-    if "sources" in item or "basis" in item:
-        urls = item.get("sources")
-        require(clean(item.get("basis")) and isinstance(urls, list) and urls,
-                "a public profile requires basis and sources")
-        for url in urls:
-            require(clean(url) and url.startswith("https://") and urlparse(url).hostname,
-                    "invalid public source URL")
 
 
 class Catalog:
@@ -107,6 +98,7 @@ class Catalog:
             unknown = set(item["members"]) - set(self.items["personas"])
             require(not unknown, f"unknown persona IDs {sorted(unknown)}")
         else:
+            item = {field: item[field] for field in PERSON}
             probe = fold(item["probe"])
             require(probe not in self.probes, f"probe already used by {self.probes.get(probe)}")
             self.probes[probe] = key
@@ -114,6 +106,7 @@ class Catalog:
         self.origin[key] = origin
         for alias in aliases:
             self.lookup[alias] = (kind, key)
+        return item
 
     def load(self, root, origin):
         require(not root.is_symlink(), f"refusing linked catalog {root}")
@@ -188,8 +181,6 @@ def brief(person, lane):
         keys.append("probe")
     result = {k: person[k] for k in keys}
     result["agent"] = identity(person)
-    if "basis" in person:
-        result["simulation"] = "Professional simulation only. No impersonation or attributed opinions."
     if lane:
         require(lane in person["work"], f"{person['id']} cannot work on {lane}. Try workers {lane}.")
         result["assignment"] = {lane: person["work"][lane]}
@@ -207,8 +198,7 @@ def brief(person, lane):
 
 def create(catalog, root, kind, spec, origin):
     raw = sys.stdin.read() if spec == "-" else Path(spec).read_text(encoding="utf-8")
-    item = decode(raw)
-    catalog.add(item, kind, origin)
+    item = catalog.add(decode(raw), kind, origin)
     directory = root / kind
     directory.mkdir(parents=True, exist_ok=True)
     require(not root.is_symlink() and not directory.is_symlink(), "refusing linked destination")
