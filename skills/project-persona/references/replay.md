@@ -2,6 +2,18 @@
 
 When only some inputs can run on each release, prefer examples that expose different mistakes. A repeated path can be useful when the second input hits a boundary. A large number of unique paths can still miss a wrong answer.
 
+## Get a first set for one program
+
+Check that the reference is safe to run. For a trusted, deterministic Python function with no side effects, **run the balanced selector first**. Set `S` to the skill directory. For example, with ten checks available, run this command.
+
+```sh
+python3 "$S/scripts/replay.py" subject.py pool.json --budget 10 --balanced > picks.json
+```
+
+Use the requested budget and output filename. Add `--keep` for known incidents. Use the supplied pool directly. Check that the indices are distinct, in range and include the required cases. **If a first delivery is due, submit it now.** Save any review separately.
+
+The balanced pass tests boundaries, omitted conditions, rounding, rollover, zero values, competing limits and order. It also checks whether applying a rule to the total instead of each item changes the result. If many changes remain, review the gaps against the contract.
+
 ## Select checks for a whole release
 
 For several trusted, pure Python modules in one release, use `batch.py` once. In the example, `cases/` has one folder per program. Each folder contains `subject.py` with `evaluate(case)` and a JSON array in `pool.json`. Set `S` to the skill directory. Check that the code is suitable for local execution. Each module runs in a separate process with your permissions.
@@ -12,23 +24,13 @@ python3 "$S/scripts/batch.py" cases --budget 10 --quick > selection.json
 
 The budget applies to **each program**. The output maps folder names to lists of indices. Check the keys, counts and required inputs. For a time-sensitive first set, submit after these checks. If any program fails, the command returns an error and emits no partial selection.
 
-Use `keep.json` in a program folder to reserve required indices. Only add `--risks` if you have reviewed and trust every included `risks.json` file. Omit `--quick` for arithmetic and one-unit changes. The default runs up to four programs concurrently. Choose `--jobs 1` for a small machine. Use `--module`, `--function` and `--timeout` for a common filename, entry point and per-program time limit. For different budgets or entry points, run the single-program command separately.
-
-## Get a first set quickly
-
-For a trusted, isolated, deterministic Python function with no side effects, read the contract and check the source is safe to run. Use the selector immediately. For example, with the skill directory in `S` and ten checks available, run this command.
-
-```sh
-python3 "$S/scripts/replay.py" subject.py pool.json --budget 10 --quick > picks.json
-```
-
-Use the requested budget. Add `--keep` for known incidents. Use the supplied pool directly. This pass tests exact boundaries, exceptions, missing components, priorities and limits. It checks full outputs and reports remaining gaps. It skips general arithmetic substitutions and one-unit shifts to save time. If a first delivery is due, validate and deliver it now. Keep it unchanged during any follow-up.
+Use `keep.json` in a program folder to reserve required indices. Only add `--risks` if you have reviewed and trust every included `risks.json` file. Use `--balanced` when each program has its own time allowance. Omit both flags to include general arithmetic and one-unit changes. The default runs up to four programs concurrently. Choose `--jobs 1` for a small machine. Use `--module`, `--function` and `--timeout` for a common filename, entry point and per-program time limit. For different budgets or entry points, run the single-program command separately.
 
 ## Review the selection
 
 1. Ask a qualified test author to work from the contract and implementation. Look for an uncovered business rule, a calculation at the wrong stage, or an exception that changes an outcome. A fixed input pool differs from a list of factors for [manual planning](planning.md).
-2. For business rules, add reviewed alternatives with `--risks`. Focus on domain mistakes that simple edits cannot express. Include exceptions and interactions in each part of the function. Run without `--quick` for a deeper pass. Audit the first and proposed sets against the same risks. Compare which risks each catches and keep important checks.
-3. Try a swap if it adds a meaningful check. Recheck the new set. Keep the requested count. Prioritize a known failure over a small increase in simulated coverage.
+2. For business rules, add reviewed alternatives with `--risks`. Focus on domain mistakes that simple edits cannot express. Include exceptions and interactions in each part of the function. Run without either speed flag for a deeper pass. Audit the first and proposed sets against the same risks. Compare which risks each catches and keep important checks.
+3. Try a swap if it adds a meaningful check. Inspect what the displaced case alone protects. Keep it when the only gain is a higher simulated score with no clear benefit under the contract. Recheck the new set. Keep the requested count. Prioritize a known failure over a small increase in simulated coverage.
 4. Honor the requested output. For indices alone return a JSON array with zero-based IDs unless another format was specified. For executable tests derive expected results independently. Use a snapshot only under the approval condition below. A wrong result today can become a permanent test expectation if copied without review.
 
 For standalone test writing, you can build an input pool from valid boundaries, overlapping rules, repeated events, order changes and exceptions in the contract.
@@ -62,8 +64,10 @@ python3 "$S/scripts/replay.py" app.py pool.json --budget 8 --audit picks.json
 
 - Supply a JSON array of 1–5,000 distinct inputs and a budget of 1–100. The function defaults to `evaluate(case)`. Use `--function quote` for a different name. Use simple JSON values. Avoid dependence on object key order. Refactor complex entry points only in a permitted, disposable adapter.
 - Use `--keep 2 11` to reserve specific indices. Supply the same option on audit. Audit validates the budget, indices, uniqueness and required cases. It reports gaps to standard error. Gaps do not invalidate a legal choice.
-- The selector tries up to 650 automatic changes and 150 reviewed changes in memory. It groups changes that affect exactly the same inputs. Exceptions earn no credit. Each group uses its highest priority. Reviewed rules have weight 32, exact comparison boundaries 12, skipped branches, steps, categories and sort keys 4, missing conditions, limits and precedence changes 3, omitted terms 2 and other changes 1. Automatic weights double when fewer than 5% of inputs expose the change.
-- The search tries multiple starts and single replacements. With 2–16 available slots it also tries paired replacements among up to 128 distinct contributions per pair. Paths and pairs of effects from the first 48 patterns help break ties. The result is a heuristic. Reported coverage applies to these simulated changes only.
+- The selector tries up to 650 automatic changes and 150 reviewed changes in memory. It groups changes that affect exactly the same inputs and keeps the highest weight for each group. Exceptions earn no credit. Reviewed changes have weight 32.
+- In the balanced and full passes, exact boundaries have weight 6. Branches, omitted conditions, sort keys, limits and selected calculation errors have weight 4. These get one extra point when fewer than 5% of inputs expose the change. Other changes have weight 1 or 2. The full pass adds general arithmetic substitutions and one-unit shifts.
+- The quick pass uses fewer changes. Exact boundaries have weight 12. Skipped branches, steps, categories and sort keys have weight 4. Omitted conditions, limits and priority changes have weight 3, missing terms 2 and other changes 1. Rare automatic changes receive double weight.
+- The search tries multiple starts and single replacements. With 2–16 available slots it also tries paired replacements among up to 128 distinct contributions per pair. Paths and pairs of effects help break ties. The balanced and full passes use up to 48 high-priority effects that each occur on fewer than half the inputs. The quick pass looks for high-priority effects among the first 48 patterns. Reported coverage applies to simulated changes only.
 - Adjust `--limit` (1–2,000) or `--timeout` (default 120 seconds) if necessary. A timeout is inconclusive. Split heavy jobs into independent workflows and combine the results within the original budget. For other languages or unavailable tools, build a table of inputs versus plausible wrong results, select the input that exposes the most uncovered mistakes and try single replacements.
 
 ## Turn an approved reference into tests

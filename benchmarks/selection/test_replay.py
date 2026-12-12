@@ -77,6 +77,14 @@ class RegressionTest(unittest.TestCase):
         self.source.write_text(SOURCE)
         self.command(suite)
 
+    def test_balanced_mode(self):
+        chosen = self.choose('--balanced', '--keep', '1')
+        self.assertEqual(chosen.stdout, self.choose('--balanced', '--keep', '1').stdout)
+        self.assertTrue({1, 18} <= set(json.loads(chosen.stdout)))
+        self.plan.write_text(chosen.stdout)
+        self.assertEqual(self.choose('--balanced', '--audit', self.plan).stdout, '')
+        self.choose('--quick', '--balanced', valid=False)
+
     def test_invalid_plans(self):
         for ids in ([0], [1, 1, 2, 3, 4], [1, 2, 3, 4, 999], [True, 2, 3, 4, 5]):
             self.plan.write_text(json.dumps(ids), encoding='utf-8')

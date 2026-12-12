@@ -5,6 +5,7 @@ import ast
 import itertools
 import json
 import keyword
+import marshal
 from pathlib import Path
 import subprocess
 import sys
@@ -85,19 +86,23 @@ def risks(source, path):
 REVIEW = 32
 
 
-def signals(tree, function, serialized, expected, limit, proposed, quick=False):
+def signals(tree, function, serialized, expected, limit, proposed, quick=False, balanced=False):
     from decisions import probes
     hits = [set() for _ in serialized]
     signatures = {}
     errors = 0
     reviewed = ((line, reason, REVIEW, code) for line, reason, code in proposed)
-    # Every trial receives fresh input. Flat records need only a shallow copy.
+    # Clone only our own decoded JSON. Parsing nested rows for every edit
+    # dominates the cost of testing queues, orders and other lists of records.
     rows = list(map(json.loads, serialized))
     flat = all(type(row) is dict and not any(isinstance(v, (list, dict)) for v in row.values())
                for row in rows)
+    if not flat:
+        rows = [marshal.dumps(row, 2) for row in rows]
     unused = []
     count = 0
-    for line, reason, importance, changed in itertools.chain(reviewed, probes(tree, limit, quick)):
+    automatic = probes(tree, limit, quick, balanced)
+    for line, reason, importance, changed in itertools.chain(reviewed, automatic):
         count += 1
         try:
             probe = load(changed, function)
@@ -107,9 +112,9 @@ def signals(tree, function, serialized, expected, limit, proposed, quick=False):
                 unused.append(reason)
             continue
         changed_ids = []
-        for i, raw in enumerate(serialized):
+        for i, row in enumerate(rows):
             try:
-                result = encode(probe(rows[i].copy() if flat else json.loads(raw)))
+                result = encode(probe(row.copy() if flat else marshal.loads(row)))
             except Exception:
                 errors += 1
                 continue
@@ -120,9 +125,12 @@ def signals(tree, function, serialized, expected, limit, proposed, quick=False):
             if reason.startswith('review'):
                 unused.append(reason)
             continue
-        # Give extra weight to changes few of the eligible inputs can expose.
+        # With more probes, keep rare business rules just below exact boundaries.
         if importance < REVIEW and 20 * len(fingerprint) < len(rows):
-            importance *= 2
+            if quick:
+                importance *= 2
+            elif importance == 4:
+                importance += 1
         if fingerprint not in signatures or importance > signatures[fingerprint][2]:
             signatures[fingerprint] = (line, reason, importance)
     for j, (indices, (_, _, weight)) in enumerate(signatures.items()):
@@ -139,10 +147,15 @@ def checks(ids, count):
           and len(set(ids)) == len(ids), 'Expected distinct, in-range integer indices')
 
 
-def interactions(paths, signatures):
+def interactions(paths, signatures, *, selective=False):
     """Break ties with pairs of effects seen on the same input. Bound the feature count."""
     active = [[] for _ in paths]
-    for j, (indices, (_, _, weight)) in enumerate(signatures.items()):
+    items = signatures.items()
+    if selective:
+        # Common effects create many uninformative pairs. Reserve the limited
+        # interaction budget for rules that distinguish a minority of inputs.
+        items = ((ids, data) for ids, data in items if data[2] >= 3 and 2 * len(ids) < len(paths))
+    for j, (indices, (_, _, weight)) in enumerate(items):
         if j >= 48:
             break
         if weight >= 3:
@@ -202,9 +215,11 @@ def worker(args):
         check(len(ids) == args.budget and set(args.keep) <= set(ids), 'Wrong size or missing mandatory input')
     proposed = risks(source, args.risks)
     expected, paths = controls(source, args.function, serialized)
-    hits, signatures = signals(tree, args.function, serialized, expected, args.limit, proposed, args.quick)
+    hits, signatures = signals(tree, args.function, serialized, expected, args.limit, proposed,
+                               args.quick, args.balanced)
     if not args.audit:
-        ids = choose(hits, interactions(paths, signatures), args.budget, args.keep)
+        routes = interactions(paths, signatures, selective=not args.quick)
+        ids = choose(hits, routes, args.budget, args.keep)
     covered = set().union(*(hits[i] for i in ids))
     patterns = {key // REVIEW for key in covered}
     points = sum(data[2] for data in signatures.values())
@@ -231,8 +246,10 @@ def main():
     parser.add_argument('--keep', type=int, nargs='+', default=[])
     parser.add_argument('--audit', type=Path)
     parser.add_argument('--risks', type=Path, help='trusted JSON source replacements from a domain review')
-    parser.add_argument('--quick', action='store_true',
-                        help='Skip arithmetic operator and one-unit shifts for a fast first pass')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--quick', action='store_true', help='Use a smaller set of probes for tight deadlines')
+    modes.add_argument('--balanced', action='store_true',
+                       help='Include rounding, quantities and priorities without generic arithmetic edits')
     parser.add_argument('--limit', type=int, default=650)
     parser.add_argument('--timeout', type=int, default=120)
     parser.add_argument('--approved-tests', action='store_true',

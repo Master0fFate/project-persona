@@ -64,7 +64,7 @@ def summarize(rows, possible):
                 time_target=valid and 5*b <= 4*a, tasks=rows)
 
 
-def verify(check_inputs=False, suites=False):
+def verify(check_inputs=False, suites=False, archive=HERE):
     require(manifest() == json.loads((HERE / 'inputs.json').read_text()), 'Changed benchmark inputs')
     phases = {phase: [] for phase in PHASES}
     expectation = 0.0
@@ -85,7 +85,7 @@ def verify(check_inputs=False, suites=False):
             for key, name, arm in jobs():
                 if name != task:
                     continue
-                folder = HERE / 'submissions' / key
+                folder = archive / 'submissions' / key
                 path = folder / f'{phase}.json'
                 result = grade_entry(path, n, detections)
                 row[arm] = dict(id=key, elapsed_ns=elapsed(folder)[phase], **result)
@@ -104,10 +104,12 @@ if __name__ == '__main__':
     mode.add_argument('--inputs', action='store_true', help='check the fixtures before collection')
     mode.add_argument('--write', action='store_true', help='save recomputed results')
     parser.add_argument('--suites', action='store_true', help='also run executable tests')
+    parser.add_argument('--rerun', action='store_true', help='use the second set of timed submissions')
     args = parser.parse_args()
-    data = verify(args.inputs, args.suites)
+    archive = HERE / 'rerun' if args.rerun else HERE
+    data = verify(args.inputs, args.suites, archive)
     if data:
-        path = HERE / 'results.json'
+        path = archive / 'results.json'
         if args.write:
             path.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
         require(data == json.loads(path.read_text(encoding='utf-8')), 'Results differ from archive')

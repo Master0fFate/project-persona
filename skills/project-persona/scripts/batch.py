@@ -16,6 +16,8 @@ def select(folder, options):
                '--timeout', str(options.timeout), '--function', options.function]
     if options.quick:
         command.append('--quick')
+    if options.balanced:
+        command.append('--balanced')
     if options.risks and (folder / 'risks.json').is_file():
         command.extend(['--risks', str(folder / 'risks.json')])
     keep = folder / 'keep.json'
@@ -38,7 +40,9 @@ def main():
     parser.add_argument('--module', default='subject.py')
     parser.add_argument('--function', default='evaluate')
     parser.add_argument('--timeout', type=int, default=120, help='seconds per module')
-    parser.add_argument('--quick', action='store_true')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--quick', action='store_true')
+    modes.add_argument('--balanced', action='store_true')
     parser.add_argument('--risks', action='store_true', help='use trusted reviewed risks.json files')
     args = parser.parse_args()
     if Path(args.module).name != args.module or not args.module.endswith('.py'):

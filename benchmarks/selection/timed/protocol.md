@@ -24,3 +24,11 @@ Use the published selection tasks for development. Freeze the new tasks, method,
 - The second comparison tests whether any advantage lasts after unrestricted review. Score the reviewed set alone under the same ten-check limit. Report all four pairs, even regressions. The same 192 changes recur. Never pool the phases or choose the better submission.
 - A detection requires a different public JSON result on at least one selected input. No credit for exceptions or duplicate detections. Score an invalid set zero. Use the same grader for both arms. Verify with executable snapshot tests on the clean and changed code. Publish paired outcomes, missed changes and the uniform random expectation.
 - For each arm, accumulate elapsed seconds and detected faults in task order. Each point represents a completed selection. The chart plots time spent preparing checks, excluding test execution. Use exact timestamps before rounding. This is a descriptive trial with one pair per program. It cannot establish significance, production defect rates or a general speedup.
+
+## Repeat on the published tasks
+
+The repeat uses these same four public programs as a development benchmark. We examined descriptions of missed faults and compared several general probe families, priorities and tie breakers using program scores. The selector receives only the approved function and candidate inputs. It has no task names, stored answers or fault files. The repeat tests performance on known programs. It cannot measure transfer to unseen programs.
+
+Freeze the implementation and this protocol before collecting submissions. Use eight fresh contexts, the same paired launch order, assignment, clock, input manifest, ten checks, scoring rules and two phases. Two other assistants reviewed general algorithm choices before the freeze. They do not select tests. Do not send any trial participant a score, another submission or a development result.
+
+Report the first selection against both the fresh Standard and the published Standard score of 164. The comparison with fresh Standard determines the paired result and the two practical targets above. Report review separately. Keep every submission under `rerun/submissions` and use `verify.py --rerun` and `chart.py --rerun` for that archive. Keep the two trials separate.

@@ -105,13 +105,13 @@ def graphic(result, release=False):
     return '\n'.join(out) + '\n'
 
 
-def first_selection():
-    result = json.loads((HERE / 'results.json').read_text(encoding='utf-8'))['first']
+def first_selection(archive=HERE):
+    result = json.loads((archive / 'results.json').read_text(encoding='utf-8'))['first']
     for task in result['tasks']:
         for arm in SERIES:
             row = task[arm]
             require('error' not in row, 'Invalid submission')
-            ns = elapsed(HERE / 'submissions' / row['id'])['first']
+            ns = elapsed(archive / 'submissions' / row['id'])['first']
             require(ns == row['elapsed_ns'] and row['score'] == len(set(row['caught'])), 'Invalid point')
     return result
 
@@ -137,10 +137,15 @@ def whole_release():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='fail if the published graph differs')
-    parser.add_argument('--release', action='store_true', help='draw cumulative runs of seven programs')
+    run = parser.add_mutually_exclusive_group()
+    run.add_argument('--release', action='store_true', help='draw cumulative runs of seven programs')
+    run.add_argument('--rerun', action='store_true', help='draw the second four-program trial')
     args = parser.parse_args()
     output = OUTPUT.with_name('release.svg') if args.release else OUTPUT
-    svg = graphic(whole_release() if args.release else first_selection(), args.release)
+    if args.rerun:
+        output = OUTPUT.with_name('balanced-selection.svg')
+    archive = HERE / 'rerun' if args.rerun else HERE
+    svg = graphic(whole_release() if args.release else first_selection(archive), args.release)
     if args.check:
         require(output.read_text(encoding='utf-8') == svg, 'Chart differs from results')
     else:
