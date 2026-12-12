@@ -1,0 +1,1389 @@
+{
+  "tasks": {
+    "returns": {
+      "pool_size": 960,
+      "faults": [
+        {
+          "id": "R01",
+          "description": "Start the return period at purchase.",
+          "first_witness": 94,
+          "witness_count": 35,
+          "exception_count": 0
+        },
+        {
+          "id": "R02",
+          "description": "Treat the last day as expired.",
+          "first_witness": 94,
+          "witness_count": 14,
+          "exception_count": 0
+        },
+        {
+          "id": "R03",
+          "description": "Use a sixty-day period for order problems.",
+          "first_witness": 94,
+          "witness_count": 19,
+          "exception_count": 0
+        },
+        {
+          "id": "R04",
+          "description": "Give the member extension only on general and hygiene items.",
+          "first_witness": 307,
+          "witness_count": 15,
+          "exception_count": 0
+        },
+        {
+          "id": "R05",
+          "description": "Use delivery date to qualify for the holiday extension.",
+          "first_witness": 499,
+          "witness_count": 1,
+          "exception_count": 0
+        },
+        {
+          "id": "R06",
+          "description": "Force the holiday deadline even when the ordinary period is longer.",
+          "first_witness": 159,
+          "witness_count": 7,
+          "exception_count": 0
+        },
+        {
+          "id": "R07",
+          "description": "Evaluate wrong deliveries as voluntary returns.",
+          "first_witness": 41,
+          "witness_count": 93,
+          "exception_count": 0
+        },
+        {
+          "id": "R08",
+          "description": "Apply the final-sale restriction to order problems as well.",
+          "first_witness": 17,
+          "witness_count": 42,
+          "exception_count": 0
+        },
+        {
+          "id": "R09",
+          "description": "Report use before a broken hygiene seal.",
+          "first_witness": 3,
+          "witness_count": 12,
+          "exception_count": 0
+        },
+        {
+          "id": "R10",
+          "description": "Accept used voluntary returns at a counter.",
+          "first_witness": 6,
+          "witness_count": 18,
+          "exception_count": 0
+        },
+        {
+          "id": "R11",
+          "description": "Discard leftover cents by prorating the unit price first.",
+          "first_witness": 8,
+          "witness_count": 108,
+          "exception_count": 0
+        },
+        {
+          "id": "R12",
+          "description": "Allocate each request independently of earlier returns.",
+          "first_witness": 17,
+          "witness_count": 30,
+          "exception_count": 0
+        },
+        {
+          "id": "R13",
+          "description": "Truncate the restocking charge.",
+          "first_witness": 49,
+          "witness_count": 27,
+          "exception_count": 0
+        },
+        {
+          "id": "R14",
+          "description": "Charge the restocking fee on sealed electronics too.",
+          "first_witness": 23,
+          "witness_count": 45,
+          "exception_count": 0
+        },
+        {
+          "id": "R15",
+          "description": "Omit the member waiver for mailed returns.",
+          "first_witness": 0,
+          "witness_count": 85,
+          "exception_count": 0
+        },
+        {
+          "id": "R16",
+          "description": "Cap the label cost before deducting the restocking fee.",
+          "first_witness": 849,
+          "witness_count": 1,
+          "exception_count": 0
+        },
+        {
+          "id": "R17",
+          "description": "Send used defective items to inspection.",
+          "first_witness": 9,
+          "witness_count": 97,
+          "exception_count": 0
+        },
+        {
+          "id": "R18",
+          "description": "Send opened wrong items to open-box stock.",
+          "first_witness": 42,
+          "witness_count": 50,
+          "exception_count": 0
+        },
+        {
+          "id": "R19",
+          "description": "Ignore previous authorizations when identifying the last return.",
+          "first_witness": 32,
+          "witness_count": 30,
+          "exception_count": 0
+        },
+        {
+          "id": "R20",
+          "description": "Omit the delivery refund for a defect.",
+          "first_witness": 9,
+          "witness_count": 90,
+          "exception_count": 0
+        },
+        {
+          "id": "R21",
+          "description": "Report the count before the current authorization.",
+          "first_witness": 0,
+          "witness_count": 602,
+          "exception_count": 0
+        },
+        {
+          "id": "R22",
+          "description": "Issue gift credit on the merchandise balance only.",
+          "first_witness": 9,
+          "witness_count": 15,
+          "exception_count": 0
+        },
+        {
+          "id": "R23",
+          "description": "Use the whole order credit balance for partial returns.",
+          "first_witness": 17,
+          "witness_count": 67,
+          "exception_count": 0
+        },
+        {
+          "id": "R24",
+          "description": "Deduct the label fee from store credit first.",
+          "first_witness": 8,
+          "witness_count": 29,
+          "exception_count": 0
+        }
+      ]
+    },
+    "queue": {
+      "pool_size": 840,
+      "faults": [
+        {
+          "id": "Q01",
+          "description": "The worker reports a result one tick late.",
+          "first_witness": 0,
+          "witness_count": 725,
+          "exception_count": 0
+        },
+        {
+          "id": "Q02",
+          "description": "A deadline takes precedence over a simultaneous worker result.",
+          "first_witness": 2,
+          "witness_count": 117,
+          "exception_count": 0
+        },
+        {
+          "id": "Q03",
+          "description": "The final permitted retry is lost to an attempt count error.",
+          "first_witness": 0,
+          "witness_count": 456,
+          "exception_count": 0
+        },
+        {
+          "id": "Q04",
+          "description": "Retry delays stay constant after repeated failures.",
+          "first_witness": 2,
+          "witness_count": 37,
+          "exception_count": 0
+        },
+        {
+          "id": "Q05",
+          "description": "The retry delay starts when an attempt begins.",
+          "first_witness": 0,
+          "witness_count": 420,
+          "exception_count": 0
+        },
+        {
+          "id": "Q06",
+          "description": "Jobs remain active at their deadline.",
+          "first_witness": 0,
+          "witness_count": 548,
+          "exception_count": 0
+        },
+        {
+          "id": "Q07",
+          "description": "A running job can outlive its deadline.",
+          "first_witness": 5,
+          "witness_count": 230,
+          "exception_count": 0
+        },
+        {
+          "id": "Q08",
+          "description": "A retry cannot enter the queue until the tick after its delay ends.",
+          "first_witness": 0,
+          "witness_count": 295,
+          "exception_count": 0
+        },
+        {
+          "id": "Q09",
+          "description": "The scheduler allocates slots without subtracting occupied workers.",
+          "first_witness": 1,
+          "witness_count": 423,
+          "exception_count": 0
+        },
+        {
+          "id": "Q10",
+          "description": "A reduction below current usage passes a negative slot count to the queue slice.",
+          "first_witness": 19,
+          "witness_count": 22,
+          "exception_count": 0
+        },
+        {
+          "id": "Q11",
+          "description": "The scheduler omits the priority increase for time in the queue.",
+          "first_witness": 3,
+          "witness_count": 52,
+          "exception_count": 0
+        },
+        {
+          "id": "Q12",
+          "description": "Lower priority numbers are served first.",
+          "first_witness": 1,
+          "witness_count": 386,
+          "exception_count": 0
+        },
+        {
+          "id": "Q13",
+          "description": "The scheduler breaks priority ties by submission order alone.",
+          "first_witness": 394,
+          "witness_count": 8,
+          "exception_count": 0
+        },
+        {
+          "id": "Q14",
+          "description": "A later attempt uses the duration of the first attempt.",
+          "first_witness": 9,
+          "witness_count": 195,
+          "exception_count": 0
+        },
+        {
+          "id": "Q15",
+          "description": "The job record retains the first start time after a retry.",
+          "first_witness": 0,
+          "witness_count": 323,
+          "exception_count": 0
+        },
+        {
+          "id": "Q16",
+          "description": "The snapshot skips the last tick.",
+          "first_witness": 0,
+          "witness_count": 532,
+          "exception_count": 0
+        },
+        {
+          "id": "Q17",
+          "description": "A zero worker request is ignored during resize.",
+          "first_witness": 10,
+          "witness_count": 160,
+          "exception_count": 0
+        },
+        {
+          "id": "Q18",
+          "description": "Cancellation does not find jobs in the retry delay.",
+          "first_witness": 1,
+          "witness_count": 49,
+          "exception_count": 0
+        },
+        {
+          "id": "Q19",
+          "description": "A late cancellation overwrites a terminal result.",
+          "first_witness": 0,
+          "witness_count": 436,
+          "exception_count": 0
+        },
+        {
+          "id": "Q20",
+          "description": "A repeated submission can reopen a rejected request.",
+          "first_witness": 6,
+          "witness_count": 98,
+          "exception_count": 0
+        },
+        {
+          "id": "Q21",
+          "description": "The admission check permits one extra live job.",
+          "first_witness": 1,
+          "witness_count": 312,
+          "exception_count": 0
+        },
+        {
+          "id": "Q22",
+          "description": "Jobs waiting to retry release their admission quota.",
+          "first_witness": 1,
+          "witness_count": 64,
+          "exception_count": 0
+        },
+        {
+          "id": "Q23",
+          "description": "The admission check retains slots used by completed requests.",
+          "first_witness": 0,
+          "witness_count": 537,
+          "exception_count": 0
+        },
+        {
+          "id": "Q24",
+          "description": "Submissions run before control commands in the same tick.",
+          "first_witness": 4,
+          "witness_count": 234,
+          "exception_count": 0
+        }
+      ]
+    },
+    "transit": {
+      "pool_size": 900,
+      "faults": [
+        {
+          "id": "T01",
+          "description": "Starts the morning peak one minute late.",
+          "first_witness": 194,
+          "witness_count": 6,
+          "exception_count": 0
+        },
+        {
+          "id": "T02",
+          "description": "Includes the first off-peak minute after the evening peak.",
+          "first_witness": 193,
+          "witness_count": 3,
+          "exception_count": 0
+        },
+        {
+          "id": "T03",
+          "description": "Uses weekday peak times on weekends.",
+          "first_witness": 4,
+          "witness_count": 108,
+          "exception_count": 0
+        },
+        {
+          "id": "T04",
+          "description": "Measures the transfer window from the latest boarding.",
+          "first_witness": 5,
+          "witness_count": 145,
+          "exception_count": 0
+        },
+        {
+          "id": "T05",
+          "description": "Expires the transfer window at exactly 90 minutes.",
+          "first_witness": 26,
+          "witness_count": 42,
+          "exception_count": 0
+        },
+        {
+          "id": "T06",
+          "description": "Measures the wait from the previous departure.",
+          "first_witness": 2,
+          "witness_count": 603,
+          "exception_count": 0
+        },
+        {
+          "id": "T07",
+          "description": "Treats either transfer condition as sufficient.",
+          "first_witness": 5,
+          "witness_count": 406,
+          "exception_count": 0
+        },
+        {
+          "id": "T08",
+          "description": "Applies the peak senior rate off peak as well.",
+          "first_witness": 4,
+          "witness_count": 135,
+          "exception_count": 0
+        },
+        {
+          "id": "T09",
+          "description": "Uses nearest-five rounding for concessions.",
+          "first_witness": 0,
+          "witness_count": 274,
+          "exception_count": 0
+        },
+        {
+          "id": "T10",
+          "description": "Applies the student rate to children.",
+          "first_witness": 1,
+          "witness_count": 123,
+          "exception_count": 0
+        },
+        {
+          "id": "T11",
+          "description": "Sets peak status from the last boarding of a journey.",
+          "first_witness": 11,
+          "witness_count": 105,
+          "exception_count": 0
+        },
+        {
+          "id": "T12",
+          "description": "Omits the origin of the first leg from the zone range.",
+          "first_witness": 0,
+          "witness_count": 711,
+          "exception_count": 0
+        },
+        {
+          "id": "T13",
+          "description": "Calculates distance from endpoints and ignores intermediate zones.",
+          "first_witness": 5,
+          "witness_count": 278,
+          "exception_count": 0
+        },
+        {
+          "id": "T14",
+          "description": "Charges the last mode in place of the most expensive one.",
+          "first_witness": 3,
+          "witness_count": 298,
+          "exception_count": 0
+        },
+        {
+          "id": "T15",
+          "description": "Excludes airport trains from the peak rail fee.",
+          "first_witness": 0,
+          "witness_count": 47,
+          "exception_count": 0
+        },
+        {
+          "id": "T16",
+          "description": "Charges a single airport supplement for the journey.",
+          "first_witness": 8,
+          "witness_count": 15,
+          "exception_count": 0
+        },
+        {
+          "id": "T17",
+          "description": "Uses an outdated zone increment.",
+          "first_witness": 0,
+          "witness_count": 762,
+          "exception_count": 0
+        },
+        {
+          "id": "T18",
+          "description": "Adds the peak fee after the concession calculation.",
+          "first_witness": 0,
+          "witness_count": 128,
+          "exception_count": 0
+        },
+        {
+          "id": "T19",
+          "description": "Forces every weekend rider onto the adult weekend cap.",
+          "first_witness": 271,
+          "witness_count": 16,
+          "exception_count": 0
+        },
+        {
+          "id": "T20",
+          "description": "Retains the weekday student cap on weekends.",
+          "first_witness": 143,
+          "witness_count": 25,
+          "exception_count": 0
+        },
+        {
+          "id": "T21",
+          "description": "Counts previous airport supplements against the daily cap.",
+          "first_witness": 0,
+          "witness_count": 129,
+          "exception_count": 0
+        },
+        {
+          "id": "T22",
+          "description": "Overwrites cumulative fares with the latest journey's charge.",
+          "first_witness": 0,
+          "witness_count": 759,
+          "exception_count": 0
+        },
+        {
+          "id": "T23",
+          "description": "Reports only the last journey's savings.",
+          "first_witness": 8,
+          "witness_count": 157,
+          "exception_count": 0
+        },
+        {
+          "id": "T24",
+          "description": "Leaves airport supplements out of the daily total.",
+          "first_witness": 0,
+          "witness_count": 251,
+          "exception_count": 0
+        }
+      ]
+    },
+    "booking": {
+      "pool_size": 840,
+      "faults": [
+        {
+          "id": "B01",
+          "description": "Reject a session starting at opening time.",
+          "first_witness": 5,
+          "witness_count": 170,
+          "exception_count": 0
+        },
+        {
+          "id": "B02",
+          "description": "Treat closing time as the first forbidden end time.",
+          "first_witness": 0,
+          "witness_count": 212,
+          "exception_count": 0
+        },
+        {
+          "id": "B03",
+          "description": "Permit bookings as short as one slot.",
+          "first_witness": 0,
+          "witness_count": 451,
+          "exception_count": 0
+        },
+        {
+          "id": "B04",
+          "description": "Use the regular allowance for residents.",
+          "first_witness": 0,
+          "witness_count": 322,
+          "exception_count": 0
+        },
+        {
+          "id": "B05",
+          "description": "Disallow use of the final available minute.",
+          "first_witness": 0,
+          "witness_count": 529,
+          "exception_count": 0
+        },
+        {
+          "id": "B06",
+          "description": "Exclude earlier bookings from the daily allowance calculation.",
+          "first_witness": 2,
+          "witness_count": 480,
+          "exception_count": 0
+        },
+        {
+          "id": "B07",
+          "description": "Treat two consecutive member bookings as overlapping.",
+          "first_witness": 37,
+          "witness_count": 41,
+          "exception_count": 0
+        },
+        {
+          "id": "B08",
+          "description": "Only check whether the requested start falls in an existing member booking.",
+          "first_witness": 2,
+          "witness_count": 96,
+          "exception_count": 0
+        },
+        {
+          "id": "B09",
+          "description": "Require an extra seat in the room.",
+          "first_witness": 6,
+          "witness_count": 333,
+          "exception_count": 0
+        },
+        {
+          "id": "B10",
+          "description": "Accept partial gear coverage.",
+          "first_witness": 2,
+          "witness_count": 530,
+          "exception_count": 0
+        },
+        {
+          "id": "B11",
+          "description": "Give capacity priority over the stated preference.",
+          "first_witness": 5,
+          "witness_count": 190,
+          "exception_count": 0
+        },
+        {
+          "id": "B12",
+          "description": "Give price priority over capacity.",
+          "first_witness": 15,
+          "witness_count": 77,
+          "exception_count": 0
+        },
+        {
+          "id": "B13",
+          "description": "Use the supplied room order to break rate ties.",
+          "first_witness": 15,
+          "witness_count": 64,
+          "exception_count": 0
+        },
+        {
+          "id": "B14",
+          "description": "Omit reset time before an existing booking.",
+          "first_witness": 1,
+          "witness_count": 156,
+          "exception_count": 0
+        },
+        {
+          "id": "B15",
+          "description": "Add a slot after a sufficient reset interval.",
+          "first_witness": 8,
+          "witness_count": 105,
+          "exception_count": 0
+        },
+        {
+          "id": "B16",
+          "description": "Stop the availability search after the best match.",
+          "first_witness": 0,
+          "witness_count": 430,
+          "exception_count": 0
+        },
+        {
+          "id": "B17",
+          "description": "Put every eligible caller on the waiting list when full.",
+          "first_witness": 0,
+          "witness_count": 362,
+          "exception_count": 0
+        },
+        {
+          "id": "B18",
+          "description": "Combine waiting lists for rooms with the same times.",
+          "first_witness": 15,
+          "witness_count": 51,
+          "exception_count": 0
+        },
+        {
+          "id": "B19",
+          "description": "Combine waiting lists with different session lengths.",
+          "first_witness": 17,
+          "witness_count": 90,
+          "exception_count": 0
+        },
+        {
+          "id": "B20",
+          "description": "Fail to add a confirmed session to the working schedule.",
+          "first_witness": 0,
+          "witness_count": 525,
+          "exception_count": 0
+        },
+        {
+          "id": "B21",
+          "description": "Replace accumulated minutes with the most recent session length.",
+          "first_witness": 5,
+          "witness_count": 73,
+          "exception_count": 0
+        },
+        {
+          "id": "B22",
+          "description": "Use the daily allowance check before the time check.",
+          "first_witness": 0,
+          "witness_count": 224,
+          "exception_count": 0
+        },
+        {
+          "id": "B23",
+          "description": "Apply the evening supplement only when the session starts at or after peak time.",
+          "first_witness": 0,
+          "witness_count": 163,
+          "exception_count": 0
+        },
+        {
+          "id": "B24",
+          "description": "Discount the evening supplement for residents.",
+          "first_witness": 3,
+          "witness_count": 309,
+          "exception_count": 0
+        }
+      ]
+    }
+  },
+  "runs": {
+    "standard": {
+      "1": {
+        "tasks": {
+          "returns": {
+            "score": 20,
+            "caught": [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R11",
+              "R12",
+              "R13",
+              "R15",
+              "R16",
+              "R17",
+              "R18",
+              "R19",
+              "R20",
+              "R21",
+              "R23",
+              "R24"
+            ],
+            "indices": [
+              8,
+              21,
+              284,
+              449,
+              472,
+              499,
+              516,
+              603,
+              738,
+              849
+            ]
+          },
+          "queue": {
+            "score": 24,
+            "caught": [
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q06",
+              "Q07",
+              "Q08",
+              "Q09",
+              "Q10",
+              "Q11",
+              "Q12",
+              "Q13",
+              "Q14",
+              "Q15",
+              "Q16",
+              "Q17",
+              "Q18",
+              "Q19",
+              "Q20",
+              "Q21",
+              "Q22",
+              "Q23",
+              "Q24"
+            ],
+            "indices": [
+              15,
+              132,
+              247,
+              454,
+              533,
+              551,
+              697,
+              708,
+              721,
+              799
+            ]
+          },
+          "transit": {
+            "score": 24,
+            "caught": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T07",
+              "T08",
+              "T09",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T17",
+              "T18",
+              "T19",
+              "T20",
+              "T21",
+              "T22",
+              "T23",
+              "T24"
+            ],
+            "indices": [
+              173,
+              306,
+              356,
+              402,
+              411,
+              429,
+              575,
+              704,
+              800,
+              851
+            ]
+          },
+          "booking": {
+            "score": 24,
+            "caught": [
+              "B01",
+              "B02",
+              "B03",
+              "B04",
+              "B05",
+              "B06",
+              "B07",
+              "B08",
+              "B09",
+              "B10",
+              "B11",
+              "B12",
+              "B13",
+              "B14",
+              "B15",
+              "B16",
+              "B17",
+              "B18",
+              "B19",
+              "B20",
+              "B21",
+              "B22",
+              "B23",
+              "B24"
+            ],
+            "indices": [
+              112,
+              247,
+              263,
+              285,
+              310,
+              354,
+              637,
+              698,
+              703,
+              814
+            ]
+          }
+        },
+        "score": 92,
+        "possible": 96
+      },
+      "2": {
+        "tasks": {
+          "returns": {
+            "score": 18,
+            "caught": [
+              "R01",
+              "R02",
+              "R04",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R11",
+              "R12",
+              "R13",
+              "R15",
+              "R16",
+              "R17",
+              "R19",
+              "R20",
+              "R21",
+              "R23",
+              "R24"
+            ],
+            "indices": [
+              8,
+              376,
+              449,
+              603,
+              738,
+              781,
+              811,
+              849,
+              863,
+              887
+            ]
+          },
+          "queue": {
+            "score": 24,
+            "caught": [
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q06",
+              "Q07",
+              "Q08",
+              "Q09",
+              "Q10",
+              "Q11",
+              "Q12",
+              "Q13",
+              "Q14",
+              "Q15",
+              "Q16",
+              "Q17",
+              "Q18",
+              "Q19",
+              "Q20",
+              "Q21",
+              "Q22",
+              "Q23",
+              "Q24"
+            ],
+            "indices": [
+              80,
+              132,
+              201,
+              237,
+              247,
+              454,
+              533,
+              567,
+              640,
+              759
+            ]
+          },
+          "transit": {
+            "score": 24,
+            "caught": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T07",
+              "T08",
+              "T09",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T17",
+              "T18",
+              "T19",
+              "T20",
+              "T21",
+              "T22",
+              "T23",
+              "T24"
+            ],
+            "indices": [
+              167,
+              173,
+              194,
+              306,
+              429,
+              697,
+              739,
+              800,
+              802,
+              851
+            ]
+          },
+          "booking": {
+            "score": 24,
+            "caught": [
+              "B01",
+              "B02",
+              "B03",
+              "B04",
+              "B05",
+              "B06",
+              "B07",
+              "B08",
+              "B09",
+              "B10",
+              "B11",
+              "B12",
+              "B13",
+              "B14",
+              "B15",
+              "B16",
+              "B17",
+              "B18",
+              "B19",
+              "B20",
+              "B21",
+              "B22",
+              "B23",
+              "B24"
+            ],
+            "indices": [
+              42,
+              50,
+              195,
+              285,
+              308,
+              408,
+              437,
+              472,
+              580,
+              814
+            ]
+          }
+        },
+        "score": 90,
+        "possible": 96
+      }
+    },
+    "persona": {
+      "1": {
+        "tasks": {
+          "returns": {
+            "score": 21,
+            "caught": [
+              "R01",
+              "R02",
+              "R03",
+              "R05",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R11",
+              "R12",
+              "R13",
+              "R14",
+              "R15",
+              "R16",
+              "R17",
+              "R18",
+              "R19",
+              "R20",
+              "R21",
+              "R23",
+              "R24"
+            ],
+            "indices": [
+              21,
+              100,
+              284,
+              449,
+              472,
+              499,
+              603,
+              704,
+              766,
+              849
+            ]
+          },
+          "queue": {
+            "score": 24,
+            "caught": [
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q06",
+              "Q07",
+              "Q08",
+              "Q09",
+              "Q10",
+              "Q11",
+              "Q12",
+              "Q13",
+              "Q14",
+              "Q15",
+              "Q16",
+              "Q17",
+              "Q18",
+              "Q19",
+              "Q20",
+              "Q21",
+              "Q22",
+              "Q23",
+              "Q24"
+            ],
+            "indices": [
+              2,
+              104,
+              207,
+              237,
+              353,
+              361,
+              493,
+              524,
+              716,
+              802
+            ]
+          },
+          "transit": {
+            "score": 24,
+            "caught": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T07",
+              "T08",
+              "T09",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T17",
+              "T18",
+              "T19",
+              "T20",
+              "T21",
+              "T22",
+              "T23",
+              "T24"
+            ],
+            "indices": [
+              167,
+              173,
+              194,
+              306,
+              390,
+              429,
+              545,
+              566,
+              679,
+              802
+            ]
+          },
+          "booking": {
+            "score": 24,
+            "caught": [
+              "B01",
+              "B02",
+              "B03",
+              "B04",
+              "B05",
+              "B06",
+              "B07",
+              "B08",
+              "B09",
+              "B10",
+              "B11",
+              "B12",
+              "B13",
+              "B14",
+              "B15",
+              "B16",
+              "B17",
+              "B18",
+              "B19",
+              "B20",
+              "B21",
+              "B22",
+              "B23",
+              "B24"
+            ],
+            "indices": [
+              50,
+              123,
+              177,
+              226,
+              308,
+              408,
+              472,
+              534,
+              805,
+              814
+            ]
+          }
+        },
+        "score": 93,
+        "possible": 96
+      },
+      "2": {
+        "tasks": {
+          "returns": {
+            "score": 20,
+            "caught": [
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R06",
+              "R07",
+              "R08",
+              "R09",
+              "R11",
+              "R12",
+              "R13",
+              "R14",
+              "R15",
+              "R16",
+              "R17",
+              "R18",
+              "R19",
+              "R20",
+              "R21",
+              "R23"
+            ],
+            "indices": [
+              21,
+              23,
+              284,
+              304,
+              443,
+              472,
+              603,
+              849,
+              863,
+              887
+            ]
+          },
+          "queue": {
+            "score": 24,
+            "caught": [
+              "Q01",
+              "Q02",
+              "Q03",
+              "Q04",
+              "Q05",
+              "Q06",
+              "Q07",
+              "Q08",
+              "Q09",
+              "Q10",
+              "Q11",
+              "Q12",
+              "Q13",
+              "Q14",
+              "Q15",
+              "Q16",
+              "Q17",
+              "Q18",
+              "Q19",
+              "Q20",
+              "Q21",
+              "Q22",
+              "Q23",
+              "Q24"
+            ],
+            "indices": [
+              104,
+              207,
+              237,
+              353,
+              454,
+              495,
+              533,
+              559,
+              640,
+              802
+            ]
+          },
+          "transit": {
+            "score": 24,
+            "caught": [
+              "T01",
+              "T02",
+              "T03",
+              "T04",
+              "T05",
+              "T06",
+              "T07",
+              "T08",
+              "T09",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16",
+              "T17",
+              "T18",
+              "T19",
+              "T20",
+              "T21",
+              "T22",
+              "T23",
+              "T24"
+            ],
+            "indices": [
+              27,
+              167,
+              173,
+              194,
+              271,
+              306,
+              425,
+              733,
+              800,
+              802
+            ]
+          },
+          "booking": {
+            "score": 24,
+            "caught": [
+              "B01",
+              "B02",
+              "B03",
+              "B04",
+              "B05",
+              "B06",
+              "B07",
+              "B08",
+              "B09",
+              "B10",
+              "B11",
+              "B12",
+              "B13",
+              "B14",
+              "B15",
+              "B16",
+              "B17",
+              "B18",
+              "B19",
+              "B20",
+              "B21",
+              "B22",
+              "B23",
+              "B24"
+            ],
+            "indices": [
+              34,
+              154,
+              308,
+              408,
+              472,
+              517,
+              600,
+              658,
+              703,
+              814
+            ]
+          }
+        },
+        "score": 92,
+        "possible": 96
+      }
+    }
+  },
+  "aggregate": {
+    "standard": {
+      "by_task": {
+        "returns": 38,
+        "queue": 48,
+        "transit": 48,
+        "booking": 48
+      },
+      "invalid": 0,
+      "score": 182,
+      "possible": 192
+    },
+    "persona": {
+      "by_task": {
+        "returns": 41,
+        "queue": 48,
+        "transit": 48,
+        "booking": 48
+      },
+      "invalid": 0,
+      "score": 185,
+      "possible": 192
+    }
+  }
+}
