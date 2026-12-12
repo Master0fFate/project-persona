@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "description": "Count lap children as half fares",
+    "old": "if age < 5:",
+    "new": "if age < 0:"
+  },
+  {
+    "id": 2,
+    "description": "Extend child rates to age sixteen",
+    "old": "if age < 16:",
+    "new": "if age <= 16:"
+  },
+  {
+    "id": 3,
+    "description": "Require seniors to be older than sixty-five",
+    "old": "age >= 65",
+    "new": "age > 65"
+  },
+  {
+    "id": 4,
+    "description": "Round the passenger fare to the nearest cent",
+    "old": "price * rate // 100",
+    "new": "(price * rate + 50) // 100"
+  },
+  {
+    "id": 5,
+    "description": "Let cancellation reopen a scanned ticket",
+    "old": "if case[\"scanned\"]:",
+    "new": "if case[\"scanned\"] and not case[\"cancelled\"]:"
+  },
+  {
+    "id": 6,
+    "description": "Check replacement boarding before checking usage",
+    "old": "if case[\"scanned\"]:",
+    "new": "if case[\"scanned\"] and not (change and case[\"replacement_minutes\"] < 10):"
+  },
+  {
+    "id": 7,
+    "description": "Require more than ten minutes for boarding",
+    "old": "replacement_minutes\"] < 10",
+    "new": "replacement_minutes\"] <= 10"
+  },
+  {
+    "id": 8,
+    "description": "Waive the boarding cutoff for disrupted trains",
+    "old": "if change and case[\"replacement_minutes\"]",
+    "new": "if change and not disrupted and case[\"replacement_minutes\"]"
+  },
+  {
+    "id": 9,
+    "description": "Cut disruption claims off one day early",
+    "old": "left < -2880",
+    "new": "left < -1440"
+  },
+  {
+    "id": 10,
+    "description": "Refer all agency bookings even on disrupted trains",
+    "old": "if disrupted:",
+    "new": "if disrupted and case[\"seller\"] != \"agency\":"
+  },
+  {
+    "id": 11,
+    "description": "Allow online grace claims for agency sales",
+    "old": "if case[\"seller\"] == \"agency\":",
+    "new": "if case[\"seller\"] == \"agency\" and not grace:"
+  },
+  {
+    "id": 12,
+    "description": "Charge a change fee during grace",
+    "old": "change_fee(case, len(prices), disrupted or grace)",
+    "new": "change_fee(case, len(prices), disrupted)"
+  },
+  {
+    "id": 13,
+    "description": "Close changes at the fifteen-minute mark",
+    "old": "if left < 15:",
+    "new": "if left <= 15:"
+  },
+  {
+    "id": 14,
+    "description": "Exempt flex tickets from the change limit",
+    "old": "if case[\"changes\"] >= 2:",
+    "new": "if case[\"changes\"] >= 2 and ticket != \"flex\":"
+  },
+  {
+    "id": 15,
+    "description": "Allow advance saver refunds",
+    "old": "elif ticket == \"saver\":",
+    "new": "elif ticket == \"saver\" and left < 1440:"
+  },
+  {
+    "id": 16,
+    "description": "Close standard refunds at exactly two hours",
+    "old": "left < 120:",
+    "new": "left <= 120:"
+  },
+  {
+    "id": 17,
+    "description": "Reject flex refunds immediately after departure",
+    "old": "left < -30",
+    "new": "left < 0"
+  },
+  {
+    "id": 18,
+    "description": "Ignore cancellation when no delay was posted",
+    "old": "case[\"cancelled\"] or case[\"delay\"] >= 60",
+    "new": "case[\"delay\"] >= 60"
+  },
+  {
+    "id": 19,
+    "description": "Require over an hour of delay",
+    "old": "case[\"delay\"] >= 60",
+    "new": "case[\"delay\"] > 60"
+  },
+  {
+    "id": 20,
+    "description": "Restart grace after the first change",
+    "old": "case[\"changes\"] == 0\n        and",
+    "new": "case[\"changes\"] <= 1\n        and"
+  },
+  {
+    "id": 21,
+    "description": "Shorten grace by one minute",
+    "old": "case[\"since_issue\"] <= 30",
+    "new": "case[\"since_issue\"] < 30"
+  },
+  {
+    "id": 22,
+    "description": "Check the departure buffer at purchase",
+    "old": "and case[\"minutes\"] >= 60",
+    "new": "and case[\"minutes\"] + case[\"since_issue\"] >= 60"
+  },
+  {
+    "id": 23,
+    "description": "Deduct ordinary penalties during a disruption",
+    "old": "return refund(case, prices, disrupted or grace)",
+    "new": "return refund(case, prices, grace)"
+  },
+  {
+    "id": 24,
+    "description": "Apply the minimum standard deduction once per booking",
+    "old": "sum(min(p, max(200, p // 5)) for p in prices)",
+    "new": "min(total, max(200, total // 5))"
+  },
+  {
+    "id": 25,
+    "description": "Permit the minimum deduction to exceed the ticket value",
+    "old": "min(p, max(200, p // 5))",
+    "new": "max(200, p // 5)"
+  },
+  {
+    "id": 26,
+    "description": "Omit the minimum standard deduction",
+    "old": "max(200, p // 5)",
+    "new": "p // 5"
+  },
+  {
+    "id": 27,
+    "description": "Round the standard deduction up",
+    "old": "p // 5",
+    "new": "(p + 4) // 5"
+  },
+  {
+    "id": 28,
+    "description": "Treat the departure minute as a free flex refund",
+    "old": "elif case[\"minutes\"] <= 0:",
+    "new": "elif case[\"minutes\"] < 0:"
+  },
+  {
+    "id": 29,
+    "description": "Calculate late flex deductions separately per ticket",
+    "old": "penalty = total // 10",
+    "new": "penalty = sum(p // 10 for p in prices)"
+  },
+  {
+    "id": 30,
+    "description": "Drop seat protection on late protected refunds",
+    "old": "if protected or case[\"minutes\"] >= 1440:",
+    "new": "if case[\"minutes\"] >= 1440:"
+  },
+  {
+    "id": 31,
+    "description": "Use the standard refund window for seat fees",
+    "old": "if protected or case[\"minutes\"] >= 1440:",
+    "new": "if protected or case[\"minutes\"] >= 120:"
+  },
+  {
+    "id": 32,
+    "description": "Pay for seats for every listed passenger",
+    "old": "case[\"seat_price\"] * len(prices)",
+    "new": "case[\"seat_price\"] * len(case[\"ages\"])"
+  },
+  {
+    "id": 33,
+    "description": "Deduct penalties from voucher funds first",
+    "old": "min(released, case[\"voucher\"])",
+    "new": "max(0, case[\"voucher\"] - penalty)"
+  },
+  {
+    "id": 34,
+    "description": "Charge a change fee on flex bookings",
+    "old": "if protected or case[\"ticket\"] == \"flex\":",
+    "new": "if protected:"
+  },
+  {
+    "id": 35,
+    "description": "Allow advance standard waivers on repeat changes",
+    "old": "if advance and first and",
+    "new": "if advance and"
+  },
+  {
+    "id": 36,
+    "description": "Offer the advance waiver to saver fares",
+    "old": "if advance and first and case[\"ticket\"] == \"standard\":",
+    "new": "if advance and first:"
+  },
+  {
+    "id": 37,
+    "description": "Treat exactly one day as short notice",
+    "old": "advance = case[\"minutes\"] >= 1440",
+    "new": "advance = case[\"minutes\"] > 1440"
+  },
+  {
+    "id": 38,
+    "description": "Apply the late surcharge at exactly an hour",
+    "old": "if case[\"minutes\"] < 60:",
+    "new": "if case[\"minutes\"] <= 60:"
+  },
+  {
+    "id": 39,
+    "description": "Use a cap per passenger instead of per booking",
+    "old": "min(1500, per_person * passengers)",
+    "new": "min(1500, per_person) * passengers"
+  },
+  {
+    "id": 40,
+    "description": "Include desk handling in the fee cap",
+    "old": "fee += 125",
+    "new": "fee = min(1500, fee + 125)"
+  },
+  {
+    "id": 41,
+    "description": "Bill a desk handling charge per passenger",
+    "old": "fee += 125",
+    "new": "fee += 125 * passengers"
+  },
+  {
+    "id": 42,
+    "description": "Use adult replacement prices for all paid passengers",
+    "old": "fares(case[\"replacement_price\"], case[\"ages\"])",
+    "new": "[case[\"replacement_price\"]] * len(prices)"
+  },
+  {
+    "id": 43,
+    "description": "Measure disruption protection from now",
+    "old": "abs(case[\"replacement_minutes\"] - case[\"minutes\"])",
+    "new": "case[\"replacement_minutes\"]"
+  },
+  {
+    "id": 44,
+    "description": "End price protection at exactly one day",
+    "old": "distance <= 1440",
+    "new": "distance < 1440"
+  },
+  {
+    "id": 45,
+    "description": "Waive fare increases during grace",
+    "old": "if disrupted and distance",
+    "new": "if (disrupted or grace) and distance"
+  },
+  {
+    "id": 46,
+    "description": "Only protect disrupted fare drops on nearby trains",
+    "old": "if disrupted or grace or ticket == \"flex\":",
+    "new": "if (disrupted and distance <= 1440) or grace or ticket == \"flex\":"
+  },
+  {
+    "id": 47,
+    "description": "Return every protected price drop in cash",
+    "old": "voucher = min(surplus, case[\"voucher\"])",
+    "new": "voucher = 0"
+  },
+  {
+    "id": 48,
+    "description": "Forfeit standard price drops as on saver tickets",
+    "old": "voucher = surplus",
+    "new": "voucher = 0"
+  }
+]

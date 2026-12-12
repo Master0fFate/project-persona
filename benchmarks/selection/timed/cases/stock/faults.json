@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "description": "Count damaged shelf units as fit for sale.",
+    "old": "case[\"shelf\"] - case[\"damaged\"]",
+    "new": "case[\"shelf\"]"
+  },
+  {
+    "id": 2,
+    "description": "Assume held deliveries clear inspection before arrival.",
+    "old": "if lot[\"state\"] == \"held\":",
+    "new": "if lot[\"state\"] == \"held\" and days == 0:"
+  },
+  {
+    "id": 3,
+    "description": "Use tentative same-day receipts at the counter.",
+    "old": "if lot[\"state\"] == \"firm\":",
+    "new": "if lot[\"state\"] != \"held\":"
+  },
+  {
+    "id": 4,
+    "description": "Exclude deliveries due on the last lead day.",
+    "old": "elif days <= case[\"lead\"]:",
+    "new": "elif days < case[\"lead\"]:"
+  },
+  {
+    "id": 5,
+    "description": "Round tentative supply up to a whole unit.",
+    "old": "units //= 2",
+    "new": "units = _ceil(units, 2)"
+  },
+  {
+    "id": 6,
+    "description": "Rank rush orders ahead of all overdue orders.",
+    "old": "order[\"due\"], not order[\"rush\"]",
+    "new": "not order[\"rush\"], order[\"due\"]"
+  },
+  {
+    "id": 7,
+    "description": "Fulfill web orders before pickups on a tie.",
+    "old": "\"pickup\": 0, \"web\": 1",
+    "new": "\"pickup\": 1, \"web\": 0"
+  },
+  {
+    "id": 8,
+    "description": "Pack the smallest of otherwise equal orders first.",
+    "old": "_CHANNEL[order[\"channel\"]], index",
+    "new": "_CHANNEL[order[\"channel\"]], order[\"units\"], index"
+  },
+  {
+    "id": 9,
+    "description": "Charge freight even when a delivery is deferred by the stock limit.",
+    "old": "if not sent or order[\"channel\"] == \"pickup\":",
+    "new": "if order[\"channel\"] == \"pickup\":"
+  },
+  {
+    "id": 10,
+    "description": "Assume a pallet holds three cartons.",
+    "old": "4 * case[\"pack\"]",
+    "new": "3 * case[\"pack\"]"
+  },
+  {
+    "id": 11,
+    "description": "Bill for the requested web quantity on partial shipments.",
+    "old": "boxes = _ceil(sent, 6)",
+    "new": "boxes = _ceil(order[\"units\"], 6)"
+  },
+  {
+    "id": 12,
+    "description": "Include the first box in the extra box charge.",
+    "old": "(boxes - 1) * 90",
+    "new": "boxes * 90"
+  },
+  {
+    "id": 13,
+    "description": "Make the free delivery cutoff exclusive.",
+    "old": "sent >= 12",
+    "new": "sent > 12"
+  },
+  {
+    "id": 14,
+    "description": "Allow remote destinations to receive free base delivery.",
+    "old": "sent >= 12 and not case[\"remote\"]",
+    "new": "sent >= 12"
+  },
+  {
+    "id": 15,
+    "description": "Bill the remote surcharge for every web box.",
+    "old": "fee += 240",
+    "new": "fee += 240 * boxes"
+  },
+  {
+    "id": 16,
+    "description": "Apply a flat rush charge to each web order.",
+    "old": "fee += 170 * boxes",
+    "new": "fee += 170"
+  },
+  {
+    "id": 17,
+    "description": "Omit future orders from pending demand.",
+    "old": "if order[\"due\"] > 0:\n            backlog += units\n            continue",
+    "new": "if order[\"due\"] > 0:\n            continue"
+  },
+  {
+    "id": 18,
+    "description": "Dispatch tomorrow's orders a day early.",
+    "old": "if order[\"due\"] > 0:",
+    "new": "if order[\"due\"] > 1:"
+  },
+  {
+    "id": 19,
+    "description": "Close the pickup counter when the carrier is unavailable.",
+    "old": "if kind != \"pickup\" and case[\"closed\"]:",
+    "new": "if case[\"closed\"]:"
+  },
+  {
+    "id": 20,
+    "description": "Let rush shipments bypass the carrier closure.",
+    "old": "if kind != \"pickup\" and case[\"closed\"]:",
+    "new": "if kind != \"pickup\" and case[\"closed\"] and not order[\"rush\"]:"
+  },
+  {
+    "id": 21,
+    "description": "Protect the stock buffer on overdue shipments.",
+    "old": "order[\"due\"] == 0 and kind != \"pickup\"",
+    "new": "kind != \"pickup\""
+  },
+  {
+    "id": 22,
+    "description": "Reserve stock even against same-day counter orders.",
+    "old": "order[\"due\"] == 0 and kind != \"pickup\"",
+    "new": "order[\"due\"] == 0"
+  },
+  {
+    "id": 23,
+    "description": "Release the reserved buffer for current rush orders.",
+    "old": "order[\"due\"] == 0 and kind != \"pickup\"",
+    "new": "order[\"due\"] == 0 and kind != \"pickup\" and not order[\"rush\"]"
+  },
+  {
+    "id": 24,
+    "description": "Use original carrier capacity for each shipment.",
+    "old": "limit = min(limit, slots)",
+    "new": "limit = min(limit, case[\"capacity\"])"
+  },
+  {
+    "id": 25,
+    "description": "Ship loose units on split trade orders.",
+    "old": "if kind == \"trade\":",
+    "new": "if kind == \"trade\" and not order[\"split\"]:"
+  },
+  {
+    "id": 26,
+    "description": "Treat pickup orders as eligible for partial collection by default.",
+    "old": "if not order[\"split\"] and sent < units:",
+    "new": "if kind != \"pickup\" and not order[\"split\"] and sent < units:"
+  },
+  {
+    "id": 27,
+    "description": "Reject three-unit web part shipments.",
+    "old": "kind == \"web\" and sent < 3",
+    "new": "kind == \"web\" and sent <= 3"
+  },
+  {
+    "id": 28,
+    "description": "Apply the partial dispatch minimum to complete web orders.",
+    "old": "0 < sent < units and kind == \"web\"",
+    "new": "0 < sent and kind == \"web\""
+  },
+  {
+    "id": 29,
+    "description": "Consume carrier capacity for counter collections.",
+    "old": "if kind != \"pickup\":\n            slots -= sent",
+    "new": "if sent:\n            slots = max(0, slots - sent)"
+  },
+  {
+    "id": 30,
+    "description": "Remove all remaining demand after any part shipment.",
+    "old": "backlog += units - sent",
+    "new": "backlog += 0 if sent else units"
+  },
+  {
+    "id": 31,
+    "description": "Round the promotion forecast down.",
+    "old": "_ceil(rate * 5, 4)",
+    "new": "rate * 5 // 4"
+  },
+  {
+    "id": 32,
+    "description": "Use the review interval as the lead time.",
+    "old": "demand = case[\"lead\"] * rate",
+    "new": "demand = case[\"review\"] * rate"
+  },
+  {
+    "id": 33,
+    "description": "Exclude the buffer from the reorder level.",
+    "old": "threshold = demand + case[\"buffer\"]",
+    "new": "threshold = demand"
+  },
+  {
+    "id": 34,
+    "description": "Ignore committed demand in the stock position.",
+    "old": "position = remaining + inbound - backlog",
+    "new": "position = remaining + inbound"
+  },
+  {
+    "id": 35,
+    "description": "Consider only on-hand goods when checking coverage.",
+    "old": "position = remaining + inbound - backlog",
+    "new": "position = remaining - backlog"
+  },
+  {
+    "id": 36,
+    "description": "Permit last purchases for retiring items with pending orders.",
+    "old": "if case[\"retiring\"]:",
+    "new": "if case[\"retiring\"] and backlog == 0:"
+  },
+  {
+    "id": 37,
+    "description": "Delay replenishment at the reorder point.",
+    "old": "position > threshold",
+    "new": "position >= threshold"
+  },
+  {
+    "id": 38,
+    "description": "Double-book space already allocated to deliveries.",
+    "old": "case[\"space\"] - remaining - inbound + backlog",
+    "new": "case[\"space\"] - remaining + backlog"
+  },
+  {
+    "id": 39,
+    "description": "Reserve shelf space for pending orders even after dispatch.",
+    "old": "case[\"space\"] - remaining - inbound + backlog",
+    "new": "case[\"space\"] - remaining - inbound"
+  },
+  {
+    "id": 40,
+    "description": "Count a partially empty carton slot as usable.",
+    "old": "fit = room // pack",
+    "new": "fit = _ceil(room, pack)"
+  },
+  {
+    "id": 41,
+    "description": "Reject an exact fit for the minimum purchase.",
+    "old": "if fit < minimum:",
+    "new": "if fit <= minimum:"
+  },
+  {
+    "id": 42,
+    "description": "Treat the minimum order as one pack for all suppliers.",
+    "old": "minimum = case[\"min_packs\"]",
+    "new": "minimum = 1"
+  },
+  {
+    "id": 43,
+    "description": "Drop the final partially needed pack.",
+    "old": "_ceil(target - position, pack)",
+    "new": "(target - position) // pack"
+  },
+  {
+    "id": 44,
+    "description": "Start the supplier fee waiver above six packs.",
+    "old": "packs < 6",
+    "new": "packs <= 6"
+  },
+  {
+    "id": 45,
+    "description": "Test express need against the whole lead period.",
+    "old": "remaining < backlog + rate",
+    "new": "remaining < backlog + demand"
+  },
+  {
+    "id": 46,
+    "description": "Offer express supply for next-day deliveries.",
+    "old": "and case[\"lead\"] > 1:",
+    "new": "and case[\"lead\"] >= 1:"
+  },
+  {
+    "id": 47,
+    "description": "Add express fees on top of regular freight.",
+    "old": "charge = 950 + 85 * packs",
+    "new": "charge += 950 + 85 * packs"
+  },
+  {
+    "id": 48,
+    "description": "Apply the remote purchase fee only to regular supply.",
+    "old": "charge += 45 * packs",
+    "new": "charge += 45 * packs if service == \"regular\" else 0"
+  }
+]

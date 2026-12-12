@@ -42,7 +42,7 @@ print('\\nRESULT', json.dumps([r.wasSuccessful(), sorted(r.started), sorted(r.pa
 """
 
 
-def variants(tree):
+def changes(tree):
     """Offer one local edit per site before trying further edits at the same site."""
     compares = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt,
                 ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.In: ast.NotIn, ast.NotIn: ast.In,
@@ -106,13 +106,18 @@ def variants(tree):
             replacement = copy.copy(node) if field else value
             if field:
                 setattr(replacement, field, value)
-            changed = copy.deepcopy(tree, {id(node): replacement})
-            code = ast.unparse(ast.fix_missing_locations(changed))
-            try:
-                compile(code, '<variant>', 'exec')
-            except (SyntaxError, ValueError):
-                continue
-            yield node.lineno, reason, code
+            yield node, replacement, reason
+
+
+def variants(tree):
+    for node, replacement, reason in changes(tree):
+        changed = copy.deepcopy(tree, {id(node): replacement})
+        code = ast.unparse(ast.fix_missing_locations(changed))
+        try:
+            compile(code, '<variant>', 'exec')
+        except (SyntaxError, ValueError):
+            continue
+        yield node.lineno, reason, code
 
 
 def trial(filename, source, tests, timeout, fixtures):

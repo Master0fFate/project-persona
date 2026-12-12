@@ -2,7 +2,6 @@
 """Select a small regression suite for a trusted, pure Python function of one JSON input."""
 import argparse
 import ast
-import copy
 import itertools
 import json
 import keyword
@@ -21,43 +20,9 @@ def check(condition, message):
         raise ValueError(message)
 
 
-def extra_edits(tree):
-    """Probe boundary shifts, defaults, dropped updates and precedence."""
-    def edit(node, replacement):
-        changed = copy.deepcopy(tree, {id(node): replacement})
-        return ast.unparse(ast.fix_missing_locations(changed))
-
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Constant) and type(node.value) is int:
-            for delta in (-1, 1):
-                yield node.lineno, 'move constant', edit(node, ast.Constant(node.value + delta))
-        elif isinstance(node, ast.Constant) and type(node.value) is bool:
-            yield node.lineno, 'flip flag', edit(node, ast.Constant(not node.value))
-        elif isinstance(node, (ast.Assign, ast.AnnAssign)):
-            yield node.lineno, 'skip assignment', edit(node, ast.Pass())
-        elif isinstance(node, ast.Subscript) and isinstance(node.ctx, ast.Load):
-            if isinstance(node.slice, ast.Slice):
-                yield node.lineno, 'ignore slice', edit(node, node.value)
-        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            if node.func.id in ('min', 'max') and len(node.args) == 2:
-                for value in node.args:
-                    yield node.lineno, 'ignore limit', edit(node, value)
-        if isinstance(node, ast.If):
-            if len(node.orelse) == 1 and isinstance(node.orelse[0], ast.If):
-                other = node.orelse[0]
-                swap = ast.If(other.test, other.body, [ast.If(node.test, node.body, other.orelse)])
-                yield node.lineno, 'swap priorities', edit(node, swap)
-        if isinstance(node, ast.Compare) and len(node.ops) == 1:
-            if isinstance(node.ops[0], (ast.Lt, ast.LtE, ast.Gt, ast.GtE)):
-                for delta in (ast.Add(), ast.Sub()):
-                    limit = ast.BinOp(node.comparators[0], delta, ast.Constant(1))
-                    moved = ast.Compare(node.left, node.ops, [limit])
-                    yield node.lineno, 'shift limit', edit(node, moved)
-
-
 def load(source, name):
     scope = {'__name__': '_replay_subject'}
-    exec(compile(source, '<subject>', 'exec'), scope)
+    exec(compile(source, '<subject>', 'exec') if isinstance(source, str) else source, scope)
     check(callable(scope.get(name)), f'Missing function {name}')
     return scope[name]
 
@@ -117,19 +82,23 @@ def risks(source, path):
     return planned
 
 
-def signals(tree, function, serialized, expected, limit, proposed):
-    from challenge import variants
+REVIEW = 32
+
+
+def signals(tree, function, serialized, expected, limit, proposed, quick=False):
+    from decisions import probes
     hits = [set() for _ in serialized]
     signatures = {}
-    seen = set()
     errors = 0
-    streams = itertools.zip_longest(variants(tree), extra_edits(tree))
-    generic = (e for e in itertools.chain.from_iterable(streams) if e)
+    reviewed = ((line, reason, REVIEW, code) for line, reason, code in proposed)
+    # Every trial receives fresh input. Flat records need only a shallow copy.
+    rows = list(map(json.loads, serialized))
+    flat = all(type(row) is dict and not any(isinstance(v, (list, dict)) for v in row.values())
+               for row in rows)
     unused = []
-    for line, reason, changed in itertools.chain(proposed, itertools.islice(generic, limit)):
-        if changed in seen:
-            continue
-        seen.add(changed)
+    count = 0
+    for line, reason, importance, changed in itertools.chain(reviewed, probes(tree, limit, quick)):
+        count += 1
         try:
             probe = load(changed, function)
         except Exception:
@@ -140,7 +109,7 @@ def signals(tree, function, serialized, expected, limit, proposed):
         changed_ids = []
         for i, raw in enumerate(serialized):
             try:
-                result = encode(probe(json.loads(raw)))
+                result = encode(probe(rows[i].copy() if flat else json.loads(raw)))
             except Exception:
                 errors += 1
                 continue
@@ -151,17 +120,15 @@ def signals(tree, function, serialized, expected, limit, proposed):
             if reason.startswith('review'):
                 unused.append(reason)
             continue
-        # A reviewed business risk and an exact boundary outrank a speculative
-        # constant adjustment. Repeating the same observation never stacks weight.
-        importance = (4 if reason.startswith('review') else
-                      3 if reason == 'change comparison' else
-                      1 if reason in ('shift limit', 'move constant') else 2)
+        # Give extra weight to changes few of the eligible inputs can expose.
+        if importance < REVIEW and 20 * len(fingerprint) < len(rows):
+            importance *= 2
         if fingerprint not in signatures or importance > signatures[fingerprint][2]:
             signatures[fingerprint] = (line, reason, importance)
     for j, (indices, (_, _, weight)) in enumerate(signatures.items()):
         for i in indices:
-            hits[i].update(range(4*j, 4*j + weight))
-    print(f'{len(seen)} trial edits. {errors} load or call errors ignored.', file=sys.stderr)
+            hits[i].update(range(REVIEW*j, REVIEW*j + weight))
+    print(f'{count} trial edits. {errors} load or call errors ignored.', file=sys.stderr)
     if unused:
         print('No changed output for ' + ', '.join(unused), file=sys.stderr)
     return hits, signatures
@@ -170,6 +137,18 @@ def signals(tree, function, serialized, expected, limit, proposed):
 def checks(ids, count):
     check(isinstance(ids, list) and all(type(i) is int and 0 <= i < count for i in ids)
           and len(set(ids)) == len(ids), 'Expected distinct, in-range integer indices')
+
+
+def interactions(paths, signatures):
+    """Break ties with pairs of effects seen on the same input. Bound the feature count."""
+    active = [[] for _ in paths]
+    for j, (indices, (_, _, weight)) in enumerate(signatures.items()):
+        if j >= 48:
+            break
+        if weight >= 3:
+            for i in indices:
+                active[i].append(j)
+    return [route.union(itertools.combinations(ids, 2)) for route, ids in zip(paths, active)]
 
 
 def choose(hits, paths, budget, keep):
@@ -223,11 +202,11 @@ def worker(args):
         check(len(ids) == args.budget and set(args.keep) <= set(ids), 'Wrong size or missing mandatory input')
     proposed = risks(source, args.risks)
     expected, paths = controls(source, args.function, serialized)
-    hits, signatures = signals(tree, args.function, serialized, expected, args.limit, proposed)
+    hits, signatures = signals(tree, args.function, serialized, expected, args.limit, proposed, args.quick)
     if not args.audit:
-        ids = choose(hits, paths, args.budget, args.keep)
+        ids = choose(hits, interactions(paths, signatures), args.budget, args.keep)
     covered = set().union(*(hits[i] for i in ids))
-    patterns = {key // 4 for key in covered}
+    patterns = {key // REVIEW for key in covered}
     points = sum(data[2] for data in signatures.values())
     print(f'{len(ids)} cases distinguish {len(patterns)}/{len(signatures)} observable change patterns. '
           f'Priority score {len(covered)}/{points}.',
@@ -252,6 +231,8 @@ def main():
     parser.add_argument('--keep', type=int, nargs='+', default=[])
     parser.add_argument('--audit', type=Path)
     parser.add_argument('--risks', type=Path, help='trusted JSON source replacements from a domain review')
+    parser.add_argument('--quick', action='store_true',
+                        help='Skip arithmetic operator and one-unit shifts for a fast first pass')
     parser.add_argument('--limit', type=int, default=650)
     parser.add_argument('--timeout', type=int, default=120)
     parser.add_argument('--approved-tests', action='store_true',

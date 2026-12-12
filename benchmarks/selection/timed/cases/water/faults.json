@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "description": "Use the default estimate when recorded use is zero",
+    "old": "if normal is None:",
+    "new": "if not normal:"
+  },
+  {
+    "id": 2,
+    "description": "Estimate zero consumption at an unoccupied property without history",
+    "old": "max(1, case[\"residents\"])",
+    "new": "case[\"residents\"]"
+  },
+  {
+    "id": 3,
+    "description": "Use an unadjusted monthly history",
+    "old": "(normal * case[\"days\"] + 15) // 30",
+    "new": "normal"
+  },
+  {
+    "id": 4,
+    "description": "Round the historical volume down",
+    "old": "case[\"days\"] + 15) // 30",
+    "new": "case[\"days\"]) // 30"
+  },
+  {
+    "id": 5,
+    "description": "Use bankers rounding for a half unit",
+    "old": "(normal * case[\"days\"] + 15) // 30",
+    "new": "round(normal * case[\"days\"] / 30)"
+  },
+  {
+    "id": 6,
+    "description": "Treat an actual zero reading as missing",
+    "old": "if current is None:",
+    "new": "if not current:"
+  },
+  {
+    "id": 7,
+    "description": "Overwrite pending estimates on the next estimated bill",
+    "old": "case[\"estimated\"] + normal",
+    "new": "normal"
+  },
+  {
+    "id": 8,
+    "description": "Subtract earlier estimates before a meter reading is available",
+    "old": "return normal, case[\"estimated\"]",
+    "new": "return max(0, normal - case[\"estimated\"]), case[\"estimated\"]"
+  },
+  {
+    "id": 9,
+    "description": "Treat a register rollover as a backwards reading",
+    "old": "(current - previous) % REGISTER",
+    "new": "abs(current - previous)"
+  },
+  {
+    "id": 10,
+    "description": "Count one unit too few on rollover",
+    "old": "REGISTER = 100000",
+    "new": "REGISTER = 99999"
+  },
+  {
+    "id": 11,
+    "description": "Lose use on the retired meter",
+    "old": "volume = old_meter + current",
+    "new": "volume = current"
+  },
+  {
+    "id": 12,
+    "description": "Ignore rollover on a removed meter",
+    "old": "(case[\"removed_at\"] - previous) % REGISTER",
+    "new": "max(0, case[\"removed_at\"] - previous)"
+  },
+  {
+    "id": 13,
+    "description": "Keep estimates when the meter changes",
+    "old": "net = volume - case[\"estimated\"]",
+    "new": "net = volume if case[\"removed_at\"] is not None else volume - case[\"estimated\"]"
+  },
+  {
+    "id": 14,
+    "description": "Forget to clear earlier estimates on an actual read",
+    "old": "return max(0, net), 0,",
+    "new": "return max(0, net), case[\"estimated\"],"
+  },
+  {
+    "id": 15,
+    "description": "Forfeit excess estimated consumption",
+    "old": "0, max(0, -net)",
+    "new": "0, 0"
+  },
+  {
+    "id": 16,
+    "description": "Withhold credits on meter replacement bills",
+    "old": "reversal = overestimate * 12",
+    "new": "reversal = overestimate * 12 if case[\"removed_at\"] is None else 0"
+  },
+  {
+    "id": 17,
+    "description": "Give relief for uncertified repairs",
+    "old": "if not case[\"repaired\"] or case[\"current\"] is None:",
+    "new": "if case[\"current\"] is None:"
+  },
+  {
+    "id": 18,
+    "description": "Require more than double the normal consumption",
+    "old": "if volume < 2 * normal",
+    "new": "if volume <= 2 * normal"
+  },
+  {
+    "id": 19,
+    "description": "Allow a leak adjustment without positive historical use",
+    "old": "volume < 2 * normal or normal == 0",
+    "new": "volume < 2 * normal"
+  },
+  {
+    "id": 20,
+    "description": "Rebate half of all consumption",
+    "old": "excess = volume - normal",
+    "new": "excess = volume"
+  },
+  {
+    "id": 21,
+    "description": "Round up odd leak allowances",
+    "old": "excess // 2",
+    "new": "(excess + 1) // 2"
+  },
+  {
+    "id": 22,
+    "description": "Cap the excess before calculating relief",
+    "old": "min(150, excess // 2)",
+    "new": "min(150, excess) // 2"
+  },
+  {
+    "id": 23,
+    "description": "Count the second resident for a basic allowance increase",
+    "old": "case[\"residents\"]) - 2",
+    "new": "case[\"residents\"]) - 1"
+  },
+  {
+    "id": 24,
+    "description": "Permit unlimited extra resident allowances",
+    "old": "min(6, case[\"residents\"])",
+    "new": "case[\"residents\"]"
+  },
+  {
+    "id": 25,
+    "description": "Replace household extras with medical extras",
+    "old": "daily += 2",
+    "new": "daily = 5"
+  },
+  {
+    "id": 26,
+    "description": "Use a full month for the basic allowance",
+    "old": "min(units, daily * days)",
+    "new": "min(units, daily * 30)"
+  },
+  {
+    "id": 27,
+    "description": "Measure the second band from zero",
+    "old": "min(units - basic, 4 * days)",
+    "new": "min(units - basic, max(0, 4 * days - basic))"
+  },
+  {
+    "id": 28,
+    "description": "Charge the top rate on all use once exceeded",
+    "old": "basic * 12 + regular * 24 + high * 42",
+    "new": "(basic + regular + high) * 42 if high else basic * 12 + regular * 24"
+  },
+  {
+    "id": 29,
+    "description": "Apply relief only to sewer charges",
+    "old": "bands(case, volume - allowance)",
+    "new": "bands(case, volume)"
+  },
+  {
+    "id": 30,
+    "description": "Bill septic properties in winter",
+    "old": "if case[\"septic\"]:",
+    "new": "if case[\"septic\"] and not case[\"summer\"]:"
+  },
+  {
+    "id": 31,
+    "description": "Omit leak relief from sewer charges",
+    "old": "units = volume - allowance",
+    "new": "units = volume"
+  },
+  {
+    "id": 32,
+    "description": "Apply a winter sewer cap year round",
+    "old": "if case[\"summer\"] and case[\"winter_daily\"]",
+    "new": "if case[\"winter_daily\"]"
+  },
+  {
+    "id": 33,
+    "description": "Treat a zero sewer cap as absent",
+    "old": "case[\"winter_daily\"] is not None",
+    "new": "case[\"winter_daily\"]"
+  },
+  {
+    "id": 34,
+    "description": "Use a daily cap as a whole bill limit",
+    "old": "cap = case[\"winter_daily\"] * case[\"days\"]",
+    "new": "cap = case[\"winter_daily\"]"
+  },
+  {
+    "id": 35,
+    "description": "Waive service fees when there is no water use",
+    "old": "service = service_charge(case)",
+    "new": "service = service_charge(case) if volume else 0"
+  },
+  {
+    "id": 36,
+    "description": "Restrict the large meter tariff to larger households",
+    "old": "27 if case[\"large\"] else 17",
+    "new": "27 if case[\"large\"] and case[\"residents\"] > 2 else 17"
+  },
+  {
+    "id": 37,
+    "description": "Give automatic assistance for medical status",
+    "old": "if not case[\"assisted\"]:",
+    "new": "if not case[\"assisted\"] and not case[\"medical\"]:"
+  },
+  {
+    "id": 38,
+    "description": "Round half the daily service fee before proration",
+    "old": "service // 2",
+    "new": "service // case[\"days\"] // 2 * case[\"days\"]"
+  },
+  {
+    "id": 39,
+    "description": "Rebate every consumption band",
+    "old": "rebate = assistance(case, basic, service)",
+    "new": "rebate = assistance(case, volume - allowance, service)"
+  },
+  {
+    "id": 40,
+    "description": "Apply the subsidy cap only to consumption",
+    "old": "min(subsidy, 1000)",
+    "new": "service // 2 + min(basic * 6, 1000)"
+  },
+  {
+    "id": 41,
+    "description": "Remove the medical drought exemption",
+    "old": "if not case[\"drought\"] or case[\"medical\"]:",
+    "new": "if not case[\"drought\"]:"
+  },
+  {
+    "id": 42,
+    "description": "Exempt assisted accounts from drought charges",
+    "old": "if not case[\"drought\"] or case[\"medical\"]:",
+    "new": "if not case[\"drought\"] or case[\"medical\"] or case[\"assisted\"]:"
+  },
+  {
+    "id": 43,
+    "description": "Start collection fees after the balance exceeds five dollars",
+    "old": "balance < 500",
+    "new": "balance <= 500"
+  },
+  {
+    "id": 44,
+    "description": "Start collection fees one day early",
+    "old": "case[\"overdue\"] <= 14",
+    "new": "case[\"overdue\"] < 14"
+  },
+  {
+    "id": 45,
+    "description": "Suspend collection fees only for recent payment plans",
+    "old": "if case[\"plan\"]:",
+    "new": "if case[\"plan\"] and case[\"overdue\"] <= 30:"
+  },
+  {
+    "id": 46,
+    "description": "Drop the minimum late fee",
+    "old": "max(50, balance * 3 // 100)",
+    "new": "balance * 3 // 100"
+  },
+  {
+    "id": 47,
+    "description": "Drop the cap on late fees",
+    "old": "min(400, max(50, balance * 3 // 100))",
+    "new": "max(50, balance * 3 // 100)"
+  },
+  {
+    "id": 48,
+    "description": "Discard a credit on the opening balance",
+    "old": "total = case[\"balance\"] + charges",
+    "new": "total = max(0, case[\"balance\"]) + charges"
+  }
+]

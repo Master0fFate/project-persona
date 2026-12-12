@@ -2,6 +2,7 @@
 
 from collections import Counter
 from functools import lru_cache
+from itertools import combinations
 from math import lcm
 from operator import index
 from random import Random
@@ -102,4 +103,34 @@ def select(rows, budget, paths=None) -> list[int]:
                 break
         if winner is None or score(chosen) > score(winner):
             winner = chosen
+
+    # A single replacement cannot move past two rows that protect each other's
+    # gaps. For small suites try replacing them together. Sort by the number of
+    # uncovered features a row can add. Stop as soon as the sum cannot improve.
+    if 2 <= k <= 16 and score(winner)[0] < full[0]:
+        for _ in range(2):
+            changed = False
+            for left, right in combinations(range(k), 2):
+                fixed = [i for j, i in enumerate(winner) if j not in (left, right)]
+                base, _ = cover(fixed)
+                needed = score(winner)[0] - base.bit_count()
+                gains = {}
+                for i in pool:
+                    extra = primary[i] & ~base
+                    if extra:
+                        gains.setdefault(extra, i)
+                best = sorted(((m.bit_count(), m) for m in gains), reverse=True)[:128]
+                for pos, (ca, a) in enumerate(best):
+                    if 2 * ca <= needed:
+                        break
+                    for cb, b in best[pos+1:]:
+                        if ca + cb <= needed:
+                            break
+                        value = (a | b).bit_count()
+                        if value > needed:
+                            winner[left], winner[right] = gains[a], gains[b]
+                            changed = True
+                            needed = value
+            if not changed:
+                break
     return winner

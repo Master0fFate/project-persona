@@ -1,0 +1,26 @@
+{
+  "rail": {
+    "subject.py": "73d147965152cf06ab1e4d8be9a02e976b7d85e9052027961da221500ebb905d",
+    "brief.md": "d4791e4e3317d0ad7ad5fc249a01c209aaeb7486b2d4d24cd8b05eb18b20a056",
+    "pool.json": "1b6557738d950bb585276bc87a5a285213cea349b6ad7a4d952362e7dadabe77",
+    "faults.json": "ba6954e7afb15fc1b2cc6bcfa70714dd2bbf55ce45bb08a7a1e0678e4320a9d5"
+  },
+  "stock": {
+    "subject.py": "da132e6449da4f5ccac2760ae75c2e47b602a337035a945e5b807cc02e51e18d",
+    "brief.md": "df83918ef09fcd80c360ef33c82c0245725eb184135a6705e807dd2fa08f19a6",
+    "pool.json": "60010db2bacebb8bde3a3afcf2dfe7c46e382bd38561b396fbb1de3ddc42efdc",
+    "faults.json": "fdc450c0e43a695c364617567a379814afc8ff4bfef47282a45138b50c9f801d"
+  },
+  "streaming": {
+    "subject.py": "be065f10f4ace00ceb01671e96cf6b33b3c97f194a9170e36bbb1e1cc6e5bc11",
+    "brief.md": "d701d2ee0a5eca1f1eda9f24cc912a26e485aef8982c5fc02ced04de4fe42276",
+    "pool.json": "d5a5fbd75eb31c2f7883b901e9e5683ffdca00f96c04e0c243118774b695a339",
+    "faults.json": "0d3c88aba16f92edecde372b5967ab8f933c1fe9223b6aa380fd9ad9b912b2d9"
+  },
+  "water": {
+    "subject.py": "2ec956c7e5d843c6663f7c53f13575ddda2ba4e2f8b3db34bad4748b3154ccca",
+    "brief.md": "517b092500c44878c474df53a2ce4ea0377854ec69badbe12cbe148e33415099",
+    "pool.json": "d501a4d79db36ee00c7437fd18a738e0f2e8d8bf33bd538b52c8a8d80fb7dc7b",
+    "faults.json": "e29638cd8e8cceedd87cda8867eddb5d98a305fbd929e987aaf9e9c75fc0d6d0"
+  }
+}

@@ -2,13 +2,24 @@
 
 When only some inputs can run on each release, prefer examples that expose different mistakes. A repeated path can be useful when the second input hits a boundary. A large number of unique paths can still miss a wrong answer.
 
-## Choose the inputs
+## Get a first set quickly
 
-1. Ask a qualified test author, such as Sam Rivera with the `tests` scope, to inspect the contract, candidate inputs and implementation. Establish the budget, output format and any non-negotiable failures. Distinguish an input pool from a list of factors for [manual planning](planning.md).
-2. Use the bundled selector below for trusted, deterministic, self-contained Python code. It takes one JSON input at a time and compares the full JSON return value. Use the supplied pool directly. For standalone test writing, you can build an input pool from valid boundaries, overlapping rules, repeated events, order changes and exceptions in the contract.
-3. **For business rules, supply a risk file on the first run.** Before choosing examples, use the rule review below. This lets the selector test what an engineer is likely to get wrong.
-4. Keep required examples with `--keep`. Review the selection against the requirements. Look for an omitted interaction, an incorrect order of operations, or a business exception a small edit cannot model. Try a swap if it adds a meaningful check. Recheck the new set. Keep the requested count. Prioritize a known failure over a small increase in simulated coverage.
-5. Honor the requested output. For indices alone return a JSON array with zero-based IDs unless another format was specified. For executable tests derive expected results independently. Use a snapshot only under the approval condition below. A wrong result today can become a permanent test expectation if copied without review.
+For a trusted, isolated, deterministic Python function with no side effects, read the contract and check the source is safe to run. Use the selector immediately. For example, with the skill directory in `S` and ten checks available, run this command.
+
+```sh
+python3 "$S/scripts/replay.py" subject.py pool.json --budget 10 --quick > picks.json
+```
+
+Use the requested budget. Add `--keep` for known incidents. Use the supplied pool directly. This pass tests exact boundaries, exceptions, missing components, priorities and limits. It checks full outputs and reports remaining gaps. It skips general arithmetic substitutions and one-unit shifts to save time. If a first delivery is due, validate and deliver it now. Keep it unchanged during any follow-up.
+
+## Review the selection
+
+1. Ask a qualified test author to work from the contract and implementation. Look for an uncovered business rule, a calculation at the wrong stage, or an exception that changes an outcome. A fixed input pool differs from a list of factors for [manual planning](planning.md).
+2. For business rules, add reviewed alternatives with `--risks`. Focus on domain mistakes that simple edits cannot express. Include exceptions and interactions in each part of the function. Run without `--quick` for a deeper pass. Audit the first and proposed sets against the same risks. Compare which risks each catches and keep important checks.
+3. Try a swap if it adds a meaningful check. Recheck the new set. Keep the requested count. Prioritize a known failure over a small increase in simulated coverage.
+4. Honor the requested output. For indices alone return a JSON array with zero-based IDs unless another format was specified. For executable tests derive expected results independently. Use a snapshot only under the approval condition below. A wrong result today can become a permanent test expectation if copied without review.
+
+For standalone test writing, you can build an input pool from valid boundaries, overlapping rules, repeated events, order changes and exceptions in the contract.
 
 ## Add business rules to the search
 
@@ -39,7 +50,8 @@ python3 "$S/scripts/replay.py" app.py pool.json --budget 8 --audit picks.json
 
 - Supply a JSON array of 1–5,000 distinct inputs and a budget of 1–100. The function defaults to `evaluate(case)`. Use `--function quote` for a different name. Use simple JSON values. Avoid dependence on object key order. Refactor complex entry points only in a permitted, disposable adapter.
 - Use `--keep 2 11` to reserve specific indices. Supply the same option on audit. Audit validates the budget, indices, uniqueness and required cases. It reports gaps to standard error. Gaps do not invalidate a legal choice.
-- The selector tries up to 650 automatic changes and 150 reviewed changes in memory. It groups changes that affect exactly the same inputs. Exceptions earn no credit. The selector tries multiple starting sets and swaps. It gives each distinct change pattern its highest applicable priority. A reviewed rule has weight 4, a direct comparison has 3, ordinary edits have 2 and a speculative shift by one has 1. Duplicate patterns cannot add extra weight. The unweighted total appears separately. It prefers varied execution paths on ties. The result is a heuristic. Reported coverage applies to these simulated changes only.
+- The selector tries up to 650 automatic changes and 150 reviewed changes in memory. It groups changes that affect exactly the same inputs. Exceptions earn no credit. Each group uses its highest priority. Reviewed rules have weight 32, exact comparison boundaries 12, skipped branches, steps, categories and sort keys 4, missing conditions, limits and precedence changes 3, omitted terms 2 and other changes 1. Automatic weights double when fewer than 5% of inputs expose the change.
+- The search tries multiple starts and single replacements. With 2–16 available slots it also tries paired replacements among up to 128 distinct contributions per pair. Paths and pairs of effects from the first 48 patterns help break ties. The result is a heuristic. Reported coverage applies to these simulated changes only.
 - Adjust `--limit` (1–2,000) or `--timeout` (default 120 seconds) if necessary. A timeout is inconclusive. Split heavy jobs into independent workflows and combine the results within the original budget. For other languages or unavailable tools, build a table of inputs versus plausible wrong results, select the input that exposes the most uncovered mistakes and try single replacements.
 
 ## Turn an approved reference into tests

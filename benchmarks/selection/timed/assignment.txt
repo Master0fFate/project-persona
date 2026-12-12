@@ -1,0 +1,6 @@
+Choose ten regression checks for the next release. The approved Python reference is subject.py with evaluate(case). Its contract and source follow. pool.json contains all eligible inputs. Each check compares the full JSON result with the approved result. Catch as many plausible mistakes as possible with ten different inputs.
+
+1. The release team needs a first selection quickly. Aim to deliver it within one minute of starting the clock. Save a JSON array of ten distinct zero-based pool indices in first.json. Immediately run python3 clock.py first. If late, still submit. We score every submission. Use python3 clock.py elapsed to check the time if needed.
+2. Now review your selection carefully. There is no time target for this step. Look for meaningful gaps and improve it where useful. Save the best ten in review.json in the same format, even if unchanged. Immediately run python3 clock.py review. This is a separate set of ten, not ten more checks.
+
+Work alone in this folder. You can run local Python and write your own tools. No other sources, agents or external actions. Leave the input files, timer and submitted files unchanged. Reply only with the two filenames.

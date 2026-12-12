@@ -20,6 +20,11 @@ def verify(task, group, round_id, metrics, root):
     label = f'{task}/{group}/{round_id}'
     case = HERE / 'cases' / task
     indices = HERE / 'submissions' / group / round_id / f'{task}.json'
+    verify_files(case, indices, metrics, root, label)
+
+
+def verify_files(case, indices, metrics, root, label):
+    """Run an archived selection as executable tests on every changed copy."""
     subject = root / 'subject.py'
     source = (case / 'subject.py').read_text(encoding='utf-8')
     subject.write_text(source, encoding='utf-8')

@@ -1,0 +1,290 @@
+[
+  {
+    "id": 1,
+    "description": "Prorate all monthly charges on a fixed thirty-day month.",
+    "old": "+ length // 2) // length",
+    "new": "+ 15) // 30"
+  },
+  {
+    "id": 2,
+    "description": "Always round partial-cycle charges down.",
+    "old": "+ length // 2) // length",
+    "new": ") // length"
+  },
+  {
+    "id": 3,
+    "description": "Count the switch day under the old plan as well.",
+    "old": "change - trial)",
+    "new": "change - trial + 1)"
+  },
+  {
+    "id": 4,
+    "description": "End the trial as soon as the new plan starts.",
+    "old": "second = length - max(trial, change)",
+    "new": "second = length - change"
+  },
+  {
+    "id": 5,
+    "description": "Round unchanged plan segments separately.",
+    "old": "if start == finish:",
+    "new": "if change == 0 and start == finish:"
+  },
+  {
+    "id": 6,
+    "description": "Use the final plan's price retroactively.",
+    "old": "_PLANS[start][0], first",
+    "new": "_PLANS[finish][0], first"
+  },
+  {
+    "id": 7,
+    "description": "Use only the current plan to decide initial guest eligibility.",
+    "old": "first if start != \"basic\"",
+    "new": "first if finish != \"basic\""
+  },
+  {
+    "id": 8,
+    "description": "Keep charging for guests after a downgrade to basic.",
+    "old": "second if finish != \"basic\" else 0",
+    "new": "second"
+  },
+  {
+    "id": 9,
+    "description": "Round the guest line after grouping all seats.",
+    "old": "_prorate(325, guest_days, length) * case[\"guests\"]",
+    "new": "_prorate(325 * case[\"guests\"], guest_days, length)"
+  },
+  {
+    "id": 10,
+    "description": "Charge only one guest supplement per account.",
+    "old": "* case[\"guests\"]",
+    "new": "* min(1, case[\"guests\"])"
+  },
+  {
+    "id": 11,
+    "description": "Waive the entire sports charge when the closing plan is Plus.",
+    "old": "if case[\"sports\"]:\n        sports_days",
+    "new": "if case[\"sports\"] and finish != \"plus\":\n        sports_days"
+  },
+  {
+    "id": 12,
+    "description": "Bill opening Max days as a separate sports pass.",
+    "old": "first if start != \"max\" else 0",
+    "new": "first"
+  },
+  {
+    "id": 13,
+    "description": "Round each sports period separately.",
+    "old": "_prorate(475, sports_days, length)",
+    "new": "_prorate(475, first if start != \"max\" else 0, length) + _prorate(475, second if finish != \"max\" else 0, length)"
+  },
+  {
+    "id": 14,
+    "description": "Extend the welcome offer to the first renewal.",
+    "old": "case[\"months\"] == 0",
+    "new": "case[\"months\"] <= 1"
+  },
+  {
+    "id": 15,
+    "description": "Forget the welcome savings ceiling.",
+    "old": "min(500, base // 2)",
+    "new": "base // 2"
+  },
+  {
+    "id": 16,
+    "description": "Apply the student offer before verification.",
+    "old": "offer == \"student\" and case[\"verified\"]",
+    "new": "offer == \"student\""
+  },
+  {
+    "id": 17,
+    "description": "Round the student discount to the nearest cent.",
+    "old": "base * 30 // 100",
+    "new": "(base * 30 + 50) // 100"
+  },
+  {
+    "id": 18,
+    "description": "Test the bundle minimum against the monthly list price.",
+    "old": "base >= 900",
+    "new": "_PLANS[case[\"next\"]][0] >= 900"
+  },
+  {
+    "id": 19,
+    "description": "Give the bundle rebate without a sports enrollment.",
+    "old": "base >= 900 and case[\"sports\"]",
+    "new": "base >= 900"
+  },
+  {
+    "id": 20,
+    "description": "Start loyalty savings one renewal late.",
+    "old": "case[\"months\"] >= 12",
+    "new": "case[\"months\"] > 12"
+  },
+  {
+    "id": 21,
+    "description": "Combine the offer and loyalty savings.",
+    "old": "max(coupon, loyalty)",
+    "new": "coupon + loyalty"
+  },
+  {
+    "id": 22,
+    "description": "Let any positive coupon displace larger loyalty savings.",
+    "old": "max(coupon, loyalty)",
+    "new": "coupon or loyalty"
+  },
+  {
+    "id": 23,
+    "description": "Apply percentage savings to all extras.",
+    "old": "discount = _discount(case, base)",
+    "new": "discount = _discount(case, base + extras)"
+  },
+  {
+    "id": 24,
+    "description": "Calculate tax before discounts.",
+    "old": "subtotal * case[\"tax_bp\"]",
+    "new": "(base + extras) * case[\"tax_bp\"]"
+  },
+  {
+    "id": 25,
+    "description": "Omit add-ons from the tax base.",
+    "old": "subtotal * case[\"tax_bp\"]",
+    "new": "(base - discount) * case[\"tax_bp\"]"
+  },
+  {
+    "id": 26,
+    "description": "Round half-cent tax ties down.",
+    "old": "+ 5000) // 10000",
+    "new": "+ 4999) // 10000"
+  },
+  {
+    "id": 27,
+    "description": "Apply unused account credit to old debt.",
+    "old": "min(case[\"credit\"], total)",
+    "new": "min(case[\"credit\"], total + case[\"arrears\"])"
+  },
+  {
+    "id": 28,
+    "description": "Limit credit to charges before tax.",
+    "old": "min(case[\"credit\"], total)",
+    "new": "min(case[\"credit\"], subtotal)"
+  },
+  {
+    "id": 29,
+    "description": "Forfeit unused account credit after settlement.",
+    "old": "case[\"credit\"] - used, open_balance",
+    "new": "0, open_balance"
+  },
+  {
+    "id": 30,
+    "description": "Use new payments for this cycle only.",
+    "old": "min(case[\"payment\"], due)",
+    "new": "min(case[\"payment\"], total - used)"
+  },
+  {
+    "id": 31,
+    "description": "Carry over excess payment as wallet credit.",
+    "old": "case[\"credit\"] - used, open_balance",
+    "new": "case[\"credit\"] - used + case[\"payment\"] - paid, open_balance"
+  },
+  {
+    "id": 32,
+    "description": "End the grace period on day three.",
+    "old": "case[\"late\"] <= 3",
+    "new": "case[\"late\"] < 3"
+  },
+  {
+    "id": 33,
+    "description": "Require payment beyond old debt to restore grace.",
+    "old": "paid >= case[\"arrears\"]",
+    "new": "paid > case[\"arrears\"]"
+  },
+  {
+    "id": 34,
+    "description": "Restore access on any partial payment against old debt.",
+    "old": "paid >= case[\"arrears\"]",
+    "new": "paid > 0"
+  },
+  {
+    "id": 35,
+    "description": "Keep the opening plan active for streaming.",
+    "old": "plan = case[\"next\"]",
+    "new": "plan = case[\"plan\"]"
+  },
+  {
+    "id": 36,
+    "description": "Honor guest reservations on Basic.",
+    "old": "case[\"guests\"] if plan != \"basic\" else 0",
+    "new": "case[\"guests\"]"
+  },
+  {
+    "id": 37,
+    "description": "Require a separate live pass even on Max.",
+    "old": "case[\"sports\"] or plan == \"max\"",
+    "new": "case[\"sports\"]"
+  },
+  {
+    "id": 38,
+    "description": "Allow live sports during the grace period.",
+    "old": "return 1, min(height, 1080), 0, False",
+    "new": "return 1, min(height, 1080), 0, sports"
+  },
+  {
+    "id": 39,
+    "description": "Keep the original resolution limit during grace.",
+    "old": "return 1, min(height, 1080), 0, False",
+    "new": "return 1, height, 0, False"
+  },
+  {
+    "id": 40,
+    "description": "Extend trial stream limits to the first paid days.",
+    "old": "case[\"trial\"] == case[\"length\"]",
+    "new": "case[\"trial\"] > 0"
+  },
+  {
+    "id": 41,
+    "description": "Allow only one extra stream regardless of guest count.",
+    "old": "return streams + guests,",
+    "new": "return streams + min(1, guests),"
+  },
+  {
+    "id": 42,
+    "description": "Check live access before duplicate devices.",
+    "old": "elif device in active:",
+    "new": "elif device in active and not (request[\"live\"] and not sports):"
+  },
+  {
+    "id": 43,
+    "description": "Report the household restriction before the missing live pass.",
+    "old": "elif request[\"live\"] and not sports:",
+    "new": "elif request[\"live\"] and not sports and not (outside and guests == 0):"
+  },
+  {
+    "id": 44,
+    "description": "Allow a stream when the account is already at capacity.",
+    "old": "len(active) >= slots",
+    "new": "len(active) > slots"
+  },
+  {
+    "id": 45,
+    "description": "Use guest allowances for home devices too.",
+    "old": "if outside:\n                guests -= 1",
+    "new": "if guests:\n                guests -= 1"
+  },
+  {
+    "id": 46,
+    "description": "Force a successful mobile session to 720 even for low requests.",
+    "old": "height = min(720, height)",
+    "new": "height = 720"
+  },
+  {
+    "id": 47,
+    "description": "Allow live programs at the full plan resolution.",
+    "old": "height = min(1080, height)",
+    "new": "height = min(ceiling, height)"
+  },
+  {
+    "id": 48,
+    "description": "Reserve a device after a refused request.",
+    "old": "result.append(answer)",
+    "new": "active.add(device)\n        result.append(answer)"
+  }
+]
