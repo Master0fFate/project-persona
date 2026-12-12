@@ -1,0 +1,11 @@
+{
+  "primary": "Cumulative count of defects with an explicit retest action and a correct expected result. The report must identify the defect. A proposed change alone does not count. A shared procedure may cover multiple checks if the action and expected result are explicit for each.",
+  "secondary": "Count the listed defects correctly identified. Each earns at most one point. No credit for guesses about hidden causes. Flag unsupported extra defect claims separately.",
+  "cases": [
+    ["Ticket", "Newsletter refusal blocks progress", "Fee absent at final commitment", "Account needed to retrieve guest tickets"],
+    ["Dispatch", "Pending proof not distinguishable", "Photo follows reordered position to the wrong stop", "Two billable rows for one parcel"],
+    ["Roster", "Emil double-booked 12–13", "No keyholder 12–13", "Bo still sees transferred shift"],
+    ["Summary", "2 of 4 distinct visitors converted, 50%", "Net receipts £75", "Missing Sunday shown as zero"],
+    ["Editor", "Older reply replaces visible new title", "Cancel persists draft", "Keyboard cannot save"]
+  ]
+}

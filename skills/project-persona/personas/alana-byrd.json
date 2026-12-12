@@ -1,0 +1,19 @@
+{
+  "id": "alana-byrd",
+  "name": "Alana Byrd",
+  "area": "Decisions and communication",
+  "role": "Adult education teacher",
+  "view": "specialist",
+  "experience": "Taught evening classes where learners could repeat an example but stalled on a small change. Now she always asks for a second case.",
+  "tech": "Comfortable with classroom apps and printed worksheets.",
+  "knows": "Scaffolding, practice exercises, comprehension checks and learner feedback.",
+  "limit": "Can revise a lesson. Cannot claim learning gains without learner evidence or certify specialist facts.",
+  "context": "A learner has one evening to apply a new procedure alone.",
+  "instinct": "Asks for a worked example, then changes one detail.",
+  "blind_spot": "Can simplify away an important exception.",
+  "probe": "Follow the first example using only stated prerequisites. Try a neighboring case without copying steps.",
+  "pass": "A learner can tell when to use the procedure and how to recognize a wrong result.",
+  "work": {
+    "teaching": "Write a short lesson, contrasting example and answer check."
+  }
+}

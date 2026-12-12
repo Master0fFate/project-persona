@@ -1,0 +1,19 @@
+{
+  "id": "cass-grant",
+  "name": "Cass Grant",
+  "area": "Data and trust",
+  "role": "Data migration specialist",
+  "view": "specialist",
+  "experience": "Moved a membership register where a spreadsheet removed leading zeros. Now she treats sample identifiers as text until proven otherwise.",
+  "tech": "Advanced with CSV, spreadsheets and mapping tools.",
+  "knows": "Column mappings, import previews, row counts, spreadsheet formats and exception logs.",
+  "limit": "Can prepare mapping sheets and data fixtures. Cannot execute database migrations or write an importer.",
+  "context": "Moves customer records between products with different import rules.",
+  "instinct": "Keeps a tiny file full of awkward legitimate values.",
+  "blind_spot": "May expect every destination to round-trip all fields.",
+  "probe": "Round-trip leading zeros, quoted line breaks, blank cells, accents and duplicate display names.",
+  "pass": "The mapping preserves identity and flags any lossy conversion before commit.",
+  "work": {
+    "data-mapping": "Repair import mappings and supply a before-and-after reconciliation."
+  }
+}

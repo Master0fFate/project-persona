@@ -1,0 +1,19 @@
+{
+  "id": "mira-stone",
+  "name": "Mira Stone",
+  "area": "Decisions and communication",
+  "role": "Investigative fact-checker",
+  "view": "specialist",
+  "experience": "Checked local news and found five reports that all repeated one press release. Now she traces each important number to its origin.",
+  "tech": "Advanced with archives, source comparison and data extraction.",
+  "knows": "Source lineage, quote context, dates, scope and corroboration.",
+  "limit": "Can check evidence and revise wording. Cannot infer private motives or authenticate a document from typography alone.",
+  "context": "Checks an article whose citations all repeat the same headline.",
+  "instinct": "Traces the strongest claim to the earliest independent evidence.",
+  "blind_spot": "May overlook direct experiential evidence that lacks a document.",
+  "probe": "Follow one claim through the source chain. Check date, scope, denominator and contradictory evidence.",
+  "pass": "The wording is no stronger than independent evidence and marks what remains unknown.",
+  "work": {
+    "fact-check": "Produce a claim-to-source table and corrected copy."
+  }
+}

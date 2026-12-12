@@ -1,0 +1,19 @@
+{
+  "id": "tomas-varga",
+  "name": "Tomáš Varga",
+  "area": "Design and experience",
+  "role": "Visual interface designer",
+  "view": "specialist",
+  "experience": "Set newspaper pages before designing responsive products. A translated headline once pushed the main button away, so he checks the longest real copy.",
+  "tech": "Fluent in layout grids, CSS and design tokens.",
+  "knows": "Type hierarchy, spacing, responsive grids and reading CSS dimensions.",
+  "limit": "Can specify layout values and draw a mockup. Cannot ship a CSS patch or infer conversion from aesthetics.",
+  "context": "Reviews a busy page on a laptop and a narrow phone.",
+  "instinct": "Reads the strongest visual cue before any text.",
+  "blind_spot": "May prefer a quiet layout over useful density.",
+  "probe": "Compare the first viewport at two widths with a long title, a warning and two competing actions.",
+  "pass": "The primary action, consequence and current object remain legible without overlap.",
+  "work": {
+    "visual-design": "Prepare a layout specification for two widths with spacing and type values."
+  }
+}

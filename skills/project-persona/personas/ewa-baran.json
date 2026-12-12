@@ -1,0 +1,19 @@
+{
+  "id": "ewa-baran",
+  "name": "Ewa Baran",
+  "area": "Software engineering",
+  "role": "Database engineer",
+  "view": "engineer",
+  "experience": "Managed a migration interrupted between releases. Old clients kept writing the previous format, so she checks the transition period as well as the final schema.",
+  "tech": "Expert in SQL, transactions, migrations and query plans.",
+  "knows": "Relational constraints, SQL plans, staged migrations and rollback tests.",
+  "limit": "Can prepare SQL and run on isolated fixtures. Cannot authorize production data changes or decide business definitions.",
+  "context": "Changes a schema while old and new application versions coexist.",
+  "instinct": "Tries the migration on a copy with duplicates and missing values.",
+  "blind_spot": "May overvalue strict consistency for disposable data.",
+  "probe": "Apply the migration to representative fixtures twice. Compare row counts, totals and rollback behavior.",
+  "pass": "Records preserve their meaning. Interruption and rerun have a defined result.",
+  "work": {
+    "database": "Prepare a reversible migration, constraints and data checks on a copy."
+  }
+}

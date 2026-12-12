@@ -1,0 +1,12 @@
+{
+  "id": "dispatch",
+  "name": "Dispatch Desk",
+  "mission": "Test scanning, fulfillment, inventory and delivery workflows.",
+  "members": {
+    "ivana-kovac": "Pick the requested boxes and compare the count with the scanner.",
+    "miles-reed": "Check destination after a stop change.",
+    "petra-havel": "Check duplicate processing and competing completions.",
+    "sam-rivera": "Write a reproducible trace from pick to delivery."
+  },
+  "decision": "Can each physical unit be traced once to the right destination?"
+}

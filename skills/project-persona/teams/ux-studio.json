@@ -1,0 +1,13 @@
+{
+  "id": "ux-studio",
+  "name": "UX Studio",
+  "mission": "Audit interface design, visual hierarchy, usability and workflow on mobile and desktop.",
+  "members": {
+    "nina-park": "Map the key transition, cancellation and return.",
+    "tomas-varga": "Compare hierarchy and competing actions at narrow and wide sizes.",
+    "jakub-lis": "Test how someone finds and returns to the right object.",
+    "ada-collins": "Check labels, consequences and recovery language.",
+    "keisha-wells": "Check focus, semantics and error associations."
+  },
+  "decision": "Does the most visible path support the intended outcome at each step and width?"
+}

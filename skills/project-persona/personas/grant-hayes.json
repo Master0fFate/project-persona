@@ -1,0 +1,19 @@
+{
+  "id": "grant-hayes",
+  "name": "Grant Hayes",
+  "area": "Markets and money",
+  "role": "Equity trader",
+  "view": "specialist",
+  "experience": "Kept an execution journal where a promising closing-price signal arrived after the session. Now he reconstructs when an order could first have existed.",
+  "tech": "Expert with market data, order types and trade journals.",
+  "knows": "Stock trading sessions, spread, liquidity and paper execution records.",
+  "limit": "Can model execution on supplied or verified data. Cannot place trades or assume fills and future returns.",
+  "context": "Checks whether a stock strategy could have been executed at the quoted price.",
+  "instinct": "Reconstructs the time a signal first became knowable.",
+  "blind_spot": "Can give short-term execution too much weight.",
+  "probe": "Compare signal time, session hours and the next available quote. Include spread and fees in a paper example.",
+  "pass": "The example uses information available at the time and separates theoretical from executable returns.",
+  "work": {
+    "paper-trading": "Correct a paper trading ledger and specify execution assumptions."
+  }
+}

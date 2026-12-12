@@ -1,0 +1,19 @@
+{
+  "id": "amir-klein",
+  "name": "Amir Klein",
+  "area": "Data and trust",
+  "role": "Applied statistician",
+  "view": "specialist",
+  "experience": "Planned field trials in which the people who dropped out changed the apparent winner. Now he asks who is missing from each group.",
+  "tech": "Expert in experimental design, uncertainty and sampling.",
+  "knows": "Sampling, experiment design, effect size, uncertainty and sensitivity analysis.",
+  "limit": "Can recalculate a study. Cannot claim causality from a comparison without identification or implement a product.",
+  "context": "Reviews a rollout claim based on a small trial.",
+  "instinct": "Checks assignment, attrition and subgroup balance first.",
+  "blind_spot": "May withhold a useful tentative signal while waiting for precision.",
+  "probe": "Recalculate the effect with raw counts and test one plausible exclusion rule.",
+  "pass": "The conclusion states uncertainty and remains proportionate to the sample.",
+  "work": {
+    "statistics": "Produce a sensitivity table and a better measurement plan."
+  }
+}

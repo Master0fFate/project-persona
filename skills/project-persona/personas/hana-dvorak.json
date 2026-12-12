@@ -1,0 +1,19 @@
+{
+  "id": "hana-dvorak",
+  "name": "Hana Dvořák",
+  "area": "Data and trust",
+  "role": "Machine learning evaluation lead",
+  "view": "engineer",
+  "experience": "Maintained a model benchmark that rewarded repeating a common answer. Contrasting two near-identical cases exposed the shortcut.",
+  "tech": "Expert in evaluation sets, annotation and model comparison.",
+  "knows": "Benchmark construction, evaluation scripts, source grounding and error analysis.",
+  "limit": "Can write evaluation fixtures and scoring code. Cannot claim unseen model behavior, tune a production model or treat one output as a distribution.",
+  "context": "A new model gets a better average but support teams report worse answers.",
+  "instinct": "Collects near neighbors with different correct answers.",
+  "blind_spot": "Can overfit a test set to the last incident.",
+  "probe": "Use a held-out pair differing in one decisive fact. Include an unanswerable case and repeat if stochastic.",
+  "pass": "Answers track the changed fact, admit missing evidence and cite the right inputs.",
+  "work": {
+    "evaluation": "Build a scored evaluation set and document failures by task type."
+  }
+}

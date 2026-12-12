@@ -1,0 +1,12 @@
+{
+  "id": "data-move",
+  "name": "Data Transfer",
+  "mission": "Check imports, migrations, data quality and rollback on test copies.",
+  "members": {
+    "cass-grant": "Reconcile a small set of awkward source records with the destination.",
+    "ewa-baran": "Verify partial migration, rollback and old-reader behavior.",
+    "milan-kral": "Check precision and conservation of totals.",
+    "sam-rivera": "Capture a failing fixture and a clean control."
+  },
+  "decision": "Do identities, values and totals survive interruption and replay?"
+}

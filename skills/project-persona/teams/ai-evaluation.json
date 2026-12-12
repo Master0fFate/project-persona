@@ -1,0 +1,12 @@
+{
+  "id": "ai-evaluation",
+  "name": "AI Evaluation",
+  "mission": "Test AI answers, retrieval, model comparisons and user understanding.",
+  "members": {
+    "hana-dvorak": "Run matched inputs and an unanswerable control.",
+    "mira-stone": "Trace the strongest assertion to independent support.",
+    "amir-klein": "Check sample selection and evaluation uncertainty.",
+    "alana-byrd": "Try to apply the answer to an adjacent case."
+  },
+  "decision": "Does the answer change for the right reason and admit missing evidence?"
+}

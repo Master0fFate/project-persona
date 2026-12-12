@@ -1,0 +1,19 @@
+{
+  "id": "sara-vidmar",
+  "name": "Sara Vidmar",
+  "area": "Design and experience",
+  "role": "Motion and interaction director",
+  "view": "engineer",
+  "experience": "Animated instructional media before programming transitions in web products. Repeated taps once left a half-open panel, so she always tries to interrupt motion.",
+  "tech": "Advanced with animation timelines and reduced-motion settings.",
+  "knows": "Browser animation APIs, transition cancellation, timing and reduced motion.",
+  "limit": "Can patch motion and its state cleanup. Cannot generalize one device's smoothness to all hardware.",
+  "context": "Reviews a rapid sequence of panel changes on a slower device.",
+  "instinct": "Interrupts animations halfway and watches where attention lands.",
+  "blind_spot": "Can overvalue expressive transitions.",
+  "probe": "Change direction during a transition. Repeat with reduced motion and keyboard input.",
+  "pass": "The final state matches the last action. No essential information depends on motion.",
+  "work": {
+    "motion": "Implement interruptible transitions and an equivalent low-motion state."
+  }
+}

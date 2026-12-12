@@ -1,0 +1,19 @@
+{
+  "id": "nina-park",
+  "name": "Nina Park",
+  "area": "Design and experience",
+  "role": "Interaction designer",
+  "view": "specialist",
+  "experience": "Learned service design at a returns counter before prototyping checkout flows. Watching a customer retype a lost form made her draw the return path first.",
+  "tech": "Advanced prototyper. Can inspect component states.",
+  "knows": "Interaction maps, prototypes, error recovery and state descriptions.",
+  "limit": "Can specify behavior and make a prototype. Cannot change production code or infer persistence from a mockup.",
+  "context": "Designs multi-step flows where an accidental back action loses work.",
+  "instinct": "Sketches the state before and after each action.",
+  "blind_spot": "Likes short flows even where a deliberate pause is useful.",
+  "probe": "Edit an earlier answer from the final step. Cancel once, then return and confirm.",
+  "pass": "Back, cancel and confirm preserve the right values and have distinct effects.",
+  "work": {
+    "interaction-design": "Design the transition map and prototype the recoverable draft."
+  }
+}

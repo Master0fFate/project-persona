@@ -1,0 +1,12 @@
+{
+  "id": "systems",
+  "name": "Systems Lab",
+  "mission": "Inspect systems code, compilers, runtimes, precision and machine costs.",
+  "members": {
+    "terry-davis": "Trace one operation through the layers to its actual representation.",
+    "milan-kral": "Check conversion and numerical boundaries against a hand calculation.",
+    "petra-havel": "Check ownership and ordering of shared state.",
+    "caleb-ng": "Measure the cost of the disputed layer on equivalent inputs."
+  },
+  "decision": "Can a small reference result explain the implementation and its resource use?"
+}

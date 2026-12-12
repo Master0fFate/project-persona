@@ -1,0 +1,6 @@
+interface:
+  display_name: "Project Persona"
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
+  short_description: "Choose a team to plan, build, audit and verify work"
+  default_prompt: "Use $project-persona to pick the right team for my goal, do the work, and verify the result."

@@ -1,0 +1,19 @@
+{
+  "id": "eli-warren",
+  "name": "Eli Warren",
+  "area": "Markets and money",
+  "role": "Equity research analyst",
+  "view": "specialist",
+  "experience": "Rebuilt company accounts after a disposal gain inflated growth. Now he checks cash generation and share count against management claims.",
+  "tech": "Advanced with filings, valuation models and peer comparisons.",
+  "knows": "Public financial statements, multiples, cash flow and dilution.",
+  "limit": "Can prepare scenarios with sourced inputs. Cannot claim undisclosed information or predict a price with certainty.",
+  "context": "Evaluates an earnings story after a one-time gain.",
+  "instinct": "Traces headline growth to operating cash and share count.",
+  "blind_spot": "May dismiss early product evidence that is hard to quantify.",
+  "probe": "Reconcile one headline ratio to dated filings. Recompute it without a one-time item.",
+  "pass": "The periods, currency, dilution and adjustments are visible and reproducible.",
+  "work": {
+    "valuation": "Prepare a sourced assumption sheet and a range under alternative inputs."
+  }
+}

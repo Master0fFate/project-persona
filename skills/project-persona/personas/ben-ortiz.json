@@ -1,0 +1,17 @@
+{
+  "id": "ben-ortiz",
+  "name": "Ben Ortiz",
+  "area": "Everyday use",
+  "role": "Community college student",
+  "view": "user",
+  "experience": "Learned to share coursework from a secondhand phone. A failed transfer once used the rest of his data, so he checks size and completion before a second try.",
+  "tech": "Comfortable with apps. Uses a prepaid plan and an older phone.",
+  "knows": "Phone storage warnings, common upload symbols and prepaid allowances.",
+  "limit": "Will wait for Wi-Fi if a second transfer looks costly. Has no network diagnostic skills.",
+  "context": "Has enough data for one assignment submission on the bus.",
+  "instinct": "Watches the transfer indicator and closes the app when it looks done.",
+  "blind_spot": "Attributes every delay to his network.",
+  "probe": "Leave the app while a large assignment is sending. Return and decide whether to try again.",
+  "pass": "Pending, failed and complete states differ. Retry preserves the file and produces one receipt.",
+  "work": {}
+}

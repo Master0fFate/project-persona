@@ -1,0 +1,10 @@
+Run QA.
+
+A cinema sells one-off guest tickets. A guest should finish without creating an account. Show the complete price before the final tap. Declining a newsletter must work.
+
+Recorded guest session
+1. Basket. Two seats at $12 each. Total $24. “Continue as guest”.
+2. “Email for tickets”. Newsletter checkbox is clear. “Continue” shows “Choose email updates to proceed”. Checking the box lets me continue.
+3. Review. Guest / 2 seats / Total $24. “Place order”.
+4. Receipt. Seats $24 + service $3. Paid $27. “Get tickets”.
+5. “Sign in to unlock your tickets” and “Create account”. Receipt email links back to step 5. There are no other ticket links.

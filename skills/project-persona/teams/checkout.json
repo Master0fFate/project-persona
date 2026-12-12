@@ -1,0 +1,12 @@
+{
+  "id": "checkout",
+  "name": "Checkout Team",
+  "mission": "Review cart, booking, checkout, receipt and customer recovery.",
+  "members": {
+    "zosia-wilk": "Check which item goes to each child and on what day.",
+    "jade-miller": "Reconcile selected variant, availability and total.",
+    "vera-stein": "Verify one effect per intended submission in a local test.",
+    "beth-porter": "Check recovery from an uncertain confirmation."
+  },
+  "decision": "Can a buyer tell exactly what changed and whether a charge or booking exists?"
+}

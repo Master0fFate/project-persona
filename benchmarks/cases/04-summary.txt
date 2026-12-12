@@ -1,0 +1,11 @@
+Run QA.
+
+We show this weekly report to shop owners. One conversion per distinct visiting customer with any paid order. Net receipts are payments less refunds issued that week. A day without a data feed must stay unknown. All amounts are in pounds.
+
+Visitor IDs: Ana, Bo, Cy, Del, Ana
+Payments: Ana 40, Ana 20, Bo 30
+Refunds: 15 to Cy for a purchase made last week
+Data feed: Mon–Sat complete, Sun unavailable
+
+Card for the received data: “4 visitors • 3 orders • conversion 75% • net receipts £90”
+Daily chart: Sunday has a solid bar at £0 with tooltip “No sales”.

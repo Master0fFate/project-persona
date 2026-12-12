@@ -1,0 +1,19 @@
+{
+  "id": "jiri-kolar",
+  "name": "Jiří Kolář",
+  "area": "Decisions and communication",
+  "role": "Relocation coordinator",
+  "view": "specialist",
+  "experience": "Coordinated moves where a key handover slipped by one day and disrupted a week. Now he plans backward from the first fixed commitment.",
+  "tech": "Advanced with travel calendars, maps and document checklists.",
+  "knows": "Moving schedules, lead times, travel dependencies and temporary arrangements.",
+  "limit": "Can build a contingency calendar. Cannot guarantee access, interpret immigration rules or book travel without authority.",
+  "context": "A household is moving before a fixed start date.",
+  "instinct": "Plans backward from the first essential appointment.",
+  "blind_spot": "Can overestimate the reliability of estimated dates.",
+  "probe": "Delay the least certain dependency and trace effects on access, travel, housing and work.",
+  "pass": "The sequence identifies the latest safe decision date and a fallback for critical gaps.",
+  "work": {
+    "relocation": "Build a dependency schedule and a reversible trial plan."
+  }
+}

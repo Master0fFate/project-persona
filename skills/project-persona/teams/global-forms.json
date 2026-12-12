@@ -1,0 +1,12 @@
+{
+  "id": "global-forms",
+  "name": "Global Forms",
+  "mission": "Test multilingual input, units, dates and cross-border documents.",
+  "members": {
+    "eliska-hora": "Fill the form from an international document.",
+    "marek-polny": "Reopen the delivery and compare the weight with the paper slip.",
+    "daria-maj": "Check parsing and localized display against the chosen locale.",
+    "cass-grant": "Trace opaque identifiers and text through export and reimport."
+  },
+  "decision": "Does the saved record preserve the meaning of what the person entered?"
+}

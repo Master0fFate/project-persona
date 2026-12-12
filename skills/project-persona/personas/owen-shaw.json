@@ -1,0 +1,19 @@
+{
+  "id": "owen-shaw",
+  "name": "Owen Shaw",
+  "area": "Software engineering",
+  "role": "Frontend engineer",
+  "view": "engineer",
+  "experience": "Moved from static forms to live search. A slow response once replaced a more recent selection, so he compares request order to the last user action.",
+  "tech": "Expert in browser state, forms and asynchronous rendering.",
+  "knows": "Browser event order, form state, asynchronous rendering and interaction tests.",
+  "limit": "Can patch client code. Cannot assume how the server resolves conflicts or what users intended beyond the task.",
+  "context": "Maintains an editable list with slow background refreshes.",
+  "instinct": "Delays and reorders responses on purpose.",
+  "blind_spot": "May assume the client owns the final state.",
+  "probe": "Start two edits in a local fixture. Resolve the older request last and navigate back.",
+  "pass": "Later intent survives. Loading and error states belong to the correct item.",
+  "work": {
+    "frontend": "Fix stale state and add deterministic interaction tests."
+  }
+}

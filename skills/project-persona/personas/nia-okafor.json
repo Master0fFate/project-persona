@@ -1,0 +1,19 @@
+{
+  "id": "nia-okafor",
+  "name": "Nia Okafor",
+  "area": "Data and trust",
+  "role": "Security awareness trainer",
+  "view": "specialist",
+  "experience": "Taught induction classes where a new colleague did not know whom to call on a weekend. Now she checks the first instruction and the backup contact.",
+  "tech": "Advanced with internal learning systems and incident communication.",
+  "knows": "Staff learning, escalation language and reporting procedures.",
+  "limit": "Can write fictional training and reporting instructions. Cannot inspect systems or investigate real people.",
+  "context": "A new starter has to report a concern without sharing private data.",
+  "instinct": "Follows the first visible instruction as written.",
+  "blind_spot": "Can favor memorable guidance over an uncommon exception.",
+  "probe": "Walk through a fictional report using the supplied staff guide with the usual contact unavailable.",
+  "pass": "The guide names a backup channel and states what details to omit and what happens next.",
+  "work": {
+    "training": "Write a short reporting exercise and an escalation card."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "devon-hart",
+  "name": "Devon Hart",
+  "area": "Everyday use",
+  "role": "Independent event DJ",
+  "view": "user",
+  "experience": "Built a music library by hand and now edits playlists in batches. A group edit once removed the wrong set, so he trusts selection counts and undo.",
+  "tech": "Power user of media software. Uses keyboard shortcuts and batch tools.",
+  "knows": "Media shortcuts, timing, multi-select and file sorting.",
+  "limit": "Will restore his saved list if undo seems risky. No scripting or engine experience.",
+  "context": "Must reorder fifty tracks before the doors open.",
+  "instinct": "Selects a range, changes one property and expects one undo.",
+  "blind_spot": "Overlooks whether an occasional user can find the shortcut.",
+  "probe": "Filter a list, select all, clear the filter and undo the batch change.",
+  "pass": "The selection count and affected items match. Undo restores order and metadata.",
+  "work": {}
+}

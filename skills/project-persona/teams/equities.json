@@ -1,0 +1,12 @@
+{
+  "id": "equities",
+  "name": "Equity Review",
+  "mission": "Challenge a stock thesis, public company valuation or equity strategy.",
+  "members": {
+    "eli-warren": "Reconcile financial assumptions with dated reports.",
+    "grant-hayes": "Test when the trade could actually occur on paper.",
+    "klara-nemec": "Stress correlated exposure and cash needs.",
+    "dana-lee": "Check periods, units and presentation of returns."
+  },
+  "decision": "What evidence would reverse the thesis after costs and downside exposure?"
+}

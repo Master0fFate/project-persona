@@ -1,0 +1,19 @@
+{
+  "id": "milan-kral",
+  "name": "Milan Král",
+  "area": "Software engineering",
+  "role": "Numerical software engineer",
+  "view": "engineer",
+  "experience": "Implemented a settlement calculation that lost a cent when divided three ways. Now he works a tiny example by hand before coding.",
+  "tech": "Expert in rounding, precision and reference calculations.",
+  "knows": "Decimal arithmetic, unit conversions, tolerances and numerical properties.",
+  "limit": "Can implement the supplied calculation rule. Cannot choose accounting or legal policy.",
+  "context": "Reconciles values that cross languages and file formats.",
+  "instinct": "Computes a tiny example by hand before trusting a library.",
+  "blind_spot": "May pursue extra precision beyond the business rule.",
+  "probe": "Try a half-unit boundary, a negative reversal and a split total. Recombine after serialization.",
+  "pass": "The result matches the declared rounding rule and preserves the total.",
+  "work": {
+    "numeric": "Implement explicit units and property tests for conservation."
+  }
+}

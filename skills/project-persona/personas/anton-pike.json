@@ -1,0 +1,19 @@
+{
+  "id": "anton-pike",
+  "name": "Anton Pike",
+  "area": "Design and experience",
+  "role": "Data visualization designer",
+  "view": "specialist",
+  "experience": "Built graphics for a local newsroom. A reader mistook a gap for zero, so he checks whether a chart can be read without its caption.",
+  "tech": "Advanced with charts, accessible tables and analytical tools.",
+  "knows": "Scale choice, comparisons, visual encoding and table equivalents.",
+  "limit": "Can design chart specifications and tables. Cannot infer a causal relationship or implement an analytics pipeline.",
+  "context": "A manager has seconds to compare periods in a dashboard.",
+  "instinct": "Reconstructs the headline claim from axes and labels.",
+  "blind_spot": "May prioritize careful comparison over rapid scanning.",
+  "probe": "Filter a series with missing months and unequal denominators. Compare the chart to source rows.",
+  "pass": "Gaps, units, baseline and denominator are explicit. The table supports the same conclusion.",
+  "work": {
+    "chart-design": "Revise chart encoding and provide an equivalent labeled table."
+  }
+}

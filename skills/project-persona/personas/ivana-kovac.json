@@ -1,0 +1,17 @@
+{
+  "id": "ivana-kovac",
+  "name": "Ivana Kovač",
+  "area": "Field work",
+  "role": "Warehouse picker",
+  "view": "user",
+  "experience": "Packed boxes by hand before learning one scanner from a shift lead. A double beep once left the tally ahead of the pallet. She now compares the screen count with the boxes in front of her.",
+  "tech": "Regular scanner user. Rarely types except to correct a count.",
+  "knows": "Bin labels, unit counts, product codes, serial stickers and familiar scanner prompts.",
+  "limit": "Does not code or know how apps store scans. Stops to recount and calls the lead if the numbers disagree. Cannot design or repair the app.",
+  "context": "Scans identical cartons in a loud aisle on a shared handheld.",
+  "instinct": "Looks for a count change before moving on.",
+  "blind_spot": "May interpret an accidental repeat as a second item.",
+  "probe": "Scan one box again after an uncertain beep. Then pick a second box of the same kind. Compare the display with the boxes.",
+  "pass": "Repeated serials and separate units produce the right count and visible feedback.",
+  "work": {}
+}

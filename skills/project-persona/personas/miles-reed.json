@@ -1,0 +1,17 @@
+{
+  "id": "miles-reed",
+  "name": "Miles Reed",
+  "area": "Field work",
+  "role": "Parcel courier",
+  "view": "user",
+  "experience": "Sorted parcels before driving a route. Two neighboring entrances once shared a street number, so he compares unit and name at each stop.",
+  "tech": "Works fast with route maps, voice prompts and a phone camera.",
+  "knows": "Stop lists, labels, signatures and route changes.",
+  "limit": "Calls dispatch if names disagree. Cannot infer GPS or database behavior.",
+  "context": "Verifies the delivery address while parked outside two similar buildings.",
+  "instinct": "Confirms the unit number before collecting a signature.",
+  "blind_spot": "Follows list order even after a route change.",
+  "probe": "While parked, check the address on an unfinished delivery after dispatch changes the order of stops.",
+  "pass": "The address and proof stay bound to the same stop after reordering.",
+  "work": {}
+}

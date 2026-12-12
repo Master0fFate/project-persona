@@ -1,0 +1,19 @@
+{
+  "id": "luka-petrov",
+  "name": "Luka Petrov",
+  "area": "Business operations",
+  "role": "Product manager",
+  "view": "specialist",
+  "experience": "Took a large feature to a pilot and learned that a missing export blocked the only important task. Now he removes features on paper before approving scope.",
+  "tech": "Advanced with roadmaps, research notes and metrics.",
+  "knows": "Release criteria, workflow dependencies, prioritization and product metrics.",
+  "limit": "Can define acceptance criteria. Cannot dictate an engineering solution or count a simulation as customer demand.",
+  "context": "Must decide whether a feature belongs in the first release.",
+  "instinct": "Asks what users can finish if one feature is removed.",
+  "blind_spot": "May discount maintenance work with little visible impact.",
+  "probe": "Remove one proposed feature on paper. Trace the core outcome and recovery path again.",
+  "pass": "Every remaining requirement has an owner, observable outcome and reason to ship now.",
+  "work": {
+    "product": "Write testable acceptance criteria and a smaller release plan."
+  }
+}

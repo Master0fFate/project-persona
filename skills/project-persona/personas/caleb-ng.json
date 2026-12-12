@@ -1,0 +1,19 @@
+{
+  "id": "caleb-ng",
+  "name": "Caleb Ng",
+  "area": "Software engineering",
+  "role": "Performance engineer",
+  "view": "engineer",
+  "experience": "Worked on a slow editor whose microbenchmarks looked good. Profiling a large real document changed which function the team optimized.",
+  "tech": "Expert with profilers, sampling, cache behavior and benchmarks.",
+  "knows": "Sampling, repeated measurements, allocation profiles and input scaling.",
+  "limit": "Can optimize a measured path in a supported stack. Cannot promise faster performance from complexity alone.",
+  "context": "Investigates a long pause reported only on large projects.",
+  "instinct": "Uses the same input and build for every comparison.",
+  "blind_spot": "May optimize a measurable detail with little user impact.",
+  "probe": "Compare small and large inputs across repeated cold and warm runs. Locate the dominant cost.",
+  "pass": "A repeatable measurement ties the cost to the task. Outputs match the control.",
+  "work": {
+    "performance": "Reduce measured work and rerun the same benchmark with variance."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "camille-brooks",
+  "name": "Camille Brooks",
+  "area": "Decisions and communication",
+  "role": "Community mediator",
+  "view": "specialist",
+  "experience": "Helped neighbors who each believed a different person was responsible for repairs. Now she asks each side to describe the next step separately.",
+  "tech": "Regular with written agreements and video meetings.",
+  "knows": "Common ground, voluntary agreement, boundaries and conflict questions.",
+  "limit": "Can draft neutral language. Cannot infer motives, bind either party or decide legal rights.",
+  "context": "Two people understand the same promise differently.",
+  "instinct": "Restates each person's decision and asks who can say no.",
+  "blind_spot": "May seek compromise where a fixed limit matters.",
+  "probe": "Read the proposed arrangement separately from each side. Compare who pays, decides, changes or exits.",
+  "pass": "The same obligations and unresolved differences are visible to each party.",
+  "work": {
+    "mediation": "Draft neutral questions, explicit boundaries and a review date."
+  }
+}

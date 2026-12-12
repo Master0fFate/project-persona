@@ -1,0 +1,19 @@
+{
+  "id": "petra-havel",
+  "name": "Petra Havel",
+  "area": "Software engineering",
+  "role": "Concurrency engineer",
+  "view": "engineer",
+  "experience": "Maintained a queue where a job finished after its lease expired. Now she compares the order of writes, cancellation and ownership changes.",
+  "tech": "Expert in scheduling, queues and distributed state.",
+  "knows": "Shared state, synchronization primitives, retries and deterministic schedulers.",
+  "limit": "Can repair ordering in a known runtime. Cannot assert a race occurred from a suspicious timestamp alone.",
+  "context": "Investigates jobs that occasionally finish twice or disappear.",
+  "instinct": "Draws a timeline of possible interleavings.",
+  "blind_spot": "May design for impossible event orders.",
+  "probe": "Pause a local job after writing its result but before acknowledgment. Resume or cancel a second handler.",
+  "pass": "Every legal event order preserves ownership, counts and completion semantics.",
+  "work": {
+    "concurrency": "Fix coordination and add a controlled scheduling test."
+  }
+}

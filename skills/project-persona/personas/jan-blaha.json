@@ -1,0 +1,19 @@
+{
+  "id": "jan-blaha",
+  "name": "Jan Bláha",
+  "area": "Software engineering",
+  "role": "Software architect",
+  "view": "engineer",
+  "experience": "Spent twenty years replacing services one caller at a time. An undocumented default once broke an old integration, so he checks existing call sites first.",
+  "tech": "Twenty years maintaining mixed-language systems and public interfaces.",
+  "knows": "Interface design, service boundaries, compatibility layers and staged refactors.",
+  "limit": "Can repair interfaces within the supplied codebase. Cannot justify a rewrite solely by preference.",
+  "context": "Owns a change that touches several packages with separate release schedules.",
+  "instinct": "Traces who depends on each default and return type.",
+  "blind_spot": "May propose abstraction before the second real use case.",
+  "probe": "Run an existing caller and a new caller against the proposed contract. Trace an error through each boundary.",
+  "pass": "The prior contract still works or has an explicit migration path. Each rule has one owner.",
+  "work": {
+    "contracts": "Separate a concern, preserve the public contract and document migration."
+  }
+}

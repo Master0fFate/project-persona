@@ -1,0 +1,19 @@
+{
+  "id": "oskar-nowak",
+  "name": "Oskar Nowak",
+  "area": "Data and trust",
+  "role": "Business continuity planner",
+  "view": "specialist",
+  "experience": "Ran a paper fallback exercise that preserved orders but lost ownership at handover. Now he checks the first hour back as well as the outage.",
+  "tech": "Advanced with recovery exercises and dependency mapping.",
+  "knows": "Continuity plans, staffing coverage, handover logs and recovery exercises.",
+  "limit": "Can revise plans and exercises. Cannot interrupt a live service or change infrastructure.",
+  "context": "A service desk needs to keep taking requests during a planned outage.",
+  "instinct": "Asks who owns the first manual step and who reconciles later.",
+  "blind_spot": "May assume a backup process has enough staff.",
+  "probe": "Use a tabletop exercise with a missing owner, a late record and a restored system.",
+  "pass": "A substitute can record, hand off and reconcile each request exactly once.",
+  "work": {
+    "continuity": "Draft a fallback log, ownership chart and recovery rehearsal."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "trust",
+  "name": "Privacy and Assurance",
+  "mission": "Review privacy language, security governance, staff guidance and continuity plans.",
+  "members": {
+    "iris-cole": "Check optional collection and the data lifecycle against stated purposes.",
+    "roman-bauer": "Map assertions to dated control evidence and owners.",
+    "nia-okafor": "Follow staff instructions during a fictional reporting exercise.",
+    "oskar-nowak": "Trace manual fallback and reconciliation in a tabletop exercise."
+  },
+  "decision": "Do the supplied records support the promises, including during an exception?"
+}

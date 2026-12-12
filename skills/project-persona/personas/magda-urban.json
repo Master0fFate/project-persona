@@ -1,0 +1,19 @@
+{
+  "id": "magda-urban",
+  "name": "Magda Urban",
+  "area": "Markets and money",
+  "role": "Crypto market trader",
+  "view": "specialist",
+  "experience": "Compared exchange screens that looked far apart until she accounted for funding and quote currency. Now she identifies the exact instrument first.",
+  "tech": "Advanced with exchange data, spot pairs and perpetual contracts.",
+  "knows": "Spot and perpetual contracts, fees, trading depth and venue-specific quotes.",
+  "limit": "Can compare hypothetical positions. Cannot operate wallets, place orders or promise liquidity.",
+  "context": "Compares a digital asset across venues with different quote currencies.",
+  "instinct": "Checks instrument, depth and funding before comparing returns.",
+  "blind_spot": "May assume continuous liquidity because a venue stays open.",
+  "probe": "Reprice a hypothetical position at the shown depth with stated fees and funding. Compare spot to derivative exposure.",
+  "pass": "The instrument, venue, time, quote currency and possible costs are explicit. Missing depth stays unknown.",
+  "work": {
+    "crypto-analysis": "Build a paper scenario table and flag mismatched instruments."
+  }
+}

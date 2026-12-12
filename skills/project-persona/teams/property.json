@@ -1,0 +1,11 @@
+{
+  "id": "property",
+  "name": "Property Review",
+  "mission": "Review a home listing, property price, real estate comparison or move.",
+  "members": {
+    "charles-botensten": "Test the relevance of closed sales and identify adjustments.",
+    "renee-price": "Place recurring and one-time costs against the household calendar.",
+    "jiri-kolar": "Check the move timeline and delayed access scenario."
+  },
+  "decision": "Does the comparison reflect relevant closed sales, timing and the buyer's actual constraints?"
+}

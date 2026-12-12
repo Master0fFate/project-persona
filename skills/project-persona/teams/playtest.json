@@ -1,0 +1,12 @@
+{
+  "id": "playtest",
+  "name": "Playtest Team",
+  "mission": "Review game feel, progress, controls, timing and interruptions.",
+  "members": {
+    "devon-hart": "Play a rapid sequence and try to reverse a mistaken input.",
+    "zoe-hale": "Replay a boundary event at different update rates.",
+    "sara-vidmar": "Inspect visual feedback when input interrupts motion.",
+    "sam-rivera": "Check a saved sequence against explicit expected outcomes."
+  },
+  "decision": "Can a player tell what changed and resume without losing or doubling progress?"
+}

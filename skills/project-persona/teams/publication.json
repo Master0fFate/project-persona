@@ -1,0 +1,12 @@
+{
+  "id": "publication",
+  "name": "Publication Desk",
+  "mission": "Review reports, proposals, slides and print-ready documents.",
+  "members": {
+    "mira-stone": "Verify the lead claim and independent sources.",
+    "anton-pike": "Reconstruct a chart comparison from its labels.",
+    "noah-fields": "Inspect final exports for clipping, reading order and page breaks.",
+    "ada-collins": "Make the takeaway and required action explicit."
+  },
+  "decision": "Will the claim remain accurate and readable in the delivered format?"
+}

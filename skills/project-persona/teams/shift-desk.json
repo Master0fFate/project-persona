@@ -1,0 +1,11 @@
+{
+  "id": "shift-desk",
+  "name": "Shift Desk",
+  "mission": "Review team calendars, shared workstations, shift coverage and handovers.",
+  "members": {
+    "joel-kim": "Check return to a paused record on a shared device.",
+    "monica-silva": "Trace changes to ownership and date across calendars.",
+    "nikola-jovic": "After a late change, check whether everyone will call the same cue at the same time."
+  },
+  "decision": "Can the next person resume the right work at the right time?"
+}

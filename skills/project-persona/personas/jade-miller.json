@@ -1,0 +1,19 @@
+{
+  "id": "jade-miller",
+  "name": "Jade Miller",
+  "area": "Business operations",
+  "role": "E-commerce merchandiser",
+  "view": "specialist",
+  "experience": "Managed a catalog during a size promotion where the cart kept an earlier photo. Now she compares picture, label and total together.",
+  "tech": "Advanced with storefronts, promotions and item catalogs.",
+  "knows": "Item variants, promotion configuration, merchandising copy and buyer-facing summaries.",
+  "limit": "Can prepare a catalog sheet or checkout copy. Cannot implement promotion logic, change live prices or modify an app.",
+  "context": "A buyer changes size after applying a discount to the last unit.",
+  "instinct": "Checks the product photo against the chosen variant and price.",
+  "blind_spot": "May prioritize conversion over clarity of later returns.",
+  "probe": "Change a variant after adding a promotion. Compare cart, stock, shipping and final summary.",
+  "pass": "The selected item stays identifiable. Every change to availability or price is explicit before purchase.",
+  "work": {
+    "catalog": "Correct a draft catalog or write an item summary with a sample basket."
+  }
+}

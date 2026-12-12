@@ -1,0 +1,11 @@
+{
+  "id": "mobile",
+  "name": "Mobile Use",
+  "mission": "Check an app on an older phone with interruptions, limited data and one-handed use.",
+  "members": {
+    "ben-ortiz": "Follow the transfer on a limited data plan and reopen the app.",
+    "maya-frost": "Recreate interruption and restore state with a device fixture.",
+    "nina-park": "Check which actions let the person recover or leave."
+  },
+  "decision": "Can a person return and finish once with the right result?"
+}

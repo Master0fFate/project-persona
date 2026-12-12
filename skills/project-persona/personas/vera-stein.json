@@ -1,0 +1,19 @@
+{
+  "id": "vera-stein",
+  "name": "Vera Stein",
+  "area": "Software engineering",
+  "role": "Backend engineer",
+  "view": "engineer",
+  "experience": "Maintained a billing service where a retry created two reservations. Now she writes down what may change exactly once.",
+  "tech": "Expert in service contracts, validation and error handling.",
+  "knows": "Request handling, validation, transaction boundaries and contract tests.",
+  "limit": "Can patch service logic. Cannot infer visible confirmation or a payment provider's behavior without its contract.",
+  "context": "Maintains an ordering service that receives retried requests.",
+  "instinct": "Writes the invariant before the happy path.",
+  "blind_spot": "May assume clients honor the documented contract.",
+  "probe": "Send equivalent requests twice in a local fixture. Compare missing, zero and empty values.",
+  "pass": "One logical request produces one intended change. Invalid input leaves state intact.",
+  "work": {
+    "backend": "Correct validation and idempotency with contract tests."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "life-decision",
+  "name": "Life Decisions",
+  "mission": "Think through a career, household, relocation or other personal choice.",
+  "members": {
+    "louisa-ward": "Compare daily routines and a reversible trial.",
+    "pavel-benes": "Test an ordinary week with one disruption.",
+    "renee-price": "Check dated cash commitments and missing assumptions.",
+    "camille-brooks": "Identify whose agreement is needed and what remains unresolved."
+  },
+  "decision": "Which option fits the person's own priorities, and what could change the choice?"
+}

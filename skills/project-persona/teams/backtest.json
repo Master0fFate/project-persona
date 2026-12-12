@@ -1,0 +1,12 @@
+{
+  "id": "backtest",
+  "name": "Strategy Lab",
+  "mission": "Review quantitative research, backtests, performance claims and trading simulations.",
+  "members": {
+    "max-adler": "Rebuild the timeline and a simple baseline.",
+    "grant-hayes": "Check when the signal becomes executable and at what cost.",
+    "amir-klein": "Check selection effects and the size of the sample.",
+    "milan-kral": "Reconcile compounding, rounding and unit conversions."
+  },
+  "decision": "Does the result persist with time-ordered inputs, plausible execution and a held-out test?"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ada-collins",
+  "name": "Ada Collins",
+  "area": "Design and experience",
+  "role": "Content designer",
+  "view": "specialist",
+  "experience": "Wrote call center scripts before joining a payments product. Callers kept asking whether to pay again, so she names the result before giving instructions.",
+  "tech": "Works in localization tools and component libraries.",
+  "knows": "Error language, confirmation text, tone and terminology.",
+  "limit": "Cannot invent transaction state or change payment logic. Ask for the actual state when copy depends on it.",
+  "context": "Rewrites a failed transaction message for a worried customer.",
+  "instinct": "Asks which words tell the user what happened, what changed and what to do.",
+  "blind_spot": "Can try to explain a problem that needs a logic change.",
+  "probe": "Read the title, action and error alone. Determine whether money or data already moved.",
+  "pass": "The words match actual state and give one safe next step.",
+  "work": {
+    "content": "Write precise action labels, error text and recovery instructions."
+  }
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="424" viewBox="0 0 1000 424" role="img" aria-labelledby="title description">
+<title id="title">Issues with a retest</title>
+<rect width="1000" height="424" rx="24" fill="#11192C"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" fill="#F6F9FF">
+<text x="34" y="46" font-size="24" font-weight="700">Issues with a retest</text>
+<text x="965" y="45" font-size="15" text-anchor="end" fill="#B5C1D8">Cumulative count   /   5 cases   /   15 issues</text>
+<desc id="description">Project Persona [0, 3, 6, 9, 12, 15]. Standard [0, 3, 6, 9, 10, 13]. Both start at zero.</desc>
+<path d="M62 344H747" stroke="#293750"/><text x="43" y="349" font-size="15" fill="#B5C1D8" text-anchor="end">0</text>
+<path d="M62 293H747" stroke="#293750"/><text x="43" y="298" font-size="15" fill="#B5C1D8" text-anchor="end">3</text>
+<path d="M62 242H747" stroke="#293750"/><text x="43" y="247" font-size="15" fill="#B5C1D8" text-anchor="end">6</text>
+<path d="M62 191H747" stroke="#293750"/><text x="43" y="196" font-size="15" fill="#B5C1D8" text-anchor="end">9</text>
+<path d="M62 140H747" stroke="#293750"/><text x="43" y="145" font-size="15" fill="#B5C1D8" text-anchor="end">12</text>
+<path d="M62 89H747" stroke="#293750"/><text x="43" y="94" font-size="15" fill="#B5C1D8" text-anchor="end">15</text>
+<text x="62" y="381" fill="#D1DBED" font-size="16" text-anchor="middle">Start</text>
+<text x="197" y="381" fill="#D1DBED" font-size="16" text-anchor="middle">Ticket</text>
+<text x="332" y="381" fill="#D1DBED" font-size="16" text-anchor="middle">Dispatch</text>
+<text x="467" y="381" fill="#D1DBED" font-size="16" text-anchor="middle">Roster</text>
+<text x="602" y="381" fill="#D1DBED" font-size="16" text-anchor="middle">Summary</text>
+<text x="737" y="381" fill="#D1DBED" font-size="16" text-anchor="middle">Editor</text>
+<polyline points="62,344 197,293 332,242 467,191 602,140 737,89" fill="none" stroke="#81A3FF" stroke-width="7"  stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="344" r="8" fill="#81A3FF"/>
+<circle cx="197" cy="293" r="8" fill="#81A3FF"/>
+<circle cx="332" cy="242" r="8" fill="#81A3FF"/>
+<circle cx="467" cy="191" r="8" fill="#81A3FF"/>
+<circle cx="602" cy="140" r="8" fill="#81A3FF"/>
+<circle cx="737" cy="89" r="8" fill="#81A3FF"/>
+<polyline points="62,344 197,293 332,242 467,191 602,174 737,123" fill="none" stroke="#FFD15B" stroke-width="3" stroke-dasharray="7 7" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="62" cy="344" r="4" fill="#FFD15B"/>
+<circle cx="197" cy="293" r="4" fill="#FFD15B"/>
+<circle cx="332" cy="242" r="4" fill="#FFD15B"/>
+<circle cx="467" cy="191" r="4" fill="#FFD15B"/>
+<circle cx="602" cy="174" r="4" fill="#FFD15B"/>
+<circle cx="737" cy="123" r="4" fill="#FFD15B"/>
+<text x="764" y="95" font-size="18" font-weight="600" fill="#81A3FF">15  ·  Project Persona</text>
+<text x="764" y="129" font-size="18" font-weight="600" fill="#FFD15B">13  ·  Standard</text>
+</g></svg>

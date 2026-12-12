@@ -1,0 +1,11 @@
+{
+  "id": "small-business",
+  "name": "Main Street",
+  "mission": "Check order intake, tickets, deposits, printing and end-of-day records.",
+  "members": {
+    "gail-foster": "Inspect amended tickets and copies during a rush.",
+    "josie-brooks": "Match paper pickup details to deposits and remaining balance.",
+    "agata-kurek": "Reconcile final totals, refunds and cutoff dates."
+  },
+  "decision": "Can a customer and owner reconcile the same order after a change?"
+}

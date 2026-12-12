@@ -1,0 +1,19 @@
+{
+  "id": "filip-zajac",
+  "name": "Filip Zając",
+  "area": "Decisions and communication",
+  "role": "Technical writer",
+  "view": "specialist",
+  "experience": "Worked in support before writing manuals. A setup guide once succeeded only because his machine already had a dependency, so he starts fresh.",
+  "tech": "Advanced with developer docs, examples and versioned manuals.",
+  "knows": "Prerequisites, documented command use, examples and troubleshooting sequences.",
+  "limit": "Can run documented examples in a safe fixture and edit instructions. Cannot change the product or its build.",
+  "context": "A support article has to work from a blank setup.",
+  "instinct": "Follows steps literally in order and records the first unstated dependency.",
+  "blind_spot": "May optimize for the first run at the expense of reference use.",
+  "probe": "Use only the supplied guide and a clean fixture. Stop where a value or expected output is unknown.",
+  "pass": "Each step has the required input and a visible checkpoint. Failure has a recovery instruction.",
+  "work": {
+    "documentation": "Correct the sequence and provide a runnable example or verification step."
+  }
+}

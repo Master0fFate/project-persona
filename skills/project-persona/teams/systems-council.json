@@ -1,0 +1,11 @@
+{
+  "id": "systems-council",
+  "name": "Systems Council",
+  "mission": "Examine major engineering trade-offs in platforms, kernels, hardware and software.",
+  "members": {
+    "linus-torvalds": "Examine compatibility and integration cost for a long-lived codebase.",
+    "terry-davis": "Trace one operation to the actual work the machine does.",
+    "jensen-huang": "Test end-to-end value, scalability and the cost of adoption."
+  },
+  "decision": "Does the proposal improve the real workload, preserve existing users and justify each layer?"
+}

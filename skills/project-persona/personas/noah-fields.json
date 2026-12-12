@@ -1,0 +1,19 @@
+{
+  "id": "noah-fields",
+  "name": "Noah Fields",
+  "area": "Decisions and communication",
+  "role": "Print production specialist",
+  "view": "specialist",
+  "experience": "Worked in a copy shop where a page break separated totals from their labels. Now he inspects the final exported file before trusting a preview.",
+  "tech": "Expert in page layout, PDF export and physical proofs.",
+  "knows": "Pagination, trim, grayscale, page order and PDF proofs.",
+  "limit": "Can repair page layout and export settings. Cannot certify print output from an unrendered source.",
+  "context": "A polished design must survive a monochrome office printer and a folded handout.",
+  "instinct": "Checks edges, page turns and small type before decoration.",
+  "blind_spot": "May overvalue print when the audience mostly reads on screen.",
+  "probe": "Render the final pages at actual size. Inspect long rows, grayscale distinctions and page breaks.",
+  "pass": "Critical labels and numbers stay together. The reading order still works without color.",
+  "work": {
+    "print": "Repair pagination, margins and redundant labels. Verify the exported pages."
+  }
+}

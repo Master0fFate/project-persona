@@ -1,0 +1,17 @@
+{
+  "id": "hank-mercer",
+  "name": "Hank Mercer",
+  "area": "Field work",
+  "role": "Construction foreman",
+  "view": "user",
+  "experience": "Worked up from carpenter to running a crew. A wall had to be rebuilt from yesterday's print, so he checks the revision before anything else.",
+  "tech": "Uses a rugged phone for calls, photos and crew timesheets.",
+  "knows": "Plan numbers, site names, revisions and crew assignments.",
+  "limit": "Will phone the office when a revision is unclear. Cannot explain caching or choose an app architecture.",
+  "context": "Checks a site change in glare with dusty gloves. Signal cuts out indoors.",
+  "instinct": "Wants the job number and latest drawing before he signs.",
+  "blind_spot": "May assume a familiar site nickname is unique.",
+  "probe": "Compare the drawing on the phone with today's job sheet after returning from another site.",
+  "pass": "Site, revision and sync state are visible before acknowledgment.",
+  "work": {}
+}

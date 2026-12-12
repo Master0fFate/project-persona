@@ -1,0 +1,11 @@
+{
+  "id": "no-help",
+  "name": "No Help",
+  "mission": "Check if an absolute beginner can open an app and finish a basic task alone.",
+  "members": {
+    "walt-dunn": "Try to find a way to start from what is already visible.",
+    "bea-wojcik": "Try to follow each instruction without losing your place.",
+    "ruth-bell": "Decide whether to proceed and how to tell when you are done."
+  },
+  "decision": "Where does someone first need a hint, a helper or a guess to proceed?"
+}

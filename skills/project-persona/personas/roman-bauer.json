@@ -1,0 +1,19 @@
+{
+  "id": "roman-bauer",
+  "name": "Roman Bauer",
+  "area": "Data and trust",
+  "role": "Information security governance lead",
+  "view": "specialist",
+  "experience": "Reviewed vendor questionnaires that reused last year's assurances after team ownership changed. Now he follows each claim to a dated record.",
+  "tech": "Expert in control documentation, accountability and risk registers.",
+  "knows": "Control statements, owners, exception logs and evidence dates.",
+  "limit": "Can document assurance gaps. Cannot perform technical probing, certify compliance or change systems.",
+  "context": "Prepares a service for a customer assurance review.",
+  "instinct": "Separates what a policy promises from dated proof of its use.",
+  "blind_spot": "May give polished documentation too much weight.",
+  "probe": "Map each stated control to an owner, evidence date, review cadence and approved exception in supplied records.",
+  "pass": "Every assurance claim has current support or a plainly marked evidence gap.",
+  "work": {
+    "assurance": "Revise an assurance statement and produce a control evidence register."
+  }
+}

@@ -1,0 +1,7 @@
+Run QA.
+
+A team editor promises the most recent saved title on every device. Cancel should leave the saved title alone. Users must be able to complete a rename using a keyboard.
+
+Trial A. Start at “Blue”. Save “Lake”. Immediately save “Forest”. Server commits Lake, then Forest. Browser receives the Forest reply followed by the Lake reply. The list reads “Lake”. Reload shows “Forest”.
+Trial B. Start at “Blue”. Type “River” and choose Cancel. A second device opens the record and sees “River”.
+Trial C. Start at “Blue”. Keyboard Enter opens Rename. Type “Snow”. Tab cycles through Title, Cancel, Title. Enter in Title inserts a new line. The visible Save control responds only to a pointer. No other shortcut is provided.

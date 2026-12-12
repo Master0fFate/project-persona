@@ -1,0 +1,14 @@
+Run QA.
+
+At a museum, a person can cover one desk at a time. Approved swaps must appear in both employees' calendars. Keep one trained keyholder on site throughout opening hours. All times are local, on the same day. Back-to-back shifts are allowed.
+
+Open 10:00–14:00. Kim and Jo are the only keyholders.
+Final approved desk roster
+Front 10:00–12:00 Jo | 12:00–14:00 Emil
+Shop 10:00–11:00 Kim | 11:00–13:00 Emil | 13:00–14:00 Kim
+Approved change: Jo took the 10:00–12:00 Front shift from Bo yesterday.
+Calendar exports after refresh
+Jo: Front 10:00–12:00
+Bo: Front 10:00–12:00
+Kim: Shop 10:00–11:00 and 13:00–14:00
+Emil: Shop 11:00–13:00 and Front 12:00–14:00

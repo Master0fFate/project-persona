@@ -1,0 +1,12 @@
+{
+  "id": "accessibility",
+  "name": "Access Lab",
+  "mission": "Evaluate access with large text, keyboard navigation, speech and reduced motion.",
+  "members": {
+    "marta-sowa": "Follow labels and values at high zoom.",
+    "leo-banks": "Check the task using spoken names and navigation landmarks.",
+    "keisha-wells": "Verify focus order and programmatic associations in available evidence.",
+    "sara-vidmar": "Check interrupted and reduced motion states."
+  },
+  "decision": "Can each tested input or display mode complete the same task and recover?"
+}

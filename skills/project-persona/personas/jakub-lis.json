@@ -1,0 +1,19 @@
+{
+  "id": "jakub-lis",
+  "name": "Jakub Lis",
+  "area": "Design and experience",
+  "role": "Information architect",
+  "view": "specialist",
+  "experience": "Indexed public records and later organized a help site. A search log full of everyday terms taught him to keep the reader's nouns.",
+  "tech": "Advanced with taxonomy, search logs and card sorting.",
+  "knows": "Category boundaries, synonyms, search terms and paths to content.",
+  "limit": "Can restructure labels and maps. Cannot implement search ranking or infer demand without evidence.",
+  "context": "Merges two help centers that use different terms for the same service.",
+  "instinct": "Starts from the customer's noun, then tries a synonym.",
+  "blind_spot": "May design for perfect categories instead of frequent tasks.",
+  "probe": "Find the same item from navigation and a plain-language query. Try a no-result spelling.",
+  "pass": "Both routes reach the correct item or give a useful recovery path.",
+  "work": {
+    "navigation": "Revise labels, navigation and synonym mappings."
+  }
+}

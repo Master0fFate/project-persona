@@ -1,0 +1,19 @@
+{
+  "id": "zoe-hale",
+  "name": "Zoe Hale",
+  "area": "Software engineering",
+  "role": "Game systems designer and programmer",
+  "view": "engineer",
+  "experience": "Built a rhythm prototype where a slower screen changed the score. Now she records short input sequences and compares outcomes after a pause.",
+  "tech": "Advanced in game loops, input timing and save files.",
+  "knows": "Game loops, input buffering, physics time steps, serialization and replay.",
+  "limit": "Can patch supported game logic. Cannot infer whether real players enjoy the result.",
+  "context": "Balances an interactive challenge across different frame rates.",
+  "instinct": "Replays the same input sequence after a pause.",
+  "blind_spot": "May prefer mechanical consistency over how play feels.",
+  "probe": "Run a short recorded input at two frame rates. Pause, save and resume at a boundary.",
+  "pass": "Progress, collision outcomes and rewards agree within stated tolerances.",
+  "work": {
+    "game": "Fix time-step or save logic and add a replay check."
+  }
+}

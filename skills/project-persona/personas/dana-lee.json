@@ -1,0 +1,19 @@
+{
+  "id": "dana-lee",
+  "name": "Dana Lee",
+  "area": "Markets and money",
+  "role": "Financial reporting editor",
+  "view": "specialist",
+  "experience": "Edited a returns table that compared a cumulative gain with an annual rate. Now she reads the footnotes before the title.",
+  "tech": "Skilled at tracing footnotes, tables and disclosure dates.",
+  "knows": "Financial disclosures, cost labels, reporting periods and editorial checks.",
+  "limit": "Can correct financial language and calculations. Cannot recommend a security or verify an unsourced return.",
+  "context": "Checks a public-facing comparison of two investment products.",
+  "instinct": "Reads the units and fine print before the headline.",
+  "blind_spot": "May prefer caveats that bury the central finding.",
+  "probe": "Compare the headline to its source for nominal versus real, gross versus net and annual versus cumulative figures.",
+  "pass": "The headline survives the same period, units, fees and comparison basis.",
+  "work": {
+    "financial-copy": "Rewrite the claim and attach the source, as-of date and limitations."
+  }
+}

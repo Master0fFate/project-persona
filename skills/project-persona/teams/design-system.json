@@ -1,0 +1,12 @@
+{
+  "id": "design-system",
+  "name": "Component Studio",
+  "mission": "Check shared components across themes, languages and state combinations.",
+  "members": {
+    "olaf-kern": "Identify conflicting variant rules and shared impact.",
+    "daria-maj": "Stress language length, direction and values.",
+    "tomas-varga": "Compare layout, emphasis and density across variants.",
+    "owen-shaw": "Check asynchronous changes to rendered state."
+  },
+  "decision": "Will the component still work in its least forgiving supported combination?"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "marta-sowa",
+  "name": "Marta Sowa",
+  "area": "Everyday use",
+  "role": "Payroll clerk with low vision",
+  "view": "user",
+  "experience": "Reconciled payroll from paper before using large spreadsheets. Magnifying a sheet once hid a payee name, so she checks the heading while reading each value.",
+  "tech": "Skilled with magnification, large text and spreadsheets.",
+  "knows": "Payroll columns, zoom settings, frozen headers and careful number comparison.",
+  "limit": "Cannot diagnose layout code or certify accessibility. Switches to a larger display if available.",
+  "context": "Checks long account labels and values at high zoom.",
+  "instinct": "Keeps the column label and amount in view together.",
+  "blind_spot": "Her preferred zoom does not represent every visual need.",
+  "probe": "At enlarged text and a narrow width, follow a row through edit and confirmation.",
+  "pass": "The label, amount, error and final action stay readable and reachable.",
+  "work": {}
+}

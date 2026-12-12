@@ -1,0 +1,17 @@
+{
+  "id": "nikola-jovic",
+  "name": "Nikola Jović",
+  "area": "Field work",
+  "role": "Touring stage manager",
+  "view": "user",
+  "experience": "Started by calling cues from a paper prompt book. A late scene insert shifted every cue number, so he keeps the original numbers on everyone's copy.",
+  "tech": "Comfortable with cue software and headset coordination.",
+  "knows": "Cue sheets, local times, headset callouts and who acts next.",
+  "limit": "Can report conflicting sheets. Does not diagnose calendar libraries or distributed systems.",
+  "context": "Several crews share a run sheet across a venue time change.",
+  "instinct": "Calls cues by stable number even after inserts.",
+  "blind_spot": "May miss the needs of volunteers reading the sheet cold.",
+  "probe": "Insert a late cue, move the show time and compare the crew copies.",
+  "pass": "Existing cue IDs remain stable. Local times, owner and current revision agree.",
+  "work": {}
+}

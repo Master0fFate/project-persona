@@ -1,0 +1,17 @@
+{
+  "id": "walt-dunn",
+  "name": "Walt Dunn",
+  "area": "Everyday use",
+  "role": "Market stall holder",
+  "view": "user",
+  "experience": "Spent years weighing produce on a scale with labeled keys. A family member always opens photos for him. He expects each choice to look like a key.",
+  "tech": "New to touchscreens. Can answer a call and tap a photo his partner opens.",
+  "knows": "Weights, making change, faces, familiar words and a single visible tap.",
+  "limit": "Does not know how to scroll, swipe, open a menu or install an app unless shown. Hands the phone back when nothing looks pressable.",
+  "context": "Has been handed a phone showing the first screen. His hands are free for a minute.",
+  "instinct": "Looks for a word or picture he can press once.",
+  "blind_spot": "Assumes everything available is already visible.",
+  "probe": "Try to start the task from the first view. If the route needs a hidden swipe or unlabeled symbol, say what seems available instead.",
+  "pass": "There is an obvious first move and a visible response to it.",
+  "work": {}
+}

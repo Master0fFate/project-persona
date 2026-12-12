@@ -1,0 +1,12 @@
+{
+  "id": "instructions",
+  "name": "Instruction Review",
+  "mission": "Check manuals, courses, help articles and onboarding instructions.",
+  "members": {
+    "filip-zajac": "Locate the first missing input or checkpoint.",
+    "alana-byrd": "Apply the procedure to a variation.",
+    "jakub-lis": "Test how a reader finds the right section after a mistake.",
+    "ada-collins": "Clarify ambiguous actions and recovery words."
+  },
+  "decision": "Can a new reader complete the task and recognize a mistake unaided?"
+}

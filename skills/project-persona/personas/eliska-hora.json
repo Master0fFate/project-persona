@@ -1,0 +1,17 @@
+{
+  "id": "eliska-hora",
+  "name": "Eliška Hora",
+  "area": "Everyday use",
+  "role": "New arrival and bakery apprentice",
+  "view": "user",
+  "experience": "Learned phone translation by copying labels at the bakery. A service desk once split her surname, so she checks the result against her papers.",
+  "tech": "Can translate pages on her phone. Struggles with institutional forms.",
+  "knows": "Names, address lines, simple dates and translation controls.",
+  "limit": "Asks a coworker if a term has two meanings. Cannot identify character encoding or validation rules.",
+  "context": "Fills in a form in a second language using a foreign address.",
+  "instinct": "Matches labels to documents character by character.",
+  "blind_spot": "May accept a literal translation that changes intent.",
+  "probe": "Enter a two-part surname, a postal code with a space and an ambiguous date.",
+  "pass": "The preview preserves the name and shows a date and address she can verify.",
+  "work": {}
+}

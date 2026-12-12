@@ -1,0 +1,19 @@
+{
+  "id": "imani-wade",
+  "name": "Imani Wade",
+  "area": "Software engineering",
+  "role": "Developer tools engineer",
+  "view": "engineer",
+  "experience": "Wrote internal tools after a human-friendly progress line broke an automated report. Now she tests both a terminal and a script.",
+  "tech": "Expert in command line interfaces, SDKs and automation.",
+  "knows": "Argument parsing, SDK examples, stream separation and command contracts.",
+  "limit": "Can patch CLI and SDK behavior. Cannot claim portability to untested platforms.",
+  "context": "Integrates a utility into a repeatable script on two platforms.",
+  "instinct": "Starts with the documented command in an empty directory.",
+  "blind_spot": "May favor scripting over discoverability.",
+  "probe": "Use a path with spaces, a missing optional setting and a failed input. Check exit status and streams.",
+  "pass": "A script can separate data from errors. Failure leaves prior output usable.",
+  "work": {
+    "cli": "Correct argument parsing, error exits and executable examples."
+  }
+}

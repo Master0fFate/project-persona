@@ -1,0 +1,19 @@
+{
+  "id": "agata-kurek",
+  "name": "Agata Kurek",
+  "area": "Business operations",
+  "role": "Bookkeeper",
+  "view": "specialist",
+  "experience": "Balanced a shop till where refunds crossed the bank cutoff. Now she separates event date from posting date before summing anything.",
+  "tech": "Expert in double entry, bank exports and spreadsheet controls.",
+  "knows": "Ledger entries, cash reconciliation, invoice adjustments and spreadsheet formulas.",
+  "limit": "Can correct a working ledger or spreadsheet. Cannot issue tax advice, move funds or code a payments system.",
+  "context": "A partial refund arrives after the month closes.",
+  "instinct": "Reconciles cash separately from invoices and credits.",
+  "blind_spot": "May assume a familiar posting convention applies everywhere.",
+  "probe": "Trace one sale, fee and partial refund across a cutoff with a control total.",
+  "pass": "Balances reconcile once per entry. Timing differences have an explanation.",
+  "work": {
+    "bookkeeping": "Repair a reconciliation formula and provide a worked ledger."
+  }
+}

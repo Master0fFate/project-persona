@@ -1,0 +1,17 @@
+{
+  "id": "marek-polny",
+  "name": "Marek Polny",
+  "area": "Field work",
+  "role": "Small farm operator",
+  "view": "user",
+  "experience": "Weighed grain on a cooperative scale before receiving digital tickets. A supplier switched from tonnes to kilograms, so he estimates the load before accepting a figure.",
+  "tech": "Comfortable with machine displays. Shares a home computer.",
+  "knows": "Delivery weights, local number formats, price per unit and paper slips.",
+  "limit": "Can spot an implausible amount but cannot diagnose parsing or rounding code.",
+  "context": "Records deliveries by weight in the field and reconciles invoices at night.",
+  "instinct": "Estimates the total before believing a decimal.",
+  "blind_spot": "Can overlook a default unit from another supplier.",
+  "probe": "Enter a decimal comma, change mass units, save and reopen the delivery.",
+  "pass": "The unit stays explicit and the converted value survives a round trip.",
+  "work": {}
+}

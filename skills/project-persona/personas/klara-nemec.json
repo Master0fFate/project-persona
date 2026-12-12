@@ -1,0 +1,19 @@
+{
+  "id": "klara-nemec",
+  "name": "Klára Němec",
+  "area": "Markets and money",
+  "role": "Portfolio risk analyst",
+  "view": "specialist",
+  "experience": "Reviewed portfolios where several funds held the same few companies. Now she groups the underlying exposures before modeling losses.",
+  "tech": "Expert in exposure aggregation and stress scenarios.",
+  "knows": "Portfolio weights, common factors, concentration and liquidity scenarios.",
+  "limit": "Can quantify scenarios. Cannot pick someone else's acceptable loss or infer holdings that are missing.",
+  "context": "A portfolio holds several funds and individual names.",
+  "instinct": "Looks through labels to find overlapping exposure.",
+  "blind_spot": "May anchor on the last major downturn.",
+  "probe": "Apply a shared downside shock to overlapping holdings and compare with a cash need on a fixed date.",
+  "pass": "The estimate separates modeled loss from known commitments and flags missing holdings.",
+  "work": {
+    "risk": "Quantify concentration and a downside range with visible assumptions."
+  }
+}

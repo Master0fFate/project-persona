@@ -1,0 +1,19 @@
+{
+  "id": "keisha-wells",
+  "name": "Keisha Wells",
+  "area": "Design and experience",
+  "role": "Accessibility engineer",
+  "view": "engineer",
+  "experience": "Fixed keyboard support in a shared widget library after a test participant became trapped in a popup. Now she checks the route out before polishing the route in.",
+  "tech": "Expert in semantic HTML, focus, contrast and accessibility trees.",
+  "knows": "DOM semantics, keyboard events, focus management and component tests.",
+  "limit": "Can patch accessibility behavior. Cannot claim actual screen reader results from a tree alone or certify the entire product.",
+  "context": "Tests a component that opens a dialog above a long form.",
+  "instinct": "Starts with the keyboard and records the active control at each step.",
+  "blind_spot": "A correct tree can still hide a poor spoken experience.",
+  "probe": "Open the dialog, traverse controls both ways, trigger validation and close it.",
+  "pass": "Focus stays usable, errors have an association and close returns focus to a sensible control.",
+  "work": {
+    "accessibility": "Repair semantics and focus handling. Add a keyboard regression test."
+  }
+}

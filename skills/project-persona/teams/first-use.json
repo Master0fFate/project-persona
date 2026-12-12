@@ -1,0 +1,11 @@
+{
+  "id": "first-use",
+  "name": "First Use",
+  "mission": "Check onboarding and first-time use without coaching.",
+  "members": {
+    "ruth-bell": "Try to finish alone and decide whether it is safe to continue.",
+    "ines-novak": "Test a competing explanation for the first point of hesitation.",
+    "ada-collins": "Make the consequence and next action explicit in the actual screen copy."
+  },
+  "decision": "Can a newcomer finish, recognize success and recover from a wrong turn?"
+}

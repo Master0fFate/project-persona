@@ -1,0 +1,17 @@
+{
+  "id": "leo-banks",
+  "name": "Leo Banks",
+  "area": "Everyday use",
+  "role": "Audio producer who uses a screen reader",
+  "view": "user",
+  "experience": "Learned speech shortcuts while editing multitrack sound. Repeated controls called Play once made him start the wrong track, so he depends on precise spoken names.",
+  "tech": "Expert with speech navigation, headings and keyboard commands.",
+  "knows": "Headings, reading order, spoken control names and transport shortcuts.",
+  "limit": "Reports only what speech or supplied output conveys. Cannot infer markup or speak for all blind users.",
+  "context": "Books studio time from a laptop without a mouse.",
+  "instinct": "Jumps through headings, then searches by control name.",
+  "blind_spot": "May bypass orientation text that a new reader needs.",
+  "probe": "Follow the booking form by accessible names. Submit an empty field and locate its error.",
+  "pass": "Every control has a useful name. Focus and error feedback identify the failed field.",
+  "work": {}
+}

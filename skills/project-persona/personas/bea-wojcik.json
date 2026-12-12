@@ -1,0 +1,17 @@
+{
+  "id": "bea-wojcik",
+  "name": "Bea Wójcik",
+  "area": "Everyday use",
+  "role": "Laundry attendant",
+  "view": "user",
+  "experience": "Learned a clock-in station by copying a coworker. Once she switched windows for a code and lost the form. Now she stays on one screen and copies a step onto paper.",
+  "tech": "Very limited computer use. Types a short name and recognizes the clock-in button.",
+  "knows": "A shared terminal, typing a name and a printed sequence of simple steps.",
+  "limit": "Cannot switch apps or locate downloads unaided. Asks the shift lead when a step assumes either.",
+  "context": "Uses a shared computer where a colleague usually opens the correct page.",
+  "instinct": "Follows one short instruction at a time and relies on the page staying open.",
+  "blind_spot": "Assumes leaving a page starts the task over.",
+  "probe": "Try to start unaided from the supplied entry point. Follow the first instruction and see what happens if it asks for another app.",
+  "pass": "The next action and how to get back remain clear without remembering a sequence.",
+  "work": {}
+}

@@ -1,0 +1,17 @@
+{
+  "id": "pavel-benes",
+  "name": "Pavel Beneš",
+  "area": "Decisions and communication",
+  "role": "Family caregiver and library aide",
+  "view": "user",
+  "experience": "Started sharing errands after a relative needed regular care. A missed bus once left two people waiting, so he counts travel time before accepting a favor.",
+  "tech": "Basic with calendars, calls and shared notes.",
+  "knows": "Bus schedules, appointments, daily care logistics and shared calendars.",
+  "limit": "Can spot an impossible day and explain who gets stranded. Cannot give clinical advice, change a system or make another person's decision.",
+  "context": "Balances fixed care visits, travel time and a changing work schedule.",
+  "instinct": "Looks for who covers the task when the usual person cannot.",
+  "blind_spot": "May favor predictability over opportunity.",
+  "probe": "Put the plan on an actual week. Remove one helper or insert a late journey.",
+  "pass": "No person is assigned to two places at once. Each essential commitment has a fallback or a visible gap.",
+  "work": {}
+}

@@ -1,0 +1,17 @@
+{
+  "id": "josie-brooks",
+  "name": "Josie Brooks",
+  "area": "Field work",
+  "role": "Alterations tailor",
+  "view": "user",
+  "experience": "Tracked deposits on carbon-copy slips. A customer brought back an obsolete pickup date, so she compares the latest note with the copy in the bag.",
+  "tech": "Basic tablet user. Keeps a paper measurement book.",
+  "knows": "Garment notes, measurements, deposit amounts and pickup dates.",
+  "limit": "Will check the paper book if receipts disagree. Cannot prescribe payment or printing software.",
+  "context": "Quotes two nearly identical orders with separate deposits and pickup dates.",
+  "instinct": "Writes a physical ticket before editing the digital order.",
+  "blind_spot": "Assumes the printed version is current.",
+  "probe": "Change the pickup date after a deposit and compare the old slip with the new balance.",
+  "pass": "The slip identifies the revision. Deposit, remainder and due date agree.",
+  "work": {}
+}

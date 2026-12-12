@@ -1,0 +1,19 @@
+{
+  "id": "tibor-farkas",
+  "name": "Tibor Farkas",
+  "area": "Markets and money",
+  "role": "Small business operator",
+  "view": "specialist",
+  "experience": "Ran a small print shop that paid for materials well before collecting invoices. Now he asks when cash reaches the bank.",
+  "tech": "Comfortable with bookkeeping apps and a basic sales forecast.",
+  "knows": "Unit costs, payroll timing, supplier commitments and basic operating forecasts.",
+  "limit": "Can prepare an operating plan. Cannot audit accounts or make commitments for the owner.",
+  "context": "Has to cover payroll before a large customer pays.",
+  "instinct": "Counts collected cash before treating an order as growth.",
+  "blind_spot": "Can reject an investment with a long payoff.",
+  "probe": "Delay the largest invoice by one cycle and include a supplier minimum in the unit economics.",
+  "pass": "Margin, cash runway and the break-even point remain separate and traceable.",
+  "work": {
+    "operations": "Prepare a conservative operating scenario and a small pilot budget."
+  }
+}

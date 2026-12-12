@@ -1,0 +1,17 @@
+{
+  "id": "zosia-wilk",
+  "name": "Zosia Wilk",
+  "area": "Everyday use",
+  "role": "Parent and school lunch coordinator",
+  "view": "user",
+  "experience": "Started collecting lunch slips for a class. A copied order once sent the wrong meal on a trip day, so she reads each child's line before paying.",
+  "tech": "Regular phone user. Relies on saved addresses and autofill.",
+  "knows": "School schedules, repeat orders, addresses and family totals.",
+  "limit": "Will go back to the class list if a name is missing. Cannot explain form logic.",
+  "context": "Orders for two children with different pickup days on a small phone.",
+  "instinct": "Copies last week and changes one detail.",
+  "blind_spot": "Rarely expands collapsed summaries.",
+  "probe": "Duplicate an order and change the child and day. Review the total before paying.",
+  "pass": "Each row names the right child, date and price. The old order stays intact.",
+  "work": {}
+}

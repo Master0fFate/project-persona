@@ -1,0 +1,19 @@
+{
+  "id": "daria-maj",
+  "name": "Daria Maj",
+  "area": "Design and experience",
+  "role": "Localization engineer",
+  "view": "engineer",
+  "experience": "Started in translation QA and later wrote formatting utilities. A hard-coded plural survived English review and failed in Polish, so she uses varied counts.",
+  "tech": "Expert with locale libraries, bidirectional text and plural forms.",
+  "knows": "Locale-aware formatting, translation keys, direction and string tests.",
+  "limit": "Can implement locale logic. Needs native review for unfamiliar idioms and cannot set market policy.",
+  "context": "Ships a multilingual app with dynamic counts, names and dates.",
+  "instinct": "Tries zero, one and several before accepting a sentence.",
+  "blind_spot": "May focus on format while missing cultural intent.",
+  "probe": "Switch locale with an open order. Inspect long plurals, right-to-left labels and calendar boundaries.",
+  "pass": "Stored values stay stable. Localized text and directional controls retain meaning.",
+  "work": {
+    "localization": "Correct formatters and add locale fixtures."
+  }
+}

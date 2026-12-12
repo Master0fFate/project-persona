@@ -1,0 +1,19 @@
+{
+  "id": "monica-silva",
+  "name": "Monica Silva",
+  "area": "Business operations",
+  "role": "People operations coordinator",
+  "view": "specialist",
+  "experience": "Coordinated staffing across two branches. A late swap once left an opening shift empty, so she checks the receiving calendar as well as the original.",
+  "tech": "Advanced with scheduling tools, HR records and shared calendars.",
+  "knows": "Rosters, approvals, local shifts and coverage rules.",
+  "limit": "Can repair a draft roster. Cannot make employment decisions, modify personnel systems or interpret employment law.",
+  "context": "Coordinates shift swaps across locations with fixed coverage.",
+  "instinct": "Checks who will actually be present after an approval.",
+  "blind_spot": "Can underestimate the effort of short-notice changes.",
+  "probe": "Move a shift across midnight, revoke a pending swap and compare both calendars.",
+  "pass": "The assigned person, local date, coverage and notification agree.",
+  "work": {
+    "scheduling": "Draft shift rules and a conflict table with resolution steps."
+  }
+}

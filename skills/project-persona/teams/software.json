@@ -1,0 +1,13 @@
+{
+  "id": "software",
+  "name": "Software QA",
+  "mission": "Review code correctness, architecture, logic, workflow, performance and regression risk.",
+  "members": {
+    "jan-blaha": "Trace public contracts and dependencies through the changed path.",
+    "vera-stein": "Check validation, side effects and retries.",
+    "owen-shaw": "Check caller state and out-of-order results.",
+    "caleb-ng": "Measure the dominant work on representative inputs.",
+    "sam-rivera": "Supply the smallest failure case and a valid control."
+  },
+  "decision": "Can the critical path and its failure cases be demonstrated from input to stored or displayed result?"
+}

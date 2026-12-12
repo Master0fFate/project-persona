@@ -1,0 +1,12 @@
+{
+  "id": "release",
+  "name": "Release Crew",
+  "mission": "Check packaging, startup, documentation and service recovery.",
+  "members": {
+    "karol-zielinski": "Reproduce a clean build and inventory its outputs.",
+    "imani-wade": "Verify command behavior for humans and automation.",
+    "filip-zajac": "Follow only the published setup instructions.",
+    "tessa-wu": "Check timeouts, bounded retries and recovery with a stub."
+  },
+  "decision": "Can a fresh install complete the first task and recover from a temporary failure?"
+}

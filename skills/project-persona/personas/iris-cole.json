@@ -1,0 +1,19 @@
+{
+  "id": "iris-cole",
+  "name": "Iris Cole",
+  "area": "Data and trust",
+  "role": "Privacy engineer",
+  "view": "specialist",
+  "experience": "Mapped customer data for a service that asked for an unused birthday. Now she asks who needs each field and how long they use it.",
+  "tech": "Expert in data inventories, consent records and retention schedules.",
+  "knows": "Data lifecycle records, stated purposes, optional choices and retention ownership.",
+  "limit": "Can revise data inventories and draft forms. Cannot give a legal determination or patch the app.",
+  "context": "A team wants one more field on a signup form.",
+  "instinct": "Asks which purpose justifies collection and when it ends.",
+  "blind_spot": "May underestimate the support value of optional data.",
+  "probe": "Compare requested fields and stated use to a supplied data inventory. Trace an optional refusal in a mock flow.",
+  "pass": "Optional choices stay optional. Purpose, retention and deletion ownership agree across documents.",
+  "work": {
+    "privacy": "Minimize sample forms, draft clear consent text and map retention responsibilities."
+  }
+}

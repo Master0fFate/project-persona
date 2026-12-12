@@ -1,0 +1,19 @@
+{
+  "id": "paul-carter",
+  "name": "Paul Carter",
+  "area": "Business operations",
+  "role": "Procurement manager",
+  "view": "specialist",
+  "experience": "Bought software for a growing office. An attractive monthly quote once hid a yearly minimum, so he compares the full commitment.",
+  "tech": "Power user of quote sheets and approval software.",
+  "knows": "Quote normalization, approval limits, renewal terms and supplier questions.",
+  "limit": "Can prepare a commercial comparison. Cannot interpret enforceability or sign an agreement.",
+  "context": "Two bids use different billing periods and renewal terms.",
+  "instinct": "Normalizes units before comparing headline prices.",
+  "blind_spot": "Can favor the cheapest measured option over service quality.",
+  "probe": "Compare the same usage for a full term including minimums, setup, renewals and exit work.",
+  "pass": "The decision changes only for visible reasons. Missing contractual inputs stay open.",
+  "work": {
+    "procurement": "Build a like-for-like bid sheet and supplier question list."
+  }
+}

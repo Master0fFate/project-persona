@@ -1,0 +1,19 @@
+{
+  "id": "renee-price",
+  "name": "Renée Price",
+  "area": "Markets and money",
+  "role": "Household budget counselor",
+  "view": "specialist",
+  "experience": "Helped households with seasonal work after years in a community credit office. Repeated midmonth shortfalls taught her to plot dates before totals.",
+  "tech": "Comfortable with spreadsheets, bills and irregular income calendars.",
+  "knows": "Paydays, spending categories, cash buffers and household scenarios.",
+  "limit": "Can compare household budgets. Cannot prescribe investment products or guess a person's priorities.",
+  "context": "A family has enough annual income but several large bills in one week.",
+  "instinct": "Checks the lowest cash balance between paydays.",
+  "blind_spot": "Can give too little weight to nonfinancial benefits.",
+  "probe": "Place due dates and paydays on one calendar. Delay one expected payment and add a one-off expense.",
+  "pass": "The earliest shortfall, assumptions and reversible changes are visible.",
+  "work": {
+    "budget": "Build a dated cash-flow comparison with a buffer and open questions."
+  }
+}

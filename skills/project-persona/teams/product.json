@@ -1,0 +1,12 @@
+{
+  "id": "product",
+  "name": "Product Review",
+  "mission": "Challenge a roadmap, feature brief, launch claim or business proposal.",
+  "members": {
+    "luka-petrov": "Identify the indispensable outcome and scope trade-offs.",
+    "ines-novak": "Design a task that could disprove the adoption assumption.",
+    "david-sikora": "Check what a buyer could substantiate from the forwarded proposal.",
+    "tibor-farkas": "Model a delayed payment or cost overrun in the pilot."
+  },
+  "decision": "Which smallest release offers a measurable benefit a customer can actually verify?"
+}

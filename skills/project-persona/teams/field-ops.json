@@ -1,0 +1,11 @@
+{
+  "id": "field-ops",
+  "name": "Field Operations",
+  "mission": "Review construction, job sites, work orders and mobile use with weak connectivity.",
+  "members": {
+    "hank-mercer": "Check the job number and drawing date before telling the crew to proceed.",
+    "ania-kruk": "Check whether both job photos are still on the ticket when the phone gets a signal.",
+    "maya-frost": "Test interruption, permission changes and restoration."
+  },
+  "decision": "Can a field worker identify the correct job and recover all work after reconnecting?"
+}

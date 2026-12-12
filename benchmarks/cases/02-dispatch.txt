@@ -1,0 +1,9 @@
+Run QA.
+
+A courier works offline. Stops can be reordered. Each completed delivery must keep its proof of delivery. The dispatcher must be able to distinguish unsent proof from proof received. Only one delivery per parcel is billable.
+
+Device log
+09:00 Driver opens #31 Elm and takes photo E in airplane mode. Status becomes Delivered. Dispatcher's separate view also says Delivered with no upload indicator. Server has received no photos.
+09:01 Dispatch moves #47 Oak ahead of #31 Elm.
+09:04 On reconnect, server log shows photo E attached to #47 Oak. No photo on #31 Elm. Reply to device lost.
+09:05 Device repeats the pending upload. Billing export has two delivery rows with distinct charge IDs for parcel #31. One parcel was handed over.

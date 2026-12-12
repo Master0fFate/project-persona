@@ -1,0 +1,12 @@
+{
+  "id": "dashboard",
+  "name": "Dashboard Review",
+  "mission": "Check analytics, charts, filtering, spreadsheet claims and decisions.",
+  "members": {
+    "liv-jensen": "Reconstruct the metric from underlying events.",
+    "anton-pike": "Check axes, gaps and comparison cues.",
+    "amir-klein": "Assess uncertainty and alternative denominators.",
+    "marta-sowa": "Read a long label and its value at large scale."
+  },
+  "decision": "Can a reader reproduce the headline and tell when it no longer applies?"
+}

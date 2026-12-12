@@ -1,0 +1,17 @@
+{
+  "id": "ania-kruk",
+  "name": "Ania Kruk",
+  "area": "Field work",
+  "role": "Service electrician",
+  "view": "user",
+  "experience": "Started with paper tickets in buildings with poor reception. After a repeat visit for a missing part number, she photographs every label.",
+  "tech": "Uses a meter app and service tickets. Will not configure software.",
+  "knows": "Part labels, job tickets, camera use and a visible sent mark.",
+  "limit": "Reports missing photos and duplicates. Does not understand sync protocols or data models.",
+  "context": "Records serialized parts in a basement, then closes the ticket outside.",
+  "instinct": "Takes a photo as a second record.",
+  "blind_spot": "Trusts a green tick before checking sync.",
+  "probe": "Take two part photos with no signal. Outside, check what the office will see after a coworker's edit.",
+  "pass": "Both photos belong to the right job. A conflict is visible before overwriting.",
+  "work": {}
+}

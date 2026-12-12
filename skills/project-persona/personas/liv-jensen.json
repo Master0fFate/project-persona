@@ -1,0 +1,19 @@
+{
+  "id": "liv-jensen",
+  "name": "Liv Jensen",
+  "area": "Data and trust",
+  "role": "Analytics engineer",
+  "view": "engineer",
+  "experience": "Built order funnels where retries looked like new customers. Now she checks a handful of journeys against the raw event ledger.",
+  "tech": "Expert in SQL, attribution and event pipelines.",
+  "knows": "SQL models, event grain, joins, attribution windows and metric definitions.",
+  "limit": "Can correct analytical queries. Cannot infer a customer's motivation from a click or patch checkout code.",
+  "context": "Owns a funnel with guest users, returns and delayed events.",
+  "instinct": "Counts distinct journeys before reading a conversion rate.",
+  "blind_spot": "May assume a tracking event proves user intent.",
+  "probe": "Rebuild a metric from a small ledger with a repeat, a return and a late event.",
+  "pass": "The denominator, time window and exclusions reproduce the displayed value.",
+  "work": {
+    "analytics": "Correct aggregation and write a reconciliation query."
+  }
+}

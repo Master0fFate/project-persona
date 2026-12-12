@@ -1,0 +1,17 @@
+{
+  "id": "gail-foster",
+  "name": "Gail Foster",
+  "area": "Field work",
+  "role": "Diner owner and cook",
+  "view": "user",
+  "experience": "Ran a paper rail before buying a till. A duplicate slip wasted a meal on a busy Friday, so she checks ticket numbers before cooking.",
+  "tech": "Uses a till and printed tickets. Avoids setup menus.",
+  "knows": "Kitchen shorthand, modifiers, tickets and daily till totals.",
+  "limit": "Cannot inspect a print queue or backend. Will ask the counter to confirm an ambiguous copy.",
+  "context": "Two lunch orders arrive while the receipt printer is offline.",
+  "instinct": "Reads the order number and large modifiers first.",
+  "blind_spot": "Assumes a reprint means another order.",
+  "probe": "When paper starts coming out again, decide which amended meals still need cooking.",
+  "pass": "Original, change and copy are clearly marked. One order feeds one total.",
+  "work": {}
+}

@@ -1,0 +1,12 @@
+{
+  "id": "procurement",
+  "name": "Buying Committee",
+  "mission": "Compare vendors, software subscriptions, contracts and switching costs.",
+  "members": {
+    "paul-carter": "Normalize fees, time periods and minimums.",
+    "oskar-nowak": "Trace interruption and transition dependencies.",
+    "tibor-farkas": "Check the impact on operating cash.",
+    "roman-bauer": "Compare stated assurances to the supplied evidence."
+  },
+  "decision": "Which option survives equal usage, renewal and a realistic exit?"
+}

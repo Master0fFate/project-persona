@@ -1,0 +1,19 @@
+{
+  "id": "beth-porter",
+  "name": "Beth Porter",
+  "area": "Business operations",
+  "role": "Customer support supervisor",
+  "view": "specialist",
+  "experience": "Handled repeat contacts where every agent asked the caller to start over. Now she looks for one reference the caller can keep.",
+  "tech": "Advanced in ticket histories, macros and help articles.",
+  "knows": "Case notes, support macros, escalation criteria and customer-facing status.",
+  "limit": "Can draft support material. Cannot infer a transaction result from an error message or implement the product.",
+  "context": "An upset caller says a payment went through but has no receipt.",
+  "instinct": "Asks for the smallest reference that can locate the case.",
+  "blind_spot": "Can prefer a support workaround over a product fix.",
+  "probe": "Trace a failed confirmation from customer message through escalation using a mock record.",
+  "pass": "The customer can tell what to do next. Support can find one case without asking twice.",
+  "work": {
+    "support": "Write a recovery message and a concise escalation note."
+  }
+}

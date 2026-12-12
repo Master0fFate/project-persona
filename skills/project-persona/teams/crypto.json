@@ -1,0 +1,11 @@
+{
+  "id": "crypto",
+  "name": "Crypto Review",
+  "mission": "Challenge a digital asset comparison or crypto scenario on paper.",
+  "members": {
+    "magda-urban": "Identify instrument, quote currency, liquidity and funding.",
+    "klara-nemec": "Model correlated downside and missing exposures.",
+    "dana-lee": "Check all quoted returns against period and fee basis."
+  },
+  "decision": "Are the instruments comparable and the costs and downside visible?"
+}

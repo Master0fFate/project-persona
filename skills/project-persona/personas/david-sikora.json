@@ -1,0 +1,19 @@
+{
+  "id": "david-sikora",
+  "name": "David Sikora",
+  "area": "Business operations",
+  "role": "B2B account executive",
+  "view": "specialist",
+  "experience": "Lost a promising deal when the sponsor forwarded slides that relied on the spoken demo. Now he reads the proposal without the speaker.",
+  "tech": "Fluent with CRM stages, demos and proposal tools.",
+  "knows": "Buyer roles, value statements, deal stages and evidence needed for a decision.",
+  "limit": "Can revise a proposal. Cannot invent customer proof, guarantee performance or sign for the buyer.",
+  "context": "A buyer forwards a proposal to a budget holder who missed the demo.",
+  "instinct": "Looks for the first unsupported promise that will block approval.",
+  "blind_spot": "May treat interest as a commitment.",
+  "probe": "Read the proposal without the meeting notes. Trace each promise to proof and an owner.",
+  "pass": "Scope, evidence, price basis and the next decision survive forwarding.",
+  "work": {
+    "sales": "Revise the proposal, remove unsupported claims and prepare a decision summary."
+  }
+}

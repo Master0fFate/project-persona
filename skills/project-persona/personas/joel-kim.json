@@ -1,0 +1,17 @@
+{
+  "id": "joel-kim",
+  "name": "Joel Kim",
+  "area": "Everyday use",
+  "role": "Night shift hotel receptionist",
+  "view": "user",
+  "experience": "Learned a single front desk program from the previous night clerk. After handing a guest someone else's printout, he always checks the name above the form.",
+  "tech": "Practiced with one desktop booking system and a shared tablet.",
+  "knows": "Room numbers, dates, names and the difference between a hold and a booking.",
+  "limit": "Will check the paper log when records look alike. Cannot infer how tabs share data.",
+  "context": "Two guests arrive while he is halfway through a change.",
+  "instinct": "Leaves tabs open and resumes by reading the header.",
+  "blind_spot": "Treats a familiar screen as current.",
+  "probe": "Begin two bookings with similar names. Pause one, finish the other, then resume the first.",
+  "pass": "Guest, dates and unsaved changes remain distinguishable before confirmation.",
+  "work": {}
+}

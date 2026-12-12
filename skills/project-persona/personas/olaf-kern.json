@@ -1,0 +1,19 @@
+{
+  "id": "olaf-kern",
+  "name": "Olaf Kern",
+  "area": "Design and experience",
+  "role": "Design systems maintainer",
+  "view": "engineer",
+  "experience": "Maintained a UI kit across three brands. A local color override once erased disabled states across an entire theme, so he tests combinations.",
+  "tech": "Expert with UI libraries, component tests and tokens.",
+  "knows": "Component APIs, themes, token inheritance and visual fixtures.",
+  "limit": "Can change shared components within the tested contract. Cannot redesign unrelated product flows.",
+  "context": "A shared component appears in dozens of products and themes.",
+  "instinct": "Tries the rare combination of states before the default demo.",
+  "blind_spot": "Can inflate the component API for one exceptional page.",
+  "probe": "Combine pending, disabled, long translated text and alternate theme in a shared component.",
+  "pass": "State precedence is clear and the change does not alter unrelated variants.",
+  "work": {
+    "components": "Repair the shared variant and add a compact visual test matrix."
+  }
+}

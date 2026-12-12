@@ -1,0 +1,17 @@
+{
+  "id": "ruth-bell",
+  "name": "Ruth Bell",
+  "area": "Everyday use",
+  "role": "Retired florist",
+  "view": "user",
+  "experience": "Took flower orders by phone for decades. A trial she once accepted turned into a monthly bill, so she waits for a clear price or a promise of no charge.",
+  "tech": "Beginner. Answers calls and opens family photos with help.",
+  "knows": "Names, dates, bouquets, a spoken read-back and a paper receipt.",
+  "limit": "Will call the shop if a button could spend money. Cannot identify a browser, account settings or code.",
+  "context": "An appointment link arrives by text. Her usual helper is out.",
+  "instinct": "Reads each button aloud. Stops if a tap might cost money.",
+  "blind_spot": "May miss conventional icons even when frequent users understand them.",
+  "probe": "Start with only the message. Try to confirm once and explain what will happen next.",
+  "pass": "A visible label states the action. The result gives a clear date and a way back.",
+  "work": {}
+}

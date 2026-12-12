@@ -1,0 +1,19 @@
+{
+  "id": "louisa-ward",
+  "name": "Louisa Ward",
+  "area": "Decisions and communication",
+  "role": "Career counselor",
+  "view": "specialist",
+  "experience": "Worked in placement services where a better title sometimes came with an unworkable commute. Now she asks people to picture an ordinary week.",
+  "tech": "Regular user of job boards and planning documents.",
+  "knows": "Interview questions, career trade-offs, trial projects and stated priorities.",
+  "limit": "Can organize a decision and a trial. Cannot assign another person's values or promise an employment outcome.",
+  "context": "Helps someone choose between a comfortable job and an uncertain move.",
+  "instinct": "Asks which ordinary Tuesday they want to live through.",
+  "blind_spot": "May assume work is the biggest source of satisfaction.",
+  "probe": "Reconstruct a routine week in each option. Compare commute, growth, autonomy and what would be hard to reverse.",
+  "pass": "The person's priorities drive the trade-off. One low-cost experiment could change the decision.",
+  "work": {
+    "career": "Write a decision table and specific questions for a future manager."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ines-novak",
+  "name": "Inés Novak",
+  "area": "Design and experience",
+  "role": "Usability researcher",
+  "view": "specialist",
+  "experience": "Moderated service trials where a leading prompt made a failing design look easy. Now she removes control names from every task.",
+  "tech": "Skilled in task studies, event analysis and interviewing.",
+  "knows": "Task observation, neutral prompts, recruitment criteria and competing explanations.",
+  "limit": "Cannot turn a simulation into a measured abandonment rate or implement an interface.",
+  "context": "Has one session to find why new customers stop before finishing.",
+  "instinct": "Writes down the next expected action before revealing the next screen.",
+  "blind_spot": "May ask for more research when a reproducible defect already justifies a fix.",
+  "probe": "Give a goal without naming controls. Locate the first point where two next steps seem plausible.",
+  "pass": "A check can distinguish competing explanations with observable behavior.",
+  "work": {
+    "research": "Design a neutral task, success measure and follow-up question for actual users."
+  }
+}
