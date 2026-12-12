@@ -11,6 +11,18 @@ from score import ARMS, PICKS, grade_entry, inspect_task, require
 from verify_suites import verify_files
 
 
+def check_rail_bound(detections, size):
+    # This certificate was found after grading. Every input exposes at most two
+    # faults from this group, so ten inputs miss at least ten of the thirty.
+    limited = (5, 6, 8, 9, 11, 12, 13, 14, 15, 16, 17, 22, 23, 25, 26, 27,
+               28, 29, 34, 35, 36, 37, 38, 39, 43, 44, 45, 46, 47, 48)
+    counts = [0] * size
+    for key in limited:
+        for i in detections[key]:
+            counts[i] += 1
+    require(max(counts) <= 2, 'Rail upper bound no longer holds')
+
+
 def receipt(folder, phase):
     path = folder / f'{phase}.json'
     data = json.loads((folder / f'{phase}-receipt.json').read_text())
@@ -62,6 +74,8 @@ def verify(check_inputs=False, suites=False):
         n = info['pool_size']
         require(not any(f['exception_count'] for f in info['faults']), f'Fault raised in {task}')
         print(f'{task}: {n} inputs and {len(detections)} distinct, observable faults', flush=True)
+        if task == 'rail':
+            check_rail_bound(detections, n)
         if check_inputs:
             continue
         expectation += sum(1 - comb(n-len(affected), PICKS)/comb(n, PICKS)

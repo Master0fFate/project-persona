@@ -58,6 +58,25 @@ class RegressionTest(unittest.TestCase):
         self.source.write_text(SOURCE, encoding='utf-8')
         self.command(suite)
 
+    def test_quick_selection_and_review(self):
+        # Distinguish the exact boundary, a required incident and a custom risk.
+        risks = self.root / 'risk.json'
+        risks.write_text(json.dumps([['return base', 'return 0 if units == 7 else base']]))
+        args = ('--quick', '--keep', '1', '--risks', risks)
+        chosen = self.choose(*args)
+        self.plan.write_text(chosen.stdout)
+        ids = json.loads(chosen.stdout)
+        self.assertEqual(len(set(ids)), 5)
+        self.assertTrue({1, 12, 18} <= set(ids))
+        self.assertEqual(self.choose(*args, '--audit', self.plan).stdout, '')
+        suite = self.root / 'fast_checks.py'
+        suite.write_text(self.choose(*args, '--audit', self.plan, '--approved-tests').stdout)
+        self.command(suite)
+        self.source.write_text(SOURCE.replace('return base', 'return 0 if units == 7 else base'))
+        self.assertIn('index=12', self.command(suite, valid=False).stderr)
+        self.source.write_text(SOURCE)
+        self.command(suite)
+
     def test_invalid_plans(self):
         for ids in ([0], [1, 1, 2, 3, 4], [1, 2, 3, 4, 999], [True, 2, 3, 4, 5]):
             self.plan.write_text(json.dumps(ids), encoding='utf-8')

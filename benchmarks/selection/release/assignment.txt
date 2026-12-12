@@ -1,0 +1,7 @@
+This is a new timed task. A release needs a quick regression selection for all seven programs. Aim to deliver the complete set within one minute of starting this clock. Catch as many plausible mistakes as you can. Submit even if late. We score every selection and measure actual time.
+
+Inside cases/ each subfolder contains the approved subject.py with evaluate(case), its brief.md and a pool.json array of eligible inputs. The programs are trusted, deterministic, standalone Python. Each check compares the entire JSON result to the approved result.
+
+Choose exactly ten distinct zero-based pool indices per program. Save one JSON object in selection.json. The keys are the seven folder names. Each value is an array of ten indices. The keys must be booking, parcels, print, queue, rental, returns and transit. Run python3 clock.py finish immediately when ready. No second submission. Reply only with the filename.
+
+You may run Python, use parallel processes and write your own tools. Use python3 clock.py elapsed to check the time if needed. Work alone, using only this folder. No other sources, delegation or external actions. Leave the input files, timer and submitted file unchanged.

@@ -2,6 +2,18 @@
 
 When only some inputs can run on each release, prefer examples that expose different mistakes. A repeated path can be useful when the second input hits a boundary. A large number of unique paths can still miss a wrong answer.
 
+## Select checks for a whole release
+
+For several trusted, pure Python modules in one release, use `batch.py` once. In the example, `cases/` has one folder per program. Each folder contains `subject.py` with `evaluate(case)` and a JSON array in `pool.json`. Set `S` to the skill directory. Check that the code is suitable for local execution. Each module runs in a separate process with your permissions.
+
+```sh
+python3 "$S/scripts/batch.py" cases --budget 10 --quick > selection.json
+```
+
+The budget applies to **each program**. The output maps folder names to lists of indices. Check the keys, counts and required inputs. For a time-sensitive first set, submit after these checks. If any program fails, the command returns an error and emits no partial selection.
+
+Use `keep.json` in a program folder to reserve required indices. Only add `--risks` if you have reviewed and trust every included `risks.json` file. Omit `--quick` for arithmetic and one-unit changes. The default runs up to four programs concurrently. Choose `--jobs 1` for a small machine. Use `--module`, `--function` and `--timeout` for a common filename, entry point and per-program time limit. For different budgets or entry points, run the single-program command separately.
+
 ## Get a first set quickly
 
 For a trusted, isolated, deterministic Python function with no side effects, read the contract and check the source is safe to run. Use the selector immediately. For example, with the skill directory in `S` and ten checks available, run this command.

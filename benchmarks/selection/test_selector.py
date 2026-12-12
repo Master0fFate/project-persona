@@ -72,6 +72,19 @@ class SelectorTests(TestCase):
         self.assertTrue(all(score([a, b])[0] == 14 for a in [0, 1] for b in [2, 3]))
         self.assertEqual(score(select(rows, 2))[0], 18)
 
+    def test_pair_swap_when_single_search_stalls(self):
+        rows = [{1, 2, 8, 9, 16, 18, 20}, {7, 8, 9, 13, 15}, {0, 17, 20, 14},
+                {17, 18, 19, 1}, {1, 3, 5, 6, 7, 8, 18, 20}, {3, 6, 7, 8, 10, 13, 19, 20},
+                {2, 5, 7, 8, 9, 14, 17}, {17, 10, 5, 6}, {0, 3, 4, 7, 10, 15},
+                {1, 5, 10, 12, 20}, {17, 13, 6, 15}, {2, 4, 7, 11, 17, 19}]
+        score = evaluate(rows)
+        stuck = [8, 0, 11, 9]
+        self.assertEqual(score(stuck)[0], 18)
+        for j in range(4):
+            for i in range(len(rows)):
+                self.assertLessEqual(score(stuck[:j] + [i] + stuck[j+1:])[0], 18)
+        self.assertEqual(score(select(rows, 4))[0], 19)
+
     def test_random_small_cases(self):
         rng = Random(889)
         optimum_count = 0
