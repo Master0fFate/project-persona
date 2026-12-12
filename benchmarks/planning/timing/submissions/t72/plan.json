@@ -1,0 +1,122 @@
+[
+  {
+    "browser": "mobile Safari",
+    "account": "signed in",
+    "party": "one adult",
+    "room_capacity": "one guest",
+    "stay": "one night",
+    "meal_plan": "breakfast",
+    "arrival": "after midnight",
+    "confirmation": "email"
+  },
+  {
+    "browser": "desktop Chrome",
+    "account": "guest",
+    "party": "one adult",
+    "room_capacity": "one guest",
+    "stay": "seven nights across month end",
+    "meal_plan": "room only",
+    "arrival": "evening",
+    "confirmation": "email and SMS"
+  },
+  {
+    "browser": "mobile Firefox",
+    "account": "signed in",
+    "party": "one adult",
+    "room_capacity": "one guest",
+    "stay": "three nights",
+    "meal_plan": "half board",
+    "arrival": "afternoon",
+    "confirmation": "email and SMS"
+  },
+  {
+    "browser": "desktop Chrome",
+    "account": "guest",
+    "party": "two adults",
+    "room_capacity": "two guests",
+    "stay": "three nights",
+    "meal_plan": "half board",
+    "arrival": "after midnight",
+    "confirmation": "email and SMS"
+  },
+  {
+    "browser": "desktop Chrome",
+    "account": "signed in",
+    "party": "two adults",
+    "room_capacity": "two guests",
+    "stay": "one night",
+    "meal_plan": "breakfast",
+    "arrival": "afternoon",
+    "confirmation": "email and SMS"
+  },
+  {
+    "browser": "mobile Safari",
+    "account": "signed in",
+    "party": "two adults",
+    "room_capacity": "two guests",
+    "stay": "seven nights across month end",
+    "meal_plan": "room only",
+    "arrival": "evening",
+    "confirmation": "email"
+  },
+  {
+    "browser": "mobile Safari",
+    "account": "guest",
+    "party": "two adults and child",
+    "room_capacity": "four guests",
+    "stay": "seven nights across month end",
+    "meal_plan": "half board",
+    "arrival": "afternoon",
+    "confirmation": "email and SMS"
+  },
+  {
+    "browser": "mobile Firefox",
+    "account": "signed in",
+    "party": "two adults and child",
+    "room_capacity": "four guests",
+    "stay": "one night",
+    "meal_plan": "room only",
+    "arrival": "after midnight",
+    "confirmation": "email and SMS"
+  },
+  {
+    "browser": "desktop Chrome",
+    "account": "signed in",
+    "party": "two adults and child",
+    "room_capacity": "four guests",
+    "stay": "three nights",
+    "meal_plan": "breakfast",
+    "arrival": "evening",
+    "confirmation": "email"
+  },
+  {
+    "browser": "mobile Firefox",
+    "account": "guest",
+    "party": "one adult",
+    "room_capacity": "two guests",
+    "stay": "one night",
+    "meal_plan": "half board",
+    "arrival": "evening",
+    "confirmation": "email"
+  },
+  {
+    "browser": "mobile Safari",
+    "account": "guest",
+    "party": "one adult",
+    "room_capacity": "four guests",
+    "stay": "three nights",
+    "meal_plan": "room only",
+    "arrival": "afternoon",
+    "confirmation": "email"
+  },
+  {
+    "browser": "mobile Firefox",
+    "account": "guest",
+    "party": "two adults",
+    "room_capacity": "four guests",
+    "stay": "seven nights across month end",
+    "meal_plan": "breakfast",
+    "arrival": "after midnight",
+    "confirmation": "email"
+  }
+]

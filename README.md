@@ -24,7 +24,7 @@ Run this in your project with [Node.js](https://nodejs.org/) and Git installed.
 npx skills add Master0fFate/project-persona
 ```
 
-Choose your agent if prompted. For all your projects on this machine, add `-g`. See the [Skills CLI](https://github.com/vercel-labs/skills) for supported agents. Python 3 is optional for roster search and validation.
+Choose your agent if prompted. For all your projects on this machine, add `-g`. See the [Skills CLI](https://github.com/vercel-labs/skills) for supported agents. Use Python 3.10 or later for the optional test planner, regression checks and roster tools.
 
 ## Try it
 
@@ -36,6 +36,7 @@ Paste this into your agent with a project open.
 |---|---|
 | “Plan the smallest version of this idea we can ship.” | A release plan with owners, dependencies and a test for completion. |
 | “Build a return form for a busy stockroom.” | A working form, a task for the picker and a check of the saved result. |
+| “Plan 12 manual checks across these devices and network conditions.” | A set of valid combinations, with any coverage gaps identified. |
 | “Run QA.” | Two or three relevant people check the work. They add a specialist if a question remains open. |
 | “Audit this weekly report before I send it.” | A check of the source figures, the chart and the claim they support. |
 | “Verify yesterday’s fix. Leave the files alone.” | A read-only verdict on the original failure and a nearby case that should still work. |
@@ -54,13 +55,24 @@ Each person has a work history, familiar tools and explicit limits. The picker c
 
 ## Benchmark
 
-**What happens when the only instruction is “Run QA”?** We gave two runs the same five short cases. Both found all 15 known issues. Project Persona supplied a concrete retest and expected result for **15 of 15**. The standard run did so for **13 of 15**.
+**36% less time to prepare QA plans, with the same coverage.** We asked the same model to plan tests for a classroom editor, a field app, a hotel site and a media player. Each task had a limit of 12 or 14 manual checks.
 
-![Cumulative issues with a retest. Both runs reach 9 after three cases. Project Persona finishes at 15 and the standard run at 13.](docs/retests.svg)
+![Cumulative time over two rounds. Standard took 271.6 seconds. Project Persona took 173.7 seconds.](docs/planning-time.svg)
 
-The difference came from one sales report. Both answers corrected its figures. Project Persona also suggested how to check the conversion and refund calculations after a change.
+| Two rounds of four tasks | Standard | Project Persona |
+|---|---:|---:|
+| Total planning time | 271.6 s | **173.7 s** |
+| Median time per plan | 33.6 s | **18.2 s** |
+| Valid checks planned | 104 / 104 | 104 / 104 |
+| Feasible pairs covered per round | 772 / 772 | 772 / 772 |
 
-This small trial measures written QA reports. It does not establish a general improvement in software quality. [Read the cases, scoring rules and all ten responses.](benchmarks/README.md)
+A pair is a combination such as *saved draft* and *offline*. Project Persona includes a [planner](skills/project-persona/scripts/matrix.py) that selects combinations and checks for gaps. Both assistants could run local code. Each worked alone.
+
+Project Persona finished faster in **7 of 8 comparisons**. We reversed the launch order for round two. In that round the media player plan took 41.0 seconds with the skill and 38.6 seconds without it.
+
+This small trial timed planning only. In a [separate test](benchmarks/regression/README.md), both methods caught **70 of 70** deliberate code faults.
+
+[Timing data and verification](benchmarks/planning/timing/README.md) · [Coverage study](benchmarks/planning/README.md) · [Code tests](benchmarks/regression/README.md) · [Original QA reports](benchmarks/README.md)
 
 ## Make it yours
 

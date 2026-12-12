@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="424" viewBox="0 0 1000 424" role="img" aria-labelledby="title description">
+<title id="title">QA planning time · Two runs per task</title>
+<desc id="description">Cumulative seconds, lower is better. Standard 271.6 seconds. Project Persona 173.7 seconds.</desc>
+<rect width="1000" height="424" rx="22" fill="#10192D"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<text x="35" y="46" font-size="24" font-weight="650" fill="#F6F9FF">QA planning time · Two runs per task</text>
+<text x="965" y="45" font-size="16" text-anchor="end" fill="#C5CFE3">Cumulative seconds  ·  Lower is better</text>
+<path d="M80 330.0H756" stroke="#293750"/><text x="58" y="335.0" font-size="16" fill="#B5C1D8" text-anchor="end">0</text>
+<path d="M80 270.0H756" stroke="#293750"/><text x="58" y="275.0" font-size="16" fill="#B5C1D8" text-anchor="end">70</text>
+<path d="M80 210.0H756" stroke="#293750"/><text x="58" y="215.0" font-size="16" fill="#B5C1D8" text-anchor="end">140</text>
+<path d="M80 150.0H756" stroke="#293750"/><text x="58" y="155.0" font-size="16" fill="#B5C1D8" text-anchor="end">210</text>
+<path d="M80 90.0H756" stroke="#293750"/><text x="58" y="95.0" font-size="16" fill="#B5C1D8" text-anchor="end">280</text>
+<text x="80" y="373" fill="#D1DBED" font-size="17" text-anchor="middle">Start</text>
+<text x="247" y="373" fill="#D1DBED" font-size="17" text-anchor="middle">Classroom</text>
+<text x="414" y="373" fill="#D1DBED" font-size="17" text-anchor="middle">Field app</text>
+<text x="581" y="373" fill="#D1DBED" font-size="17" text-anchor="middle">Hotel</text>
+<text x="748" y="373" fill="#D1DBED" font-size="17" text-anchor="middle">Media</text>
+<polyline points="80,330.0 247,276.09 414,219.71 581,160.52 748,97.16" fill="none" stroke="#FFD05F" stroke-width="4" stroke-dasharray="7 9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="330.0" r="6" fill="#FFD05F" stroke="#10192D" stroke-width="2"/>
+<circle cx="247" cy="276.09" r="6" fill="#FFD05F" stroke="#10192D" stroke-width="2"/>
+<circle cx="414" cy="219.71" r="6" fill="#FFD05F" stroke="#10192D" stroke-width="2"/>
+<circle cx="581" cy="160.52" r="6" fill="#FFD05F" stroke="#10192D" stroke-width="2"/>
+<circle cx="748" cy="97.16" r="6" fill="#FFD05F" stroke="#10192D" stroke-width="2"/>
+<text x="780" y="93.16" font-size="18" fill="#FFD05F" font-weight="600">Standard</text>
+<text x="780" y="123.16" font-size="27" fill="#F6F9FF" font-weight="650">271.6 s</text>
+<polyline points="80,330.0 247,303.15 414,279.33 581,232.51 748,181.08" fill="none" stroke="#84ACFF" stroke-width="4"  stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="330.0" r="6" fill="#84ACFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="247" cy="303.15" r="6" fill="#84ACFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="414" cy="279.33" r="6" fill="#84ACFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="581" cy="232.51" r="6" fill="#84ACFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="748" cy="181.08" r="6" fill="#84ACFF" stroke="#10192D" stroke-width="2"/>
+<text x="780" y="177.08" font-size="18" fill="#84ACFF" font-weight="600">Project Persona</text>
+<text x="780" y="207.08" font-size="27" fill="#F6F9FF" font-weight="650">173.7 s</text>
+</g></svg>

@@ -1,0 +1,142 @@
+[
+  {
+    "source": "on_demand",
+    "device": "smart_tv",
+    "audio": "speakers",
+    "captions": "off",
+    "speed": "1.5x",
+    "interruption": "pause",
+    "network": "wifi_reconnect",
+    "position": "middle"
+  },
+  {
+    "source": "download",
+    "device": "phone",
+    "audio": "speakers",
+    "captions": "translated",
+    "speed": "1.5x",
+    "interruption": "app_switch",
+    "network": "wifi_reconnect",
+    "position": "middle"
+  },
+  {
+    "source": "download",
+    "device": "tablet",
+    "audio": "bluetooth",
+    "captions": "off",
+    "speed": "1x",
+    "interruption": "app_switch",
+    "network": "offline",
+    "position": "early"
+  },
+  {
+    "source": "on_demand",
+    "device": "tablet",
+    "audio": "bluetooth",
+    "captions": "translated",
+    "speed": "1.5x",
+    "interruption": "app_switch",
+    "network": "wifi",
+    "position": "middle"
+  },
+  {
+    "source": "download",
+    "device": "phone",
+    "audio": "speakers",
+    "captions": "translated",
+    "speed": "1.5x",
+    "interruption": "restart_app",
+    "network": "offline",
+    "position": "early"
+  },
+  {
+    "source": "download",
+    "device": "tablet",
+    "audio": "speakers",
+    "captions": "original",
+    "speed": "1.5x",
+    "interruption": "sleep",
+    "network": "offline",
+    "position": "middle"
+  },
+  {
+    "source": "live_event",
+    "device": "tablet",
+    "audio": "speakers",
+    "captions": "off",
+    "speed": "1x",
+    "interruption": "restart_app",
+    "network": "wifi_reconnect",
+    "position": "middle"
+  },
+  {
+    "source": "download",
+    "device": "tablet",
+    "audio": "speakers",
+    "captions": "off",
+    "speed": "1x",
+    "interruption": "restart_app",
+    "network": "wifi",
+    "position": "near_end"
+  },
+  {
+    "source": "on_demand",
+    "device": "phone",
+    "audio": "bluetooth",
+    "captions": "off",
+    "speed": "1x",
+    "interruption": "sleep",
+    "network": "wifi_reconnect",
+    "position": "near_end"
+  },
+  {
+    "source": "live_event",
+    "device": "smart_tv",
+    "audio": "bluetooth",
+    "captions": "original",
+    "speed": "1x",
+    "interruption": "app_switch",
+    "network": "wifi_reconnect",
+    "position": "near_end"
+  },
+  {
+    "source": "live_event",
+    "device": "smart_tv",
+    "audio": "bluetooth",
+    "captions": "translated",
+    "speed": "1x",
+    "interruption": "sleep",
+    "network": "wifi",
+    "position": "early"
+  },
+  {
+    "source": "live_event",
+    "device": "phone",
+    "audio": "bluetooth",
+    "captions": "original",
+    "speed": "1x",
+    "interruption": "pause",
+    "network": "wifi",
+    "position": "early"
+  },
+  {
+    "source": "download",
+    "device": "tablet",
+    "audio": "bluetooth",
+    "captions": "translated",
+    "speed": "1.5x",
+    "interruption": "pause",
+    "network": "offline",
+    "position": "near_end"
+  },
+  {
+    "source": "on_demand",
+    "device": "smart_tv",
+    "audio": "bluetooth",
+    "captions": "original",
+    "speed": "1.5x",
+    "interruption": "restart_app",
+    "network": "wifi_reconnect",
+    "position": "early"
+  }
+]

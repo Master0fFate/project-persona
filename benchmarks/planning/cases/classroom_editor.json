@@ -1,0 +1,19 @@
+{
+  "task": "Check that the classroom editor saves or blocks a change according to the user's permissions and shows the correct lesson after the user reopens it.",
+  "budget": 12,
+  "factors": {
+    "role": ["teacher", "student", "guest"],
+    "lesson": ["private_draft", "class_copy", "shared_board"],
+    "change": ["edit_text", "add_image", "delete_page"],
+    "device": ["laptop", "tablet"],
+    "connection": ["online", "disconnect_then_retry", "offline_then_sync"],
+    "other_editor": ["none", "same_page", "different_page"],
+    "entry": ["class_list", "direct_link"]
+  },
+  "exclude": [
+    {"role": "guest", "entry": "class_list"},
+    {"role": "guest", "lesson": "private_draft"},
+    {"lesson": "private_draft", "other_editor": "same_page"},
+    {"lesson": "private_draft", "other_editor": "different_page"}
+  ]
+}

@@ -1,0 +1,356 @@
+[
+  {
+    "id": "PD01",
+    "description": "Use December of the same year for a January report.",
+    "old": "year - 1:04d",
+    "new": "year:04d",
+    "witness": [
+      [
+        {
+          "date": "2023-12-31",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        }
+      ],
+      "2024-01"
+    ]
+  },
+  {
+    "id": "PD02",
+    "description": "Compare month numbers without checking the year.",
+    "old": "period not in (month, previous)",
+    "new": "period[5:] not in (month[5:], previous[5:])",
+    "witness": [
+      [
+        {
+          "date": "2023-03-03",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD03",
+    "description": "Skip the last day of a leap February.",
+    "old": "if period not in (month, previous)",
+    "new": "if (period.endswith(\"-02\") and entry[\"date\"][-2:] > \"28\") or period not in (month, previous)",
+    "witness": [
+      [
+        {
+          "date": "2024-02-29",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD04",
+    "description": "Drop stores that only have previous month activity.",
+    "old": "for entry in entries:",
+    "new": "active = {e[\"store\"] for e in entries if e[\"date\"][:7] == month and e[\"status\"] != \"pending\"}\n    for entry in entries:\n        if entry[\"store\"] not in active:\n            continue",
+    "witness": [
+      [
+        {
+          "date": "2024-02-29",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD05",
+    "description": "Treat pending entries as paid.",
+    "old": "status = entry[\"status\"]",
+    "new": "status = \"paid\" if entry[\"status\"] == \"pending\" else entry[\"status\"]",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "pending",
+          "amount": "1.00"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD06",
+    "description": "Ignore zero amount entries.",
+    "old": "or status == \"pending\":",
+    "new": "or status == \"pending\" or float(entry[\"amount\"]) == 0:",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "0.00"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD07",
+    "description": "Discard repeated transactions with identical fields.",
+    "old": "for entry in entries:",
+    "new": "for index, entry in enumerate(entries):\n        if entry in entries[:index]:\n            continue",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        },
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD08",
+    "description": "Truncate the binary floating point conversion to cents.",
+    "old": "int(entry[\"amount\"].replace(\".\", \"\"))",
+    "new": "int(float(entry[\"amount\"]) * 100)",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "0.29"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD09",
+    "description": "Add refunds to sales.",
+    "old": "cents if status == \"paid\" else -cents",
+    "new": "cents",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "refunded",
+          "amount": "0.25"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD10",
+    "description": "Post all refunds in the current month.",
+    "old": "field = \"current\" if period == month else \"previous\"",
+    "new": "field = \"current\" if period == month or status == \"refunded\" else \"previous\"",
+    "witness": [
+      [
+        {
+          "date": "2024-02-28",
+          "store": "A",
+          "status": "refunded",
+          "amount": "1.00"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD11",
+    "description": "Include prior month purchases in the paid statistics.",
+    "old": "if period == month and status == \"paid\":",
+    "new": "if status == \"paid\":",
+    "witness": [
+      [
+        {
+          "date": "2024-02-29",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        },
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "2.00"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD12",
+    "description": "Use net sales to calculate the mean paid amount.",
+    "old": "gross = row.pop(\"gross\")",
+    "new": "row.pop(\"gross\")\n        gross = row[\"current\"]",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        },
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "refunded",
+          "amount": "0.25"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD13",
+    "description": "Report the absolute sales change.",
+    "old": "row[\"current\"] - row[\"previous\"]",
+    "new": "abs(row[\"current\"] - row[\"previous\"])",
+    "witness": [
+      [
+        {
+          "date": "2024-02-29",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        },
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "0.25"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD14",
+    "description": "Round exact half cents to the nearest even cent.",
+    "old": "(2 * gross + count) // (2 * count)",
+    "new": "round(gross / count)",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        },
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.01"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD15",
+    "description": "Use a zero mean for a store with no current payments.",
+    "old": "if count else None",
+    "new": "if count else 0",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "refunded",
+          "amount": "0.25"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD16",
+    "description": "Sort by the magnitude of current sales.",
+    "old": "-row[\"current\"], row[\"store\"]",
+    "new": "-abs(row[\"current\"]), row[\"store\"]",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "refunded",
+          "amount": "0.25"
+        },
+        {
+          "date": "2024-03-15",
+          "store": "B",
+          "status": "paid",
+          "amount": "0.10"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD17",
+    "description": "Keep insertion order when current sales are tied.",
+    "old": "(-row[\"current\"], row[\"store\"])",
+    "new": "-row[\"current\"]",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "B",
+          "status": "paid",
+          "amount": "1.00"
+        },
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        }
+      ],
+      "2024-03"
+    ]
+  },
+  {
+    "id": "PD18",
+    "description": "Merge stores with names differing only in case.",
+    "old": "store = entry[\"store\"]",
+    "new": "store = next((name for name in totals if name.casefold() == entry[\"store\"].casefold()), entry[\"store\"])",
+    "witness": [
+      [
+        {
+          "date": "2024-03-15",
+          "store": "a",
+          "status": "paid",
+          "amount": "1.00"
+        },
+        {
+          "date": "2024-03-15",
+          "store": "A",
+          "status": "paid",
+          "amount": "1.00"
+        }
+      ],
+      "2024-03"
+    ]
+  }
+]

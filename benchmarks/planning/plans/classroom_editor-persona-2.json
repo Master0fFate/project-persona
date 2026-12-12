@@ -1,0 +1,110 @@
+[
+  {
+    "role": "teacher",
+    "lesson": "private_draft",
+    "change": "edit_text",
+    "device": "laptop",
+    "connection": "disconnect_then_retry",
+    "other_editor": "none",
+    "entry": "direct_link"
+  },
+  {
+    "role": "teacher",
+    "lesson": "private_draft",
+    "change": "add_image",
+    "device": "tablet",
+    "connection": "offline_then_sync",
+    "other_editor": "none",
+    "entry": "class_list"
+  },
+  {
+    "role": "teacher",
+    "lesson": "class_copy",
+    "change": "add_image",
+    "device": "laptop",
+    "connection": "online",
+    "other_editor": "same_page",
+    "entry": "class_list"
+  },
+  {
+    "role": "teacher",
+    "lesson": "shared_board",
+    "change": "delete_page",
+    "device": "tablet",
+    "connection": "online",
+    "other_editor": "different_page",
+    "entry": "class_list"
+  },
+  {
+    "role": "student",
+    "lesson": "private_draft",
+    "change": "delete_page",
+    "device": "laptop",
+    "connection": "online",
+    "other_editor": "none",
+    "entry": "class_list"
+  },
+  {
+    "role": "student",
+    "lesson": "class_copy",
+    "change": "edit_text",
+    "device": "tablet",
+    "connection": "online",
+    "other_editor": "same_page",
+    "entry": "direct_link"
+  },
+  {
+    "role": "student",
+    "lesson": "class_copy",
+    "change": "add_image",
+    "device": "tablet",
+    "connection": "disconnect_then_retry",
+    "other_editor": "different_page",
+    "entry": "class_list"
+  },
+  {
+    "role": "student",
+    "lesson": "class_copy",
+    "change": "delete_page",
+    "device": "tablet",
+    "connection": "offline_then_sync",
+    "other_editor": "none",
+    "entry": "direct_link"
+  },
+  {
+    "role": "student",
+    "lesson": "shared_board",
+    "change": "edit_text",
+    "device": "laptop",
+    "connection": "offline_then_sync",
+    "other_editor": "same_page",
+    "entry": "class_list"
+  },
+  {
+    "role": "guest",
+    "lesson": "class_copy",
+    "change": "edit_text",
+    "device": "laptop",
+    "connection": "offline_then_sync",
+    "other_editor": "different_page",
+    "entry": "direct_link"
+  },
+  {
+    "role": "guest",
+    "lesson": "shared_board",
+    "change": "add_image",
+    "device": "laptop",
+    "connection": "online",
+    "other_editor": "none",
+    "entry": "direct_link"
+  },
+  {
+    "role": "guest",
+    "lesson": "shared_board",
+    "change": "delete_page",
+    "device": "tablet",
+    "connection": "disconnect_then_retry",
+    "other_editor": "same_page",
+    "entry": "direct_link"
+  }
+]

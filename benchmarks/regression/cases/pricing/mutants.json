@@ -1,0 +1,341 @@
+[
+  {
+    "id": "pricing_01",
+    "description": "Ignore the ordered quantity in line prices.",
+    "old": "row[\"unit_cents\"] * row[\"quantity\"]",
+    "new": "row[\"unit_cents\"]",
+    "witness": [
+      [
+        {
+          "unit_cents": 200,
+          "quantity": 2,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_02",
+    "description": "Count regular product lines instead of units.",
+    "old": "units += row[\"quantity\"]",
+    "new": "units += 1",
+    "witness": [
+      [
+        {
+          "unit_cents": 200,
+          "quantity": 4,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_03",
+    "description": "Use only the last regular line for the bulk threshold.",
+    "old": "units += row[\"quantity\"]",
+    "new": "units = row[\"quantity\"]",
+    "witness": [
+      [
+        {
+          "unit_cents": 100,
+          "quantity": 2,
+          "clearance": false
+        },
+        {
+          "unit_cents": 200,
+          "quantity": 2,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_04",
+    "description": "Apply the bulk discount only above three units.",
+    "old": "units >= 3",
+    "new": "units > 3",
+    "witness": [
+      [
+        {
+          "unit_cents": 100,
+          "quantity": 3,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_05",
+    "description": "Include clearance units when checking the bulk threshold.",
+    "old": "units >= 3",
+    "new": "sum(item[\"quantity\"] for item in items) >= 3",
+    "witness": [
+      [
+        {
+          "unit_cents": 100,
+          "quantity": 2,
+          "clearance": false
+        },
+        {
+          "unit_cents": 90,
+          "quantity": 1,
+          "clearance": true
+        }
+      ],
+      false,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_06",
+    "description": "Also discount clearance goods when bulk applies.",
+    "old": "regular * 10",
+    "new": "subtotal * 10",
+    "witness": [
+      [
+        {
+          "unit_cents": 100,
+          "quantity": 3,
+          "clearance": false
+        },
+        {
+          "unit_cents": 100,
+          "quantity": 1,
+          "clearance": true
+        }
+      ],
+      false,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_07",
+    "description": "Round bulk savings down at exact half cents.",
+    "old": "regular * 10 + 50",
+    "new": "regular * 10 + 49",
+    "witness": [
+      [
+        {
+          "unit_cents": 105,
+          "quantity": 3,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_08",
+    "description": "Give loyalty savings to all customers.",
+    "old": "if member else 0",
+    "new": "if items else 0",
+    "witness": [
+      [
+        {
+          "unit_cents": 200,
+          "quantity": 1,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_09",
+    "description": "Compute loyalty savings before the bulk discount.",
+    "old": "balance * 5",
+    "new": "subtotal * 5",
+    "witness": [
+      [
+        {
+          "unit_cents": 100,
+          "quantity": 4,
+          "clearance": false
+        }
+      ],
+      true,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_10",
+    "description": "Exclude clearance items from the loyalty discount.",
+    "old": "balance * 5",
+    "new": "(regular - bulk) * 5",
+    "witness": [
+      [
+        {
+          "unit_cents": 300,
+          "quantity": 1,
+          "clearance": true
+        }
+      ],
+      true,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_11",
+    "description": "Round loyalty savings by truncation.",
+    "old": "balance * 5 + 50",
+    "new": "balance * 5",
+    "witness": [
+      [
+        {
+          "unit_cents": 110,
+          "quantity": 1,
+          "clearance": false
+        }
+      ],
+      true,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_12",
+    "description": "Cap the coupon at the price before loyalty savings.",
+    "old": "min(coupon_cents, balance)",
+    "new": "min(coupon_cents, subtotal - bulk)",
+    "witness": [
+      [
+        {
+          "unit_cents": 100,
+          "quantity": 1,
+          "clearance": false
+        }
+      ],
+      true,
+      99,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_13",
+    "description": "Charge shipping at the exact free shipping threshold.",
+    "old": "net < 5000",
+    "new": "net <= 5000",
+    "witness": [
+      [
+        {
+          "unit_cents": 5000,
+          "quantity": 1,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_14",
+    "description": "Check free shipping before applying the coupon.",
+    "old": "net < 5000",
+    "new": "balance < 5000",
+    "witness": [
+      [
+        {
+          "unit_cents": 5100,
+          "quantity": 1,
+          "clearance": false
+        }
+      ],
+      false,
+      200,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_15",
+    "description": "Charge for pickup on small orders.",
+    "old": "delivery != \"pickup\"",
+    "new": "delivery != \"collect\"",
+    "witness": [
+      [
+        {
+          "unit_cents": 200,
+          "quantity": 1,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "pickup"
+    ]
+  },
+  {
+    "id": "pricing_16",
+    "description": "Waive the express supplement on large orders.",
+    "old": "delivery == \"express\"",
+    "new": "delivery == \"express\" and shipping > 0",
+    "witness": [
+      [
+        {
+          "unit_cents": 5100,
+          "quantity": 1,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "express"
+    ]
+  },
+  {
+    "id": "pricing_17",
+    "description": "Include shipping in taxable goods.",
+    "old": "net * 825",
+    "new": "(net + shipping) * 825",
+    "witness": [
+      [
+        {
+          "unit_cents": 900,
+          "quantity": 1,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "standard"
+    ]
+  },
+  {
+    "id": "pricing_18",
+    "description": "Use ties-to-even rounding for tax.",
+    "old": "(net * 825 + 5000) // 10000",
+    "new": "round(net * 825 / 10000)",
+    "witness": [
+      [
+        {
+          "unit_cents": 200,
+          "quantity": 1,
+          "clearance": false
+        }
+      ],
+      false,
+      0,
+      "pickup"
+    ]
+  }
+]

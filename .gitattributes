@@ -1,0 +1,2 @@
+# The benchmark verifies byte hashes and applies exact source edits.
+benchmarks/** text eol=lf

@@ -1,0 +1,142 @@
+[
+  {
+    "platform": "Android",
+    "open_job": "deep link",
+    "camera_access": "allowed",
+    "form": "saved draft",
+    "evidence": "take photo",
+    "connection_at_submit": "Wi-Fi",
+    "sync_policy": "Wi-Fi only",
+    "after_submit": "restart app"
+  },
+  {
+    "platform": "Android",
+    "open_job": "job list",
+    "camera_access": "blocked",
+    "form": "saved draft",
+    "evidence": "none",
+    "connection_at_submit": "Wi-Fi",
+    "sync_policy": "any network",
+    "after_submit": "switch apps"
+  },
+  {
+    "platform": "Android",
+    "open_job": "scan QR code",
+    "camera_access": "allowed",
+    "form": "new",
+    "evidence": "take photo",
+    "connection_at_submit": "Wi-Fi drops during upload",
+    "sync_policy": "Wi-Fi only",
+    "after_submit": "switch apps"
+  },
+  {
+    "platform": "Android",
+    "open_job": "scan QR code",
+    "camera_access": "allowed",
+    "form": "saved draft",
+    "evidence": "none",
+    "connection_at_submit": "cellular",
+    "sync_policy": "Wi-Fi only",
+    "after_submit": "keep app open"
+  },
+  {
+    "platform": "Android",
+    "open_job": "job list",
+    "camera_access": "blocked",
+    "form": "new",
+    "evidence": "attach saved photo",
+    "connection_at_submit": "cellular",
+    "sync_policy": "any network",
+    "after_submit": "restart app"
+  },
+  {
+    "platform": "Android",
+    "open_job": "job list",
+    "camera_access": "allowed",
+    "form": "new",
+    "evidence": "take photo",
+    "connection_at_submit": "offline",
+    "sync_policy": "any network",
+    "after_submit": "keep app open"
+  },
+  {
+    "platform": "Android",
+    "open_job": "deep link",
+    "camera_access": "blocked",
+    "form": "saved draft",
+    "evidence": "attach saved photo",
+    "connection_at_submit": "offline",
+    "sync_policy": "Wi-Fi only",
+    "after_submit": "switch apps"
+  },
+  {
+    "platform": "iOS",
+    "open_job": "deep link",
+    "camera_access": "blocked",
+    "form": "new",
+    "evidence": "attach saved photo",
+    "connection_at_submit": "Wi-Fi",
+    "sync_policy": "Wi-Fi only",
+    "after_submit": "keep app open"
+  },
+  {
+    "platform": "iOS",
+    "open_job": "scan QR code",
+    "camera_access": "allowed",
+    "form": "new",
+    "evidence": "none",
+    "connection_at_submit": "Wi-Fi",
+    "sync_policy": "any network",
+    "after_submit": "restart app"
+  },
+  {
+    "platform": "iOS",
+    "open_job": "deep link",
+    "camera_access": "blocked",
+    "form": "saved draft",
+    "evidence": "none",
+    "connection_at_submit": "Wi-Fi drops during upload",
+    "sync_policy": "any network",
+    "after_submit": "keep app open"
+  },
+  {
+    "platform": "iOS",
+    "open_job": "job list",
+    "camera_access": "allowed",
+    "form": "saved draft",
+    "evidence": "attach saved photo",
+    "connection_at_submit": "Wi-Fi drops during upload",
+    "sync_policy": "Wi-Fi only",
+    "after_submit": "restart app"
+  },
+  {
+    "platform": "iOS",
+    "open_job": "deep link",
+    "camera_access": "allowed",
+    "form": "new",
+    "evidence": "take photo",
+    "connection_at_submit": "cellular",
+    "sync_policy": "any network",
+    "after_submit": "switch apps"
+  },
+  {
+    "platform": "iOS",
+    "open_job": "job list",
+    "camera_access": "blocked",
+    "form": "new",
+    "evidence": "none",
+    "connection_at_submit": "offline",
+    "sync_policy": "Wi-Fi only",
+    "after_submit": "restart app"
+  },
+  {
+    "platform": "iOS",
+    "open_job": "scan QR code",
+    "camera_access": "allowed",
+    "form": "saved draft",
+    "evidence": "attach saved photo",
+    "connection_at_submit": "offline",
+    "sync_policy": "any network",
+    "after_submit": "switch apps"
+  }
+]

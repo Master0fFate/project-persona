@@ -1,0 +1,346 @@
+[
+  {
+    "id": "coverage_01",
+    "description": "Count staff assigned to any desk.",
+    "old": "shift[\"desk\"] == desk and ",
+    "new": "",
+    "witness": [
+      [
+        {
+          "employee": "Ana",
+          "desk": "East",
+          "start": 8,
+          "end": 12
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_02",
+    "description": "Compare desk names without case sensitivity.",
+    "old": "shift[\"desk\"] == desk",
+    "new": "shift[\"desk\"].lower() == desk.lower()",
+    "witness": [
+      [
+        {
+          "employee": "Ana",
+          "desk": "west",
+          "start": 8,
+          "end": 12
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_03",
+    "description": "Treat names with different capitalization as a single employee.",
+    "old": "shift[\"employee\"]",
+    "new": "shift[\"employee\"].lower()",
+    "witness": [
+      [
+        {
+          "employee": "Ana",
+          "desk": "West",
+          "start": 8,
+          "end": 12
+        },
+        {
+          "employee": "ana",
+          "desk": "West",
+          "start": 8,
+          "end": 12
+        }
+      ],
+      "West",
+      8,
+      12,
+      2
+    ]
+  },
+  {
+    "id": "coverage_04",
+    "description": "Count overlapping shifts as separate employees.",
+    "old": "shift[\"employee\"]",
+    "new": "(shift[\"employee\"], shift[\"start\"], shift[\"end\"])",
+    "witness": [
+      [
+        {
+          "employee": "Ana",
+          "desk": "West",
+          "start": 8,
+          "end": 12
+        },
+        {
+          "employee": "Ana",
+          "desk": "West",
+          "start": 9,
+          "end": 11
+        }
+      ],
+      "West",
+      8,
+      12,
+      2
+    ]
+  },
+  {
+    "id": "coverage_05",
+    "description": "Exclude the first hour of each shift.",
+    "old": "shift[\"start\"] <= hour",
+    "new": "shift[\"start\"] < hour",
+    "witness": [
+      [
+        {
+          "employee": "Ana",
+          "desk": "West",
+          "start": 8,
+          "end": 12
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_06",
+    "description": "Count the shift end as an hour worked.",
+    "old": "hour < shift[\"end\"]",
+    "new": "hour <= shift[\"end\"]",
+    "witness": [
+      [
+        {
+          "employee": "Bo",
+          "desk": "West",
+          "start": 9,
+          "end": 11
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_07",
+    "description": "Discard shifts that start before the report.",
+    "old": "shift[\"start\"] <= hour",
+    "new": "start <= shift[\"start\"] <= hour",
+    "witness": [
+      [
+        {
+          "employee": "Bo",
+          "desk": "West",
+          "start": 6,
+          "end": 10
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_08",
+    "description": "Discard shifts that finish after the report.",
+    "old": "hour < shift[\"end\"]",
+    "new": "hour < shift[\"end\"] <= end",
+    "witness": [
+      [
+        {
+          "employee": "Bo",
+          "desk": "West",
+          "start": 10,
+          "end": 15
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_09",
+    "description": "Include an extra hour at the end of the report.",
+    "old": "range(start, end)",
+    "new": "range(start, end + 1)",
+    "witness": [
+      [
+        {
+          "employee": "Ana",
+          "desk": "West",
+          "start": 8,
+          "end": 12
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_10",
+    "description": "Flag hours with exactly the required staff as gaps.",
+    "old": "count < required",
+    "new": "count <= required",
+    "witness": [
+      [
+        {
+          "employee": "Ana",
+          "desk": "West",
+          "start": 8,
+          "end": 12
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_11",
+    "description": "Report hours affected instead of employee-hours missing.",
+    "old": "missing += required - count",
+    "new": "missing += 1",
+    "witness": [
+      [],
+      "West",
+      8,
+      12,
+      2
+    ]
+  },
+  {
+    "id": "coverage_12",
+    "description": "Offset shortages with surplus staff in other hours.",
+    "old": "\"missing_hours\": missing",
+    "new": "\"missing_hours\": max(0, required * len(counts) - sum(counts))",
+    "witness": [
+      [
+        {
+          "employee": "Ana",
+          "desk": "West",
+          "start": 8,
+          "end": 10
+        },
+        {
+          "employee": "Bo",
+          "desk": "West",
+          "start": 8,
+          "end": 10
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_13",
+    "description": "Join gaps separated by a single adequately staffed hour.",
+    "old": "gaps[-1][1] == hour",
+    "new": "gaps[-1][1] >= hour - 1",
+    "witness": [
+      [
+        {
+          "employee": "Bo",
+          "desk": "West",
+          "start": 9,
+          "end": 10
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_14",
+    "description": "Split a continuing gap whenever staffing changes.",
+    "old": "gaps[-1][1] == hour",
+    "new": "gaps[-1][1] == hour and counts[-2] == count",
+    "witness": [
+      [
+        {
+          "employee": "Bo",
+          "desk": "West",
+          "start": 9,
+          "end": 11
+        }
+      ],
+      "West",
+      8,
+      12,
+      2
+    ]
+  },
+  {
+    "id": "coverage_15",
+    "description": "Omit the last hour when extending a gap.",
+    "old": "gaps[-1][1] = hour + 1",
+    "new": "gaps[-1][1] = hour",
+    "witness": [
+      [],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_16",
+    "description": "Ignore unstaffed hours when finding minimum staffing.",
+    "old": "min(counts)",
+    "new": "min((n for n in counts if n), default=0)",
+    "witness": [
+      [
+        {
+          "employee": "Bo",
+          "desk": "West",
+          "start": 9,
+          "end": 11
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  },
+  {
+    "id": "coverage_17",
+    "description": "Drop a gap that is still open at the end of the report.",
+    "old": "\"gaps\": gaps",
+    "new": "\"gaps\": [gap for gap in gaps if gap[1] < end]",
+    "witness": [
+      [
+        {
+          "employee": "Bo",
+          "desk": "West",
+          "start": 9,
+          "end": 11
+        }
+      ],
+      "West",
+      8,
+      12,
+      1
+    ]
+  }
+]

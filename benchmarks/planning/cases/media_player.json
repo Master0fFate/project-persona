@@ -1,0 +1,20 @@
+{
+  "task": "Check that the media player keeps the correct playback position, sound and captions when a viewer interrupts playback and then resumes it.",
+  "budget": 14,
+  "factors": {
+    "source": ["live_event", "on_demand", "download"],
+    "device": ["phone", "tablet", "smart_tv"],
+    "audio": ["speakers", "bluetooth"],
+    "captions": ["off", "original", "translated"],
+    "speed": ["1x", "1.5x"],
+    "interruption": ["pause", "app_switch", "sleep", "restart_app"],
+    "network": ["wifi", "wifi_reconnect", "offline"],
+    "position": ["early", "middle", "near_end"]
+  },
+  "exclude": [
+    {"source": "live_event", "network": "offline"},
+    {"source": "on_demand", "network": "offline"},
+    {"source": "live_event", "speed": "1.5x"},
+    {"device": "smart_tv", "source": "download"}
+  ]
+}

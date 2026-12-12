@@ -1,0 +1,188 @@
+{
+  "baseline": {
+    "totals": {
+      "budget": 104,
+      "submitted": 104,
+      "valid": 104,
+      "discarded": 0,
+      "possible": 1544,
+      "covered": 1544,
+      "missed": 0
+    },
+    "plans": {
+      "classroom_editor-baseline-1": {
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 150,
+        "covered": 150,
+        "missed": 0,
+        "gaps": []
+      },
+      "classroom_editor-baseline-2": {
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 150,
+        "covered": 150,
+        "missed": 0,
+        "gaps": []
+      },
+      "field_inspections-baseline-1": {
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 189,
+        "covered": 189,
+        "missed": 0,
+        "gaps": []
+      },
+      "field_inspections-baseline-2": {
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 189,
+        "covered": 189,
+        "missed": 0,
+        "gaps": []
+      },
+      "hotel_reservations-baseline-1": {
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 208,
+        "covered": 208,
+        "missed": 0,
+        "gaps": []
+      },
+      "hotel_reservations-baseline-2": {
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 208,
+        "covered": 208,
+        "missed": 0,
+        "gaps": []
+      },
+      "media_player-baseline-1": {
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 225,
+        "covered": 225,
+        "missed": 0,
+        "gaps": []
+      },
+      "media_player-baseline-2": {
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 225,
+        "covered": 225,
+        "missed": 0,
+        "gaps": []
+      }
+    }
+  },
+  "persona": {
+    "totals": {
+      "budget": 104,
+      "submitted": 104,
+      "valid": 104,
+      "discarded": 0,
+      "possible": 1544,
+      "covered": 1544,
+      "missed": 0
+    },
+    "plans": {
+      "classroom_editor-persona-1": {
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 150,
+        "covered": 150,
+        "missed": 0,
+        "gaps": []
+      },
+      "classroom_editor-persona-2": {
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 150,
+        "covered": 150,
+        "missed": 0,
+        "gaps": []
+      },
+      "field_inspections-persona-1": {
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 189,
+        "covered": 189,
+        "missed": 0,
+        "gaps": []
+      },
+      "field_inspections-persona-2": {
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 189,
+        "covered": 189,
+        "missed": 0,
+        "gaps": []
+      },
+      "hotel_reservations-persona-1": {
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 208,
+        "covered": 208,
+        "missed": 0,
+        "gaps": []
+      },
+      "hotel_reservations-persona-2": {
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 208,
+        "covered": 208,
+        "missed": 0,
+        "gaps": []
+      },
+      "media_player-persona-1": {
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 225,
+        "covered": 225,
+        "missed": 0,
+        "gaps": []
+      },
+      "media_player-persona-2": {
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 225,
+        "covered": 225,
+        "missed": 0,
+        "gaps": []
+      }
+    }
+  }
+}

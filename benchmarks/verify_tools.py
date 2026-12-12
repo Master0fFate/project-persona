@@ -1,0 +1,87 @@
+"""Small smoke checks for the packaged skill. Run with Python 3.10+."""
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+SCRIPTS = Path(__file__).resolve().parents[1] / "skills/project-persona/scripts"
+
+
+def invoke(*args, expected=0):
+    script, *rest = args
+    proc = subprocess.run([sys.executable, "-B", str(SCRIPTS/script), *rest],
+                          capture_output=True, text=True, timeout=60)
+    if proc.returncode != expected:
+        raise AssertionError(proc.stdout + proc.stderr)
+    return proc
+
+
+class ToolTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def put(self, name, content):
+        path = self.root/name
+        path.write_text(content, encoding="utf-8")
+        return path
+
+    def test_role_boundary(self):
+        invoke("roster.py", "check")
+        invoke("roster.py", "brief", "sam-rivera", "--work", "tests")
+        denied = invoke("roster.py", "brief", "ivana-kovac", "--work", "backend", expected=1)
+        self.assertIn("cannot work", denied.stderr)
+
+    def test_manual_plan(self):
+        data = {"budget": 6, "factors": {"device": ["phone","laptop"], "user": ["new","old"],
+                "connection": ["slow","fast","offline"]},
+                "exclude": [{"user":"new","connection":"offline"}],
+                "required": [{"device":"laptop","user":"old","connection":"offline"}]}
+        path = self.put("brief.json", json.dumps(data))
+        chosen = invoke("matrix.py", path)
+        self.assertIn("15/15", chosen.stderr)
+        rows = json.loads(chosen.stdout)
+        self.assertIn(data["required"][0], rows)
+        self.assertFalse(any(row["user"] == "new" and row["connection"] == "offline" for row in rows))
+        plan = self.put("plan.json", chosen.stdout)
+        invoke("matrix.py", path, "--audit", plan)
+        rows[-1] = rows[0]
+        self.put("plan.json", json.dumps(rows))
+        invoke("matrix.py", path, "--audit", plan, expected=1)
+        self.put("brief.json", json.dumps({**data, "budget": 15}))
+        invoke("matrix.py", path, expected=1)
+
+    def test_challenge(self):
+        src = self.put("colors.py", """def add(items, color):
+    if color in items:
+        return 'same'
+    if len(items) >= 2:
+        return 'full'
+    items.append(color)
+    return 'saved'
+""")
+        suite = """import unittest
+from colors import add
+class Tests(unittest.TestCase):
+    def test_first(self):
+        self.assertEqual(add([], 'r'), 'saved')
+"""
+        weak = self.put("test_colors.py", suite)
+        self.assertIn("Unchallenged", invoke("challenge.py", src, weak).stdout)
+        strong = self.put("strong.py", suite + """
+    def test_sequence(self):
+        colors = []
+        for color, status in zip('rgrb', ['saved', 'saved', 'same', 'full']):
+            self.assertEqual(add(colors, color), status)
+        self.assertEqual(colors, ['r', 'g'])
+""")
+        self.assertIn("0 unchallenged, 0 inconclusive", invoke("challenge.py", src, strong).stdout)
+        broken = self.put("broken.py", suite.replace("'saved'", "'wrong'"))
+        invoke("challenge.py", src, broken, expected=2)
+
+
+if __name__ == "__main__":
+    unittest.main()

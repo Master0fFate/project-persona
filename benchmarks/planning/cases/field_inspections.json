@@ -1,0 +1,18 @@
+{
+  "task": "Check that the mobile field app keeps each submitted inspection and its evidence until it can sync them exactly once over a permitted connection.",
+  "budget": 14,
+  "factors": {
+    "platform": ["Android", "iOS"],
+    "open_job": ["job list", "scan QR code", "deep link"],
+    "camera_access": ["allowed", "blocked"],
+    "form": ["new", "saved draft"],
+    "evidence": ["none", "take photo", "attach saved photo"],
+    "connection_at_submit": ["Wi-Fi", "cellular", "offline", "Wi-Fi drops during upload"],
+    "sync_policy": ["any network", "Wi-Fi only"],
+    "after_submit": ["keep app open", "switch apps", "restart app"]
+  },
+  "exclude": [
+    {"camera_access": "blocked", "open_job": "scan QR code"},
+    {"camera_access": "blocked", "evidence": "take photo"}
+  ]
+}

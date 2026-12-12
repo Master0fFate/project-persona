@@ -1,0 +1,19 @@
+{
+  "task": "Check that the hotel website reserves one room for the selected guests and shows the correct stay, meal plan and arrival details in the booking confirmation.",
+  "budget": 12,
+  "factors": {
+    "browser": ["desktop Chrome", "mobile Safari", "mobile Firefox"],
+    "account": ["guest", "signed in"],
+    "party": ["one adult", "two adults", "two adults and child"],
+    "room_capacity": ["one guest", "two guests", "four guests"],
+    "stay": ["one night", "three nights", "seven nights across month end"],
+    "meal_plan": ["room only", "breakfast", "half board"],
+    "arrival": ["afternoon", "evening", "after midnight"],
+    "confirmation": ["email", "email and SMS"]
+  },
+  "exclude": [
+    {"room_capacity": "one guest", "party": "two adults"},
+    {"room_capacity": "one guest", "party": "two adults and child"},
+    {"room_capacity": "two guests", "party": "two adults and child"}
+  ]
+}

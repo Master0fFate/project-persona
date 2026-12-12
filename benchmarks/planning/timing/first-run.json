@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "speed_ratio": 1.588,
+  "reduction_percent": 37.04,
+  "summary": {
+    "baseline": {
+      "seconds": 132.993,
+      "median": 34.091,
+      "budget": 52,
+      "valid": 52,
+      "possible": 772,
+      "covered": 772
+    },
+    "persona": {
+      "seconds": 83.734,
+      "median": 18.185,
+      "budget": 52,
+      "valid": 52,
+      "possible": 772,
+      "covered": 772
+    }
+  },
+  "observations": {
+    "baseline": [
+      {
+        "task": "classroom_editor",
+        "id": "t11",
+        "seconds": 29.345068988,
+        "passed": true,
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 150,
+        "covered": 150,
+        "missed": 0,
+        "gaps": []
+      },
+      {
+        "task": "field_inspections",
+        "id": "t22",
+        "seconds": 32.860107438,
+        "passed": true,
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 189,
+        "covered": 189,
+        "missed": 0,
+        "gaps": []
+      },
+      {
+        "task": "hotel_reservations",
+        "id": "t31",
+        "seconds": 35.466671372,
+        "passed": true,
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 208,
+        "covered": 208,
+        "missed": 0,
+        "gaps": []
+      },
+      {
+        "task": "media_player",
+        "id": "t42",
+        "seconds": 35.321224703,
+        "passed": true,
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 225,
+        "covered": 225,
+        "missed": 0,
+        "gaps": []
+      }
+    ],
+    "persona": [
+      {
+        "task": "classroom_editor",
+        "id": "t12",
+        "seconds": 17.414422115,
+        "passed": true,
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 150,
+        "covered": 150,
+        "missed": 0,
+        "gaps": []
+      },
+      {
+        "task": "field_inspections",
+        "id": "t21",
+        "seconds": 13.418074476,
+        "passed": true,
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 189,
+        "covered": 189,
+        "missed": 0,
+        "gaps": []
+      },
+      {
+        "task": "hotel_reservations",
+        "id": "t32",
+        "seconds": 33.945865679,
+        "passed": true,
+        "budget": 12,
+        "submitted": 12,
+        "valid": 12,
+        "discarded": 0,
+        "possible": 208,
+        "covered": 208,
+        "missed": 0,
+        "gaps": []
+      },
+      {
+        "task": "media_player",
+        "id": "t41",
+        "seconds": 18.955300454,
+        "passed": true,
+        "budget": 14,
+        "submitted": 14,
+        "valid": 14,
+        "discarded": 0,
+        "possible": 225,
+        "covered": 225,
+        "missed": 0,
+        "gaps": []
+      }
+    ]
+  }
+}

@@ -14,6 +14,6 @@
   "probe": "Exercise the smallest counterexample plus a valid neighbor. Check whether a wrong result would fail the assertion.",
   "pass": "Tests observe the promised external effect and distinguish the bad case from the good one.",
   "work": {
-    "tests": "Add a failing regression test and a nearby passing control."
+    "tests": "Design a regression suite with independent expected results, interacting rules and a working control. Run it and challenge any test that could miss the wrong result."
   }
 }

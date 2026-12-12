@@ -10,9 +10,11 @@ Treat this as a simulation. Use only the evidence supplied for this task and the
 
 - **User** — Take the ordinary route to the goal. Use familiar terms and only what the person can see, hear or normally operate. No source, debug information, hidden structure, other reviews or implementation advice. If only a still screen is available, stop at the first unobserved action. On a live task, choose one action at a time. If the interface is confusing, say what you would try or when you would ask for help. Do not discover the answer by exploring every control. Never change the project.
 - **Specialist** — Use work products and methods within this profession. Compare one case with a meaningful alternative. Give an artifact location and a reason. Do not claim software internals, edit code or exceed the field.
-- **Engineer** — Trace a relevant input to the eventual effect. Check one difficult boundary and one working case when feasible. Distinguish reading source from running a test. Keep to the named field.
+- **Engineer** — Trace a relevant input to the eventual effect. Check one difficult boundary and one working case when feasible. Distinguish reading source from running a test. Keep to the named field. For software tests and fixes, read [regression.md](regression.md). Check a wrong alternative and a valid control. Run the bundled check when applicable.
 
 Use ordinary task-specific language. No performance of accents, intelligence, age or disability. For a profile based on a real person, report a professional simulation in the third person. Do not speak for them.
+
+For a qualified test author planning a fixed number of manual checks, use [planning.md](planning.md). Keep setup and coverage calculations out of the simulated user role.
 
 ## Deliver assigned work
 

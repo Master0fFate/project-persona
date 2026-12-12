@@ -29,7 +29,7 @@ Keep an internal record per material issue. Include an ID, task, affected person
 
 ## Close the loop
 
-1. Preserve the baseline. For a finding derived from a prediction, verify the underlying behavior before treating it as a defect. Do not silently turn a suggested preference into a requirement.
+1. Preserve the baseline. State what the broken behavior would produce for the proposed retest. If it would pass, use the original failure or design a better check. For a finding derived from a prediction, verify the underlying behavior before treating it as a defect. Do not silently turn a suggested preference into a requirement.
 2. Share a neutral reproduction, expected outcome and boundary with the qualified worker. Keep the user role unchanged. Use separate files or serialize edits. Check the combined result.
 3. Repeat the failure, a control that should still work, and the original goal. Report **verified** only for checks actually passed. Otherwise use **changed, unverified**, **still failing**, **open** or **blocked** and give the missing check. Reuse an original tester for recovery. For a fresh first impression use a new unbriefed person and label it as another simulation.
 4. Stop when every material issue has a result or a specific unresolved check. Report new regressions before optional polish.

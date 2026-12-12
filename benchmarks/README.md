@@ -37,3 +37,7 @@ This small, synthetic sample measures the contents of QA reports. It does not me
 
 3. Save every answer. Score each issue with the published rubric before you compare totals. Keep new trials separate.
 4. To reproduce the published chart from the recorded scores, run `python3 benchmarks/chart.py` from the repository root. This regenerates the visualization only.
+
+## Later studies
+
+The original five-case study above remains available. The [regression trial](regression/README.md) runs executable tests on faulty versions. The [planning trial](planning/README.md) checks coverage under a limited number of manual cases. The [timing trial](planning/timing/README.md) compares preparation time at matching coverage.

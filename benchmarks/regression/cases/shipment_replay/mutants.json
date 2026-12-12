@@ -1,0 +1,459 @@
+[
+  {
+    "id": "SR01",
+    "description": "Exclude events at the cutoff.",
+    "old": "when > cutoff",
+    "new": "when >= cutoff",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e10",
+          "time": 10,
+          "action": "create"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR02",
+    "description": "Process events in arrival order.",
+    "old": "sorted(events, key=lambda e: e[\"time\"])",
+    "new": "events",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e3",
+          "time": 3,
+          "action": "start"
+        },
+        {
+          "parcel": "A",
+          "id": "e2",
+          "time": 2,
+          "action": "collect"
+        },
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR03",
+    "description": "Break time ties by event id.",
+    "old": "key=lambda e: e[\"time\"]",
+    "new": "key=lambda e: (e[\"time\"], e[\"id\"])",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "b",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "a",
+          "time": 1,
+          "action": "collect"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR04",
+    "description": "Treat event ids as unique across all parcels.",
+    "old": "key = (parcel, event[\"id\"])",
+    "new": "key = event[\"id\"]",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "B",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR05",
+    "description": "Deduplicate only when the action also matches.",
+    "old": "key = (parcel, event[\"id\"])",
+    "new": "key = (parcel, event[\"id\"], event[\"action\"])",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 2,
+          "action": "collect"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR06",
+    "description": "Release the event id when an action fails validation.",
+    "old": "row[\"rejected\"] += 1",
+    "new": "seen.remove(key)\n            row[\"rejected\"] += 1",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "collect"
+        },
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 2,
+          "action": "create"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR07",
+    "description": "Count ignored copies as rejected actions.",
+    "old": "if key in seen:\n            continue",
+    "new": "if key in seen:\n            parcels[parcel][\"rejected\"] += 1\n            continue",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR08",
+    "description": "Permit cancellation after collection.",
+    "old": "(\"ready\", \"cancel\"): \"cancelled\",",
+    "new": "(\"ready\", \"cancel\"): \"cancelled\",\n        (\"transit\", \"cancel\"): \"cancelled\",",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e2",
+          "time": 2,
+          "action": "collect"
+        },
+        {
+          "parcel": "A",
+          "id": "e3",
+          "time": 3,
+          "action": "cancel"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR09",
+    "description": "Return failed deliveries to the pickup queue.",
+    "old": "(\"out\", \"fail\"): \"transit\"",
+    "new": "(\"out\", \"fail\"): \"ready\"",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e2",
+          "time": 2,
+          "action": "collect"
+        },
+        {
+          "parcel": "A",
+          "id": "e3",
+          "time": 3,
+          "action": "start"
+        },
+        {
+          "parcel": "A",
+          "id": "e4",
+          "time": 4,
+          "action": "fail"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR10",
+    "description": "Allow direct delivery before an attempt starts.",
+    "old": "(\"out\", \"deliver\"): \"delivered\",",
+    "new": "(\"out\", \"deliver\"): \"delivered\",\n        (\"transit\", \"deliver\"): \"delivered\",",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e2",
+          "time": 2,
+          "action": "collect"
+        },
+        {
+          "parcel": "A",
+          "id": "e3",
+          "time": 3,
+          "action": "deliver"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR11",
+    "description": "Reopen cancelled parcels on a new create action.",
+    "old": "(\"new\", \"create\"): \"ready\",",
+    "new": "(\"new\", \"create\"): \"ready\",\n        (\"cancelled\", \"create\"): \"ready\",",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e2",
+          "time": 2,
+          "action": "cancel"
+        },
+        {
+          "parcel": "A",
+          "id": "e3",
+          "time": 3,
+          "action": "create"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR12",
+    "description": "Update the last transition time on rejected actions.",
+    "old": "row[\"rejected\"] += 1",
+    "new": "row[\"last\"] = when\n            row[\"rejected\"] += 1",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e2",
+          "time": 2,
+          "action": "deliver"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR13",
+    "description": "Record whether a delivery was attempted instead of counting retries.",
+    "old": "row[\"attempts\"] += 1",
+    "new": "row[\"attempts\"] = 1",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e2",
+          "time": 2,
+          "action": "collect"
+        },
+        {
+          "parcel": "A",
+          "id": "e3",
+          "time": 3,
+          "action": "start"
+        },
+        {
+          "parcel": "A",
+          "id": "e4",
+          "time": 4,
+          "action": "fail"
+        },
+        {
+          "parcel": "A",
+          "id": "e5",
+          "time": 5,
+          "action": "start"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR14",
+    "description": "Only count completed attempts.",
+    "old": "if action == \"start\":",
+    "new": "if action in (\"fail\", \"deliver\"):",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e2",
+          "time": 2,
+          "action": "collect"
+        },
+        {
+          "parcel": "A",
+          "id": "e3",
+          "time": 3,
+          "action": "start"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR15",
+    "description": "Drop parcels without any accepted events.",
+    "old": "for name in sorted(parcels)]",
+    "new": "for name in sorted(parcels) if parcels[name][\"last\"] is not None]",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "start"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR16",
+    "description": "Return parcels in order of first appearance.",
+    "old": "for name in sorted(parcels)]",
+    "new": "for name in parcels]",
+    "witness": [
+      [
+        {
+          "parcel": "B",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e2",
+          "time": 2,
+          "action": "create"
+        }
+      ],
+      10
+    ]
+  },
+  {
+    "id": "SR17",
+    "description": "Ignore subsequent actions once a parcel has been delivered.",
+    "old": "if target is None:",
+    "new": "if row[\"state\"] == \"delivered\":\n            continue\n        if target is None:",
+    "witness": [
+      [
+        {
+          "parcel": "A",
+          "id": "e1",
+          "time": 1,
+          "action": "create"
+        },
+        {
+          "parcel": "A",
+          "id": "e2",
+          "time": 2,
+          "action": "collect"
+        },
+        {
+          "parcel": "A",
+          "id": "e3",
+          "time": 3,
+          "action": "start"
+        },
+        {
+          "parcel": "A",
+          "id": "e4",
+          "time": 4,
+          "action": "deliver"
+        },
+        {
+          "parcel": "A",
+          "id": "e5",
+          "time": 5,
+          "action": "fail"
+        }
+      ],
+      10
+    ]
+  }
+]

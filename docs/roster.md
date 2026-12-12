@@ -153,7 +153,7 @@ Open a name to see what the person knows, what they can do and where they must s
 | [Milan Král](../skills/project-persona/personas/milan-kral.json) | Numerical software engineer | Implement explicit units and property tests for conservation. |
 | [Owen Shaw](../skills/project-persona/personas/owen-shaw.json) | Frontend engineer | Fix stale state and add deterministic interaction tests. |
 | [Petra Havel](../skills/project-persona/personas/petra-havel.json) | Concurrency engineer | Fix coordination and add a controlled scheduling test. |
-| [Sam Rivera](../skills/project-persona/personas/sam-rivera.json) | Test automation lead | Add a failing regression test and a nearby passing control. |
+| [Sam Rivera](../skills/project-persona/personas/sam-rivera.json) | Test automation lead | Design a regression suite with independent expected results, interacting rules and a working control. Run it and challenge any test that could miss the wrong result. |
 | [Terry A. Davis](../skills/project-persona/personas/terry-davis.json) | Operating system and compiler developer | Build a minimal reference implementation or a reproducible low-level test. |
 | [Tessa Wu](../skills/project-persona/personas/tessa-wu.json) | Reliability engineer | Add bounded recovery, meaningful health signals and a recovery test. |
 | [Vera Stein](../skills/project-persona/personas/vera-stein.json) | Backend engineer | Correct validation and idempotency with contract tests. |
