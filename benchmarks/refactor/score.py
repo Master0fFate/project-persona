@@ -65,10 +65,14 @@ class Result(unittest.TestResult):
     def addError(self, test, err):
         self.problems += 1
 
-    def addFailure(self, test, err):
+    def addFailure(self, test, err, *, from_subtest=False):
         # Exclude setup/cleanup failures and assertions raised by the subject.
         method = getattr(test, getattr(test, "_testMethodName", ""), None)
         frames = [f for f, _ in traceback.walk_tb(err[2])]
+        # A subTest context inside a helper catches the assertion before it
+        # reaches the test frame. Its caller is still on the synchronous stack.
+        if from_subtest:
+            frames.extend(f for f, _ in traceback.walk_stack(sys._getframe()))
         if (test is self.active and isinstance(test, unittest.TestCase)
                 and isinstance(err[1], AssertionError)
                 and (self.calls > self.before or self.shared_calls)
@@ -84,7 +88,7 @@ class Result(unittest.TestResult):
         if err is None:
             self.passed_subtests += 1
         else:
-            self.addFailure(test, err)
+            self.addFailure(test, err, from_subtest=True)
 
     def report(self):
         if self.read_source:

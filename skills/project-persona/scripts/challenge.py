@@ -19,7 +19,7 @@ suite = unittest.defaultTestLoader.loadTestsFromModule(module)
 class Result(unittest.TestResult):
     def __init__(self):
         super().__init__()
-        self.started, self.passed, self.failed = set(), set(), set()
+        self.started, self.passed, self.failed, self.errored_ids = set(), set(), set(), set()
     def startTest(self, test):
         super().startTest(test)
         self.started.add(test.id())
@@ -30,14 +30,15 @@ class Result(unittest.TestResult):
         self.failed.add(test.id())
     def addError(self, test, err):
         super().addError(test, err)
-        self.failed.add(test.id())
+        self.errored_ids.add(test.id())
     def addSubTest(self, test, subtest, err):
         super().addSubTest(test, subtest, err)
         if err:
-            self.failed.add(test.id())
+            target = self.failed if isinstance(err[1], test.failureException) else self.errored_ids
+            target.add(test.id())
 r = Result()
 suite.run(r)
-print('\\nRESULT', json.dumps([r.wasSuccessful(), sorted(r.started), sorted(r.passed), sorted(r.failed)]))
+print('\\nRESULT', json.dumps([r.wasSuccessful(), sorted(r.started), sorted(r.passed), sorted(r.failed), sorted(r.errored_ids)]))
 """
 
 
@@ -114,11 +115,13 @@ def variants(tree):
             yield node.lineno, reason, code
 
 
-def trial(filename, source, tests, timeout):
+def trial(filename, source, tests, timeout, fixtures):
     with tempfile.TemporaryDirectory(prefix='persona-check-') as name:
         tmp = Path(name)
         (tmp / filename).write_text(source, encoding='utf-8')
         (tmp / '_persona_tests.py').write_text(tests, encoding='utf-8')
+        for path, data in fixtures.items():
+            (tmp / path).write_bytes(data)
         try:
             proc = subprocess.run([sys.executable, '-I', '-B', '-c', RUN], cwd=tmp,
                                   capture_output=True, timeout=timeout, text=True)
@@ -135,7 +138,14 @@ def main():
     parser.add_argument('suite', type=Path)
     parser.add_argument('--limit', type=int, default=80)
     parser.add_argument('--timeout', type=float, default=4.0)
+    parser.add_argument('--fixtures', type=Path, nargs='+', default=[],
+                        help='local JSON files the test loads beside its module')
     args = parser.parse_args()
+    fixtures = {}
+    for path in args.fixtures:
+        if path.suffix.lower() != '.json' or path.name in fixtures or not path.is_file():
+            parser.error('Supply existing JSON fixtures with distinct filenames')
+        fixtures[path.name] = path.read_bytes()
     if sys.version_info < (3, 9):
         parser.error('Python 3.9 or later is required')
     if args.limit < 1 or not 0 < args.timeout < float('inf') or args.module.stem == '_persona_tests' or args.module.suffix != '.py' or not args.module.stem.isidentifier():
@@ -143,7 +153,7 @@ def main():
     source, tests = (p.read_text(encoding='utf-8') for p in (args.module, args.suite))
     tree = ast.parse(source)
     def run(code):
-        return trial(args.module.name, code, tests, args.timeout)
+        return trial(args.module.name, code, tests, args.timeout, fixtures)
     original = run(source)
     if not original or not original[0] or not original[2]:
         parser.error('no clean passing tests. Run unittest directly and check imports or timeouts')
@@ -155,6 +165,9 @@ def main():
         result = run(code)
         if not result or sorted(original[1]) != sorted(result[1]):
             unknown += 1
+        elif result[4]:
+            unknown += 1
+            print(f'Test error L{line} ({reason})  {", ".join(result[4][:3])}')
         elif set(result[3]) & set(original[2]):
             caught += 1
         elif result == original:

@@ -30,6 +30,11 @@ For a small domain, use tables, bounded combinations or sequences in increasing 
 
 **Example.** A drawing app accepts two distinct swatches. Adding an existing color must return `same` even when full. Compare red → green → red with red → green → blue. Both leave two colors. Only blue should return `full`. If saving red fails, adding red again must save it. A correct error message can hide a cache that suppresses the retry.
 
+## Check the shape of the result
+
+- A failure can replace a full result with a different set of fields. Compare the entire expected object before reading its fields. For a partial check, assert membership before each required lookup or use `self.assertEqual(result.get("total", object()), expected_total)`. A unique sentinel distinguishes missing from a valid null value. Check the type before comparing calculated values.
+- Never wrap the call to the product in a broad exception handler. An implementation exception requires investigation. Diagnose and repair brittle tests that crash while reporting the mismatch.
+
 ## 3. Test the tests and repair gaps
 
 1. Run the clean suite. Preserve genuine failures. Verify that tests actually ran. Check a representative failure manually.
@@ -42,4 +47,4 @@ For a small domain, use tables, bounded combinations or sequences in increasing 
 python3 "$S/scripts/challenge.py" path/to/module.py path/to/test_module.py
 ```
 
-The test file must import the module by its filename stem. The tool copies only those two files, uses isolated interpreters and reports source lines. It tries up to 80 edits with a 4-second timeout per edit. Lower these with `--limit` and `--timeout` as needed. A timeout, changed test discovery or failed import is inconclusive. The tool changes ordinary comparison, control-flow, arithmetic and collection behavior. Also challenge domain-specific alternatives that mechanical edits cannot express.
+The test file must import the module by its filename stem. It copies the module and suite. Add `--fixtures cases.json more.json` for explicitly selected data beside the tests. The tool uses isolated interpreters and reports source lines. A test error is inconclusive even if another assertion failed. Investigate test errors first. It tries up to 80 edits with a 4-second timeout per edit. Lower these with `--limit` and `--timeout` as needed. A timeout, changed test discovery or failed import is inconclusive. The tool changes ordinary comparison, control-flow, arithmetic and collection behavior. Also challenge domain-specific alternatives that mechanical edits cannot express.

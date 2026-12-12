@@ -1,6 +1,6 @@
 # Can the tests catch a wrong result?
 
-**Later tests with a fixed budget** · [Ten checks per program](../selection/README.md) · [Larger programs](../selection/large/README.md)
+**Follow-up studies** · [Full suites for a refactor](../refactor/README.md) · [Ten checks per program](../selection/README.md) · [Larger programs](../selection/large/README.md)
 
 ## Original test-writing study
 

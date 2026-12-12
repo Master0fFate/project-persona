@@ -54,6 +54,31 @@ class ToolTests(unittest.TestCase):
         self.put("brief.json", json.dumps({**data, "budget": 15}))
         invoke("matrix.py", path, expected=1)
 
+    def test_missing_result_key(self):
+        src = self.put("slot.py", """def reserve(n):
+    if n > 0:
+        return {'room': 9}
+    return {'error': 'full'}
+""")
+        fixture = self.put('values.json', '[1]')
+        raw = """import json, unittest
+from pathlib import Path
+from slot import reserve
+class Booking(unittest.TestCase):
+    def test_room(self):
+        for size in json.loads(Path('values.json').read_text()):
+            with self.subTest(size=size):
+                self.assertEqual(reserve(size)['room'], 9)
+"""
+        brittle = self.put("broken_field.py", raw)
+        check = invoke("challenge.py", src, brittle, "--fixtures", fixture)
+        self.assertIn("Test error", check.stdout)
+        clear = self.put("correct_field.py", raw.replace("['room']", ".get('room', object())"))
+        check = invoke("challenge.py", src, clear, "--fixtures", fixture)
+        self.assertIn("0 inconclusive", check.stdout)
+        self.assertNotIn("Test error", check.stdout)
+        invoke("challenge.py", src, clear, "--fixtures", src, expected=2)
+
     def test_challenge(self):
         src = self.put("colors.py", """def add(items, color):
     if color in items:

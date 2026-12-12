@@ -82,9 +82,24 @@ A pair is a combination such as *saved draft* and *offline*. Project Persona inc
 
 Project Persona finished faster in **7 of 8 comparisons**. We reversed the launch order for round two. In that round the media player plan took 41.0 seconds with the skill and 38.6 seconds without it.
 
-This small trial timed planning only. In a [separate test](benchmarks/regression/README.md), both methods caught **70 of 70** deliberate code faults.
+[Timing data and verification](benchmarks/planning/timing/README.md) · [Coverage study](benchmarks/planning/README.md)
 
-[Timing data and verification](benchmarks/planning/timing/README.md) · [Coverage study](benchmarks/planning/README.md) · [Code tests](benchmarks/regression/README.md) · [Original QA reports](benchmarks/README.md)
+### Can the tests catch a wrong result?
+
+The speed result measures planning. We also ran submitted tests against deliberate changes to working code. **Project Persona caught three more changes in the first ten-check study. Standard caught two more on larger programs.**
+
+| Faults detected | Standard | Project Persona |
+|---|---:|---:|
+| [Original test suites](benchmarks/regression/README.md) | 70/70 | 70/70 |
+| [Ten checks per program](benchmarks/selection/README.md) | 182/192 | **185/192** |
+| [Ten checks on larger programs](benchmarks/selection/large/README.md) | **199/288** | 197/288 |
+| [Tests before a refactor](benchmarks/refactor/README.md) | **216/216** | 206/216 |
+
+The last three studies each ran twice on the same faults. The tasks and skill versions differ. The results show no consistent lead in fault detection.
+
+The refactor study led to a fix. Ten Project Persona runs caught the error but also tried to read a missing field. They earned no credit. After the repair, both affected suites passed on the original code and caught all 36 changes each. That [follow-up check](benchmarks/refactor/README.md#repair-check) used known cases and leaves the original scores intact.
+
+[Original QA reports](benchmarks/README.md) · [How to preserve approved behavior](skills/project-persona/references/preserve.md)
 
 ## Make it yours
 

@@ -48,6 +48,20 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual((bad["status"], bad["passed"], bad["failed"], bad["assertions"]),
                          ("assertion", 1, 1, 2))
 
+    def test_subtest_inside_helper(self):
+        text = HEADER + """    def compare_example(self):
+        with self.subTest(case=0):
+            self.assertEqual(evaluate({'x': 0}), 10)
+    def test_call(self):
+        self.compare_example()
+"""
+        changed = MODULE.replace('10', '11')
+        self.assertEqual(run(text)['status'], 'pass')
+        self.assertEqual(run(text, changed)['status'], 'assertion')
+        setup = text.replace('def test_call(self):', 'def setUp(self):') + "    def test_a(self): pass\n"
+        self.assertEqual(run(setup, changed)['status'], 'test_error')
+        self.assertEqual(run(text, MODULE.replace('return 10', 'assert False'))['status'], 'test_error')
+
     def test_class_setup(self):
         text = HEADER + """    @classmethod
     def setUpClass(cls):
