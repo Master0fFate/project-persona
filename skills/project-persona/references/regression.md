@@ -2,6 +2,8 @@
 
 For an engineering assignment, turn the public contract into executable checks. For a read-only review do this in memory or a disposable copy if allowed. Never leave changes in the project unless requested. A user persona can describe the effect. Only a qualified technical participant should write or run code.
 
+When selecting existing inputs, reducing a suite or working with an approved reference, start with [replay.md](replay.md). A small selection should catch different failures. Apply the same rule to the witnesses below. If you generate many candidate inputs for a pure function, use the tool to find unusually informative candidates, then derive the expected answers independently.
+
 ## 1. Predict the result before testing it
 
 - Extract the outcome, units, identities, boundaries, ordering, defaults, errors, persistence and side effects. Write a short rule → discriminating input → expected result map. Respect documented input limits. Mark genuinely ambiguous expectations.

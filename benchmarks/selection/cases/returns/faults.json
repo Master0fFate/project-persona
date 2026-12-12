@@ -1,0 +1,146 @@
+[
+  {
+    "id": "R01",
+    "description": "Start the return period at purchase.",
+    "old": "received = date.fromisoformat(case[\"delivered\"])",
+    "new": "received = date.fromisoformat(case[\"purchased\"])"
+  },
+  {
+    "id": "R02",
+    "description": "Treat the last day as expired.",
+    "old": " > _deadline(case, problem)",
+    "new": " >= _deadline(case, problem)"
+  },
+  {
+    "id": "R03",
+    "description": "Use a sixty-day period for order problems.",
+    "old": "timedelta(days=90)",
+    "new": "timedelta(days=60)"
+  },
+  {
+    "id": "R04",
+    "description": "Give the member extension only on general and hygiene items.",
+    "old": "if case[\"member\"]:",
+    "new": "if case[\"member\"] and case[\"category\"] != \"electronics\":"
+  },
+  {
+    "id": "R05",
+    "description": "Use delivery date to qualify for the holiday extension.",
+    "old": "purchased = date.fromisoformat(case[\"purchased\"])",
+    "new": "purchased = date.fromisoformat(case[\"delivered\"])"
+  },
+  {
+    "id": "R06",
+    "description": "Force the holiday deadline even when the ordinary period is longer.",
+    "old": "max(end, date(purchased.year + 1, 1, 15))",
+    "new": "date(purchased.year + 1, 1, 15)"
+  },
+  {
+    "id": "R07",
+    "description": "Evaluate wrong deliveries as voluntary returns.",
+    "old": "case[\"reason\"] in (\"wrong_item\", \"defect\")",
+    "new": "case[\"reason\"] == \"defect\""
+  },
+  {
+    "id": "R08",
+    "description": "Apply the final-sale restriction to order problems as well.",
+    "old": "if not problem:\n        if case[\"final_sale\"]:\n            return \"final_sale\"",
+    "new": "if case[\"final_sale\"]:\n        return \"final_sale\"\n    if not problem:"
+  },
+  {
+    "id": "R09",
+    "description": "Report use before a broken hygiene seal.",
+    "old": "if case[\"category\"] == \"hygiene\" and case[\"condition\"] != \"sealed\":",
+    "new": "if case[\"category\"] == \"hygiene\" and case[\"condition\"] == \"opened\":"
+  },
+  {
+    "id": "R10",
+    "description": "Accept used voluntary returns at a counter.",
+    "old": "if case[\"condition\"] == \"used\":",
+    "new": "if case[\"condition\"] == \"used\" and case[\"route\"] == \"mail\":"
+  },
+  {
+    "id": "R11",
+    "description": "Discard leftover cents by prorating the unit price first.",
+    "old": "total * after // count - total * first // count",
+    "new": "total // count * (after - first)"
+  },
+  {
+    "id": "R12",
+    "description": "Allocate each request independently of earlier returns.",
+    "old": "total * after // count - total * first // count",
+    "new": "total * (after - first) // count"
+  },
+  {
+    "id": "R13",
+    "description": "Truncate the restocking charge.",
+    "old": "(value * 15 + 50) // 100",
+    "new": "value * 15 // 100"
+  },
+  {
+    "id": "R14",
+    "description": "Charge the restocking fee on sealed electronics too.",
+    "old": "if case[\"category\"] == \"electronics\" and case[\"condition\"] == \"opened\":",
+    "new": "if case[\"category\"] == \"electronics\":"
+  },
+  {
+    "id": "R15",
+    "description": "Omit the member waiver for mailed returns.",
+    "old": "if case[\"route\"] == \"mail\" and not case[\"member\"]:",
+    "new": "if case[\"route\"] == \"mail\":"
+  },
+  {
+    "id": "R16",
+    "description": "Cap the label cost before deducting the restocking fee.",
+    "old": "min(595, value - restock)",
+    "new": "min(595, value)"
+  },
+  {
+    "id": "R17",
+    "description": "Send used defective items to inspection.",
+    "old": "if case[\"reason\"] == \"defect\":\n        return \"quarantine\"",
+    "new": "if case[\"reason\"] == \"defect\":\n        return \"inspect\" if case[\"condition\"] == \"used\" else \"quarantine\""
+  },
+  {
+    "id": "R18",
+    "description": "Send opened wrong items to open-box stock.",
+    "old": "if case[\"reason\"] == \"wrong_item\":",
+    "new": "if case[\"reason\"] == \"wrong_item\" and case[\"condition\"] != \"opened\":"
+  },
+  {
+    "id": "R19",
+    "description": "Ignore previous authorizations when identifying the last return.",
+    "old": "complete = case[\"returning\"] == outstanding",
+    "new": "complete = case[\"returning\"] == case[\"quantity\"]"
+  },
+  {
+    "id": "R20",
+    "description": "Omit the delivery refund for a defect.",
+    "old": "if complete:",
+    "new": "if complete and case[\"reason\"] == \"wrong_item\":"
+  },
+  {
+    "id": "R21",
+    "description": "Report the count before the current authorization.",
+    "old": "\"remaining\": outstanding - case[\"returning\"]",
+    "new": "\"remaining\": outstanding"
+  },
+  {
+    "id": "R22",
+    "description": "Issue gift credit on the merchandise balance only.",
+    "old": "credit = net\n",
+    "new": "credit = net - freight\n"
+  },
+  {
+    "id": "R23",
+    "description": "Use the whole order credit balance for partial returns.",
+    "old": "min(net, _share(case[\"credit_cents\"], case))",
+    "new": "min(net, case[\"credit_cents\"])"
+  },
+  {
+    "id": "R24",
+    "description": "Deduct the label fee from store credit first.",
+    "old": "min(net, _share(case[\"credit_cents\"], case))",
+    "new": "min(net, max(0, _share(case[\"credit_cents\"], case) - label))"
+  }
+]

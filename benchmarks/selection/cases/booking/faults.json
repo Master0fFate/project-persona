@@ -1,0 +1,146 @@
+[
+  {
+    "id": "B01",
+    "description": "Reject a session starting at opening time.",
+    "old": "start < OPEN",
+    "new": "start <= OPEN"
+  },
+  {
+    "id": "B02",
+    "description": "Treat closing time as the first forbidden end time.",
+    "old": "end > CLOSE",
+    "new": "end >= CLOSE"
+  },
+  {
+    "id": "B03",
+    "description": "Permit bookings as short as one slot.",
+    "old": "duration < 60",
+    "new": "duration < STEP"
+  },
+  {
+    "id": "B04",
+    "description": "Use the regular allowance for residents.",
+    "old": "\"resident\": 240",
+    "new": "\"resident\": 180"
+  },
+  {
+    "id": "B05",
+    "description": "Disallow use of the final available minute.",
+    "old": "duration > DAILY_LIMIT",
+    "new": "duration >= DAILY_LIMIT"
+  },
+  {
+    "id": "B06",
+    "description": "Exclude earlier bookings from the daily allowance calculation.",
+    "old": "used[entry[\"member\"]] += entry[\"end\"] - entry[\"start\"]",
+    "new": "pass"
+  },
+  {
+    "id": "B07",
+    "description": "Treat two consecutive member bookings as overlapping.",
+    "old": "end > entry[\"start\"]:",
+    "new": "end >= entry[\"start\"]:"
+  },
+  {
+    "id": "B08",
+    "description": "Only check whether the requested start falls in an existing member booking.",
+    "old": "start < entry[\"end\"] and end > entry[\"start\"]",
+    "new": "entry[\"start\"] <= start < entry[\"end\"]"
+  },
+  {
+    "id": "B09",
+    "description": "Require an extra seat in the room.",
+    "old": "room[\"seats\"] < request[\"players\"]",
+    "new": "room[\"seats\"] <= request[\"players\"]"
+  },
+  {
+    "id": "B10",
+    "description": "Accept partial gear coverage.",
+    "old": "not needed.issubset(room[\"gear\"])",
+    "new": "needed and needed.isdisjoint(room[\"gear\"])"
+  },
+  {
+    "id": "B11",
+    "description": "Give capacity priority over the stated preference.",
+    "old": "room[\"id\"] != request[\"preferred\"],\n        room[\"seats\"],",
+    "new": "room[\"seats\"],\n        room[\"id\"] != request[\"preferred\"],"
+  },
+  {
+    "id": "B12",
+    "description": "Give price priority over capacity.",
+    "old": "room[\"seats\"], room[\"rate\"], room[\"id\"]",
+    "new": "room[\"rate\"], room[\"seats\"], room[\"id\"]"
+  },
+  {
+    "id": "B13",
+    "description": "Use the supplied room order to break rate ties.",
+    "old": "room[\"rate\"], room[\"id\"]",
+    "new": "room[\"rate\"]"
+  },
+  {
+    "id": "B14",
+    "description": "Omit reset time before an existing booking.",
+    "old": "end + gap <= entry[\"start\"]",
+    "new": "end <= entry[\"start\"]"
+  },
+  {
+    "id": "B15",
+    "description": "Add a slot after a sufficient reset interval.",
+    "old": "start >= entry[\"end\"] + gap",
+    "new": "start > entry[\"end\"] + gap"
+  },
+  {
+    "id": "B16",
+    "description": "Stop the availability search after the best match.",
+    "old": "for room in candidates:",
+    "new": "for room in candidates[:1]:"
+  },
+  {
+    "id": "B17",
+    "description": "Put every eligible caller on the waiting list when full.",
+    "old": "if request[\"wait\"]:",
+    "new": "if candidates:"
+  },
+  {
+    "id": "B18",
+    "description": "Combine waiting lists for rooms with the same times.",
+    "old": "key = (target, start, end)",
+    "new": "key = (start, end)"
+  },
+  {
+    "id": "B19",
+    "description": "Combine waiting lists with different session lengths.",
+    "old": "key = (target, start, end)",
+    "new": "key = (target, start)"
+  },
+  {
+    "id": "B20",
+    "description": "Fail to add a confirmed session to the working schedule.",
+    "old": "schedule.append({\"member\": member, \"room\": room[\"id\"],\n                         \"start\": start, \"end\": end})",
+    "new": ""
+  },
+  {
+    "id": "B21",
+    "description": "Replace accumulated minutes with the most recent session length.",
+    "old": "used[member] += duration",
+    "new": "used[member] = duration"
+  },
+  {
+    "id": "B22",
+    "description": "Use the daily allowance check before the time check.",
+    "old": "if start < OPEN or end > CLOSE or duration < 60:\n            decisions.append({\"status\": \"invalid_time\"})\n            continue\n        if used[member] + duration > DAILY_LIMIT[tier]:\n            decisions.append({\"status\": \"daily_limit\"})",
+    "new": "if used[member] + duration > DAILY_LIMIT[tier]:\n            decisions.append({\"status\": \"daily_limit\"})\n            continue\n        if start < OPEN or end > CLOSE or duration < 60:\n            decisions.append({\"status\": \"invalid_time\"})"
+  },
+  {
+    "id": "B23",
+    "description": "Apply the evening supplement only when the session starts at or after peak time.",
+    "old": "max(0, end - max(PEAK, start)) // STEP",
+    "new": "(end - start) // STEP if start >= PEAK else 0"
+  },
+  {
+    "id": "B24",
+    "description": "Discount the evening supplement for residents.",
+    "old": "base = base * 90 // 100",
+    "new": "return (base + evening * 300) * 90 // 100"
+  }
+]

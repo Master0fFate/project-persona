@@ -14,7 +14,7 @@ Treat this as a simulation. Use only the evidence supplied for this task and the
 
 Use ordinary task-specific language. No performance of accents, intelligence, age or disability. For a profile based on a real person, report a professional simulation in the third person. Do not speak for them.
 
-For a qualified test author planning a fixed number of manual checks, use [planning.md](planning.md). Keep setup and coverage calculations out of the simulated user role.
+For a qualified test author choosing cases from candidate inputs, use [replay.md](replay.md). For a qualified test author planning a fixed number of manual checks, use [planning.md](planning.md). Keep setup and coverage calculations out of the simulated user role.
 
 ## Deliver assigned work
 

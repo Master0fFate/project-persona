@@ -1,0 +1,146 @@
+[
+  {
+    "id": "T01",
+    "description": "Starts the morning peak one minute late.",
+    "old": "420 <= minute",
+    "new": "420 < minute"
+  },
+  {
+    "id": "T02",
+    "description": "Includes the first off-peak minute after the evening peak.",
+    "old": "minute < 1110",
+    "new": "minute <= 1110"
+  },
+  {
+    "id": "T03",
+    "description": "Uses weekday peak times on weekends.",
+    "old": "    if day != \"weekday\":\n        return False\n",
+    "new": ""
+  },
+  {
+    "id": "T04",
+    "description": "Measures the transfer window from the latest boarding.",
+    "old": "current[0][\"start\"]",
+    "new": "current[-1][\"start\"]"
+  },
+  {
+    "id": "T05",
+    "description": "Expires the transfer window at exactly 90 minutes.",
+    "old": "elapsed <= 90",
+    "new": "elapsed < 90"
+  },
+  {
+    "id": "T06",
+    "description": "Measures the wait from the previous departure.",
+    "old": "current[-1][\"end\"]",
+    "new": "current[-1][\"start\"]"
+  },
+  {
+    "id": "T07",
+    "description": "Treats either transfer condition as sufficient.",
+    "old": "elapsed <= 90 and wait <= 30",
+    "new": "elapsed <= 90 or wait <= 30"
+  },
+  {
+    "id": "T08",
+    "description": "Applies the peak senior rate off peak as well.",
+    "old": "75 if peak else 40",
+    "new": "75"
+  },
+  {
+    "id": "T09",
+    "description": "Uses nearest-five rounding for concessions.",
+    "old": "+ 499",
+    "new": "+ 250"
+  },
+  {
+    "id": "T10",
+    "description": "Applies the student rate to children.",
+    "old": "percent = 50",
+    "new": "percent = 75"
+  },
+  {
+    "id": "T11",
+    "description": "Sets peak status from the last boarding of a journey.",
+    "old": "_peak(day, group[0][\"start\"])",
+    "new": "_peak(day, group[-1][\"start\"])"
+  },
+  {
+    "id": "T12",
+    "description": "Omits the origin of the first leg from the zone range.",
+    "old": "highest = group[0][\"origin\"]",
+    "new": "highest = group[0][\"destination\"]"
+  },
+  {
+    "id": "T13",
+    "description": "Calculates distance from endpoints and ignores intermediate zones.",
+    "old": "highest - lowest + 1",
+    "new": "abs(group[-1][\"destination\"] - group[0][\"origin\"]) + 1"
+  },
+  {
+    "id": "T14",
+    "description": "Charges the last mode in place of the most expensive one.",
+    "old": "max(base, BASE[mode])",
+    "new": "BASE[mode]"
+  },
+  {
+    "id": "T15",
+    "description": "Excludes airport trains from the peak rail fee.",
+    "old": "mode in (\"rail\", \"airport\")",
+    "new": "mode == \"rail\""
+  },
+  {
+    "id": "T16",
+    "description": "Charges a single airport supplement for the journey.",
+    "old": "extra += 325",
+    "new": "extra = 325"
+  },
+  {
+    "id": "T17",
+    "description": "Uses an outdated zone increment.",
+    "old": "65 * (zones - 1)",
+    "new": "60 * (zones - 1)"
+  },
+  {
+    "id": "T18",
+    "description": "Adds the peak fee after the concession calculation.",
+    "old": "    if peak and uses_rail:\n        fare += 55\n    return zones, _discount(fare, rider, peak), extra",
+    "new": "    fare = _discount(fare, rider, peak)\n    if peak and uses_rail:\n        fare += 55\n    return zones, fare, extra"
+  },
+  {
+    "id": "T19",
+    "description": "Forces every weekend rider onto the adult weekend cap.",
+    "old": "min(limit, 800)",
+    "new": "800"
+  },
+  {
+    "id": "T20",
+    "description": "Retains the weekday student cap on weekends.",
+    "old": "if day == \"weekend\":",
+    "new": "if day == \"weekend\" and rider != \"student\":"
+  },
+  {
+    "id": "T21",
+    "description": "Counts previous airport supplements against the daily cap.",
+    "old": "limit - paid",
+    "new": "max(0, limit - paid - extras)"
+  },
+  {
+    "id": "T22",
+    "description": "Overwrites cumulative fares with the latest journey's charge.",
+    "old": "paid += charge",
+    "new": "paid = charge"
+  },
+  {
+    "id": "T23",
+    "description": "Reports only the last journey's savings.",
+    "old": "saved += fare - charge",
+    "new": "saved = fare - charge"
+  },
+  {
+    "id": "T24",
+    "description": "Leaves airport supplements out of the daily total.",
+    "old": "paid + extras",
+    "new": "paid"
+  }
+]

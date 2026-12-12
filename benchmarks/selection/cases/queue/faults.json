@@ -1,0 +1,146 @@
+[
+  {
+    "id": "Q01",
+    "description": "The worker reports a result one tick late.",
+    "old": "job[\"finish\"] == now",
+    "new": "job[\"finish\"] < now"
+  },
+  {
+    "id": "Q02",
+    "description": "A deadline takes precedence over a simultaneous worker result.",
+    "old": "            success = job[\"runs\"]",
+    "new": "            if now >= job[\"deadline\"]:\n                _close(job, \"expired\", now)\n                continue\n            success = job[\"runs\"]"
+  },
+  {
+    "id": "Q03",
+    "description": "The final permitted retry is lost to an attempt count error.",
+    "old": "job[\"attempts\"] == len(job[\"runs\"])",
+    "new": "job[\"attempts\"] + 1 >= len(job[\"runs\"])"
+  },
+  {
+    "id": "Q04",
+    "description": "Retry delays stay constant after repeated failures.",
+    "old": "retry_delay * 2 ** (job[\"attempts\"] - 1)",
+    "new": "retry_delay"
+  },
+  {
+    "id": "Q05",
+    "description": "The retry delay starts when an attempt begins.",
+    "old": "job[\"ready\"] = now + delay",
+    "new": "job[\"ready\"] = job[\"start\"] + delay"
+  },
+  {
+    "id": "Q06",
+    "description": "Jobs remain active at their deadline.",
+    "old": "now >= job[\"deadline\"]",
+    "new": "now > job[\"deadline\"]"
+  },
+  {
+    "id": "Q07",
+    "description": "A running job can outlive its deadline.",
+    "old": "job[\"end\"] is None and now >= job[\"deadline\"]",
+    "new": "job[\"end\"] is None and job[\"state\"] != \"running\" and now >= job[\"deadline\"]"
+  },
+  {
+    "id": "Q08",
+    "description": "A retry cannot enter the queue until the tick after its delay ends.",
+    "old": "job[\"ready\"] <= now",
+    "new": "job[\"ready\"] < now"
+  },
+  {
+    "id": "Q09",
+    "description": "The scheduler allocates slots without subtracting occupied workers.",
+    "old": "max(0, workers - busy)",
+    "new": "workers"
+  },
+  {
+    "id": "Q10",
+    "description": "A reduction below current usage passes a negative slot count to the queue slice.",
+    "old": "max(0, workers - busy)",
+    "new": "workers - busy"
+  },
+  {
+    "id": "Q11",
+    "description": "The scheduler omits the priority increase for time in the queue.",
+    "old": "job[\"priority\"] + bonus",
+    "new": "job[\"priority\"]"
+  },
+  {
+    "id": "Q12",
+    "description": "Lower priority numbers are served first.",
+    "old": "-(job[\"priority\"] + bonus)",
+    "new": "job[\"priority\"] - bonus"
+  },
+  {
+    "id": "Q13",
+    "description": "The scheduler breaks priority ties by submission order alone.",
+    "old": "bonus), job[\"ready\"], job[\"order\"]",
+    "new": "bonus), job[\"order\"]"
+  },
+  {
+    "id": "Q14",
+    "description": "A later attempt uses the duration of the first attempt.",
+    "old": "job[\"runs\"][job[\"attempts\"]][0]",
+    "new": "job[\"runs\"][0][0]"
+  },
+  {
+    "id": "Q15",
+    "description": "The job record retains the first start time after a retry.",
+    "old": "job[\"start\"] = now",
+    "new": "if job[\"start\"] is None:\n            job[\"start\"] = now"
+  },
+  {
+    "id": "Q16",
+    "description": "The snapshot skips the last tick.",
+    "old": "range(case[\"until\"] + 1)",
+    "new": "range(case[\"until\"])"
+  },
+  {
+    "id": "Q17",
+    "description": "A zero worker request is ignored during resize.",
+    "old": "workers = event[\"workers\"]",
+    "new": "workers = event[\"workers\"] or workers"
+  },
+  {
+    "id": "Q18",
+    "description": "Cancellation does not find jobs in the retry delay.",
+    "old": "job is not None and job[\"end\"] is None",
+    "new": "job is not None and job[\"state\"] in (\"running\", \"queued\")"
+  },
+  {
+    "id": "Q19",
+    "description": "A late cancellation overwrites a terminal result.",
+    "old": "job is not None and job[\"end\"] is None",
+    "new": "job is not None"
+  },
+  {
+    "id": "Q20",
+    "description": "A repeated submission can reopen a rejected request.",
+    "old": "if key in jobs:",
+    "new": "if key in jobs and jobs[key][\"state\"] != \"rejected\":"
+  },
+  {
+    "id": "Q21",
+    "description": "The admission check permits one extra live job.",
+    "old": "active >= case[\"capacity\"]",
+    "new": "active > case[\"capacity\"]"
+  },
+  {
+    "id": "Q22",
+    "description": "Jobs waiting to retry release their admission quota.",
+    "old": "sum(job[\"end\"] is None for job in jobs.values())",
+    "new": "sum(job[\"state\"] in (\"queued\", \"running\") for job in jobs.values())"
+  },
+  {
+    "id": "Q23",
+    "description": "The admission check retains slots used by completed requests.",
+    "old": "sum(job[\"end\"] is None for job in jobs.values())",
+    "new": "len(jobs)"
+  },
+  {
+    "id": "Q24",
+    "description": "Submissions run before control commands in the same tick.",
+    "old": "        # Control commands precede new submissions in the same tick.\n        for event in batch:\n            if event[\"op\"] == \"resize\":\n                workers = event[\"workers\"]\n            elif event[\"op\"] == \"cancel\":\n                job = jobs.get(event[\"id\"])\n                if job is not None and job[\"end\"] is None:\n                    _close(job, \"cancelled\", now)\n\n        for event in batch:\n            if event[\"op\"] != \"submit\":\n                continue\n            key = event[\"id\"]\n            if key in jobs:\n                continue\n            active = sum(job[\"end\"] is None for job in jobs.values())\n            job = _new_job(event, now, len(jobs))\n            if active >= case[\"capacity\"]:\n                _close(job, \"rejected\", now)\n            jobs[key] = job\n\n",
+    "new": "        for event in batch:\n            if event[\"op\"] != \"submit\":\n                continue\n            key = event[\"id\"]\n            if key in jobs:\n                continue\n            active = sum(job[\"end\"] is None for job in jobs.values())\n            job = _new_job(event, now, len(jobs))\n            if active >= case[\"capacity\"]:\n                _close(job, \"rejected\", now)\n            jobs[key] = job\n\n        for event in batch:\n            if event[\"op\"] == \"resize\":\n                workers = event[\"workers\"]\n            elif event[\"op\"] == \"cancel\":\n                job = jobs.get(event[\"id\"])\n                if job is not None and job[\"end\"] is None:\n                    _close(job, \"cancelled\", now)\n\n"
+  }
+]
