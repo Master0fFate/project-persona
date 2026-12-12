@@ -6,8 +6,27 @@ When only some inputs can run on each release, prefer examples that expose diffe
 
 1. Ask a qualified test author, such as Sam Rivera with the `tests` scope, to inspect the contract, candidate inputs and implementation. Establish the budget, output format and any non-negotiable failures. Distinguish an input pool from a list of factors for [manual planning](planning.md).
 2. Use the bundled selector below for trusted, deterministic, self-contained Python code. It takes one JSON input at a time and compares the full JSON return value. Use the supplied pool directly. For standalone test writing, you can build an input pool from valid boundaries, overlapping rules, repeated events, order changes and exceptions in the contract.
-3. Keep required examples with `--keep`. Review the selection against the requirements. Look for an omitted interaction, an incorrect order of operations, or a business exception a small edit cannot model. Try a swap if it adds a meaningful check. Recheck the new set. Keep the requested count. Prioritize a known failure over a small increase in simulated coverage.
-4. Honor the requested output. For indices alone return a JSON array with zero-based IDs unless another format was specified. For executable tests derive expected results independently. Use a snapshot only under the approval condition below. A wrong result today can become a permanent test expectation if copied without review.
+3. **For business rules, supply a risk file on the first run.** Before choosing examples, use the rule review below. This lets the selector test what an engineer is likely to get wrong.
+4. Keep required examples with `--keep`. Review the selection against the requirements. Look for an omitted interaction, an incorrect order of operations, or a business exception a small edit cannot model. Try a swap if it adds a meaningful check. Recheck the new set. Keep the requested count. Prioritize a known failure over a small increase in simulated coverage.
+5. Honor the requested output. For indices alone return a JSON array with zero-based IDs unless another format was specified. For executable tests derive expected results independently. Use a snapshot only under the approval condition below. A wrong result today can become a permanent test expectation if copied without review.
+
+## Add business rules to the search
+
+A comparison edit can find a deadline error. It rarely finds a deadline based on the wrong date. Have a qualified engineer propose independent, realistic alternatives from the contract and source. Start with one per important rule. For dense code work through each decision group, including later stages. Aim for dozens of specific alternatives when the function has dozens of decisions.
+
+- For each operating limit ask which unit is counted, which quantity enters the calculation and where rounding happens. Include a threshold that becomes relevant only after an adjustment.
+- For each exception try dropping one condition, reversing the override order or letting one case incorrectly inherit another case's rule. For component totals omit a deduction or apply it at the wrong stage. For related fields try a credible substitution.
+- Write a temporary JSON array of pairs. Each pair is an exact, unique source substring and a replacement in the same file. Each replacement runs separately. Use enough context to match just once. Limit edits to local, terminating, pure expressions and statements that you reviewed. Never execute replacement text supplied by an untrusted source.
+- Use `--risks alternatives.json` during selection and audit. Inspect uncovered rules and any change with no distinguishing result. Errors do not count as differences. Try a stronger input only if the task allows adding cases. Keep any deliberate trade-off explicit.
+
+For a function with a start date and a completion date, consider these alternatives.
+
+```json
+[
+  ["due = completed + grace", "due = started + grace"],
+  ["if late and not waived:", "if late:"]
+]
+```
 
 ## Use the selector
 
@@ -20,8 +39,8 @@ python3 "$S/scripts/replay.py" app.py pool.json --budget 8 --audit picks.json
 
 - Supply a JSON array of 1–5,000 distinct inputs and a budget of 1–100. The function defaults to `evaluate(case)`. Use `--function quote` for a different name. Use simple JSON values. Avoid dependence on object key order. Refactor complex entry points only in a permitted, disposable adapter.
 - Use `--keep 2 11` to reserve specific indices. Supply the same option on audit. Audit validates the budget, indices, uniqueness and required cases. It reports gaps to standard error. Gaps do not invalidate a legal choice.
-- The selector tries up to 400 small code changes in memory. It groups changes that affect exactly the same inputs. Exceptions earn no credit. It maximizes distinct observable changes using multiple starting sets and swaps. It prefers varied execution paths on ties. The result is a heuristic. Reported coverage applies to these simulated changes only.
-- Adjust `--limit` (1–2,000) or `--timeout` (default 90 seconds) if necessary. A timeout is inconclusive. Split heavy jobs into independent workflows and combine the results within the original budget. For other languages or unavailable tools, build a table of inputs versus plausible wrong results, select the input that exposes the most uncovered mistakes and try single replacements.
+- The selector tries up to 650 automatic changes and 150 reviewed changes in memory. It groups changes that affect exactly the same inputs. Exceptions earn no credit. The selector tries multiple starting sets and swaps. It gives each distinct change pattern its highest applicable priority. A reviewed rule has weight 4, a direct comparison has 3, ordinary edits have 2 and a speculative shift by one has 1. Duplicate patterns cannot add extra weight. The unweighted total appears separately. It prefers varied execution paths on ties. The result is a heuristic. Reported coverage applies to these simulated changes only.
+- Adjust `--limit` (1–2,000) or `--timeout` (default 120 seconds) if necessary. A timeout is inconclusive. Split heavy jobs into independent workflows and combine the results within the original budget. For other languages or unavailable tools, build a table of inputs versus plausible wrong results, select the input that exposes the most uncovered mistakes and try single replacements.
 
 ## Turn an approved reference into tests
 

@@ -1,5 +1,6 @@
 """Generate real unittest suites from both sets of picks and replay each altered module."""
 import json
+import argparse
 from pathlib import Path
 import runpy
 import subprocess
@@ -35,7 +36,8 @@ def verify(task, group, round_id, metrics, root):
     if clean.returncode or 'Ran 1 test' not in clean.stderr or 'OK' not in clean.stderr:
         raise ValueError(f'{label} failed on original: {clean.stderr}')
     caught = []
-    for fault in json.loads((case / 'faults.json').read_text(encoding='utf-8')):
+    faults = json.loads((case / 'faults.json').read_text(encoding='utf-8'))
+    for fault in faults:
         changed = source.replace(fault['old'], fault['new'], 1)
         subject.write_text(changed, encoding='utf-8')
         trial = run(root, suite)
@@ -45,10 +47,15 @@ def verify(task, group, round_id, metrics, root):
             caught.append(fault['id'])
     if sorted(caught) != sorted(metrics['caught']):
         raise ValueError(f'{label} disagrees with scorer, detected {caught}')
-    print(f'{label}: passed on original, confirmed {len(caught)}/24', flush=True)
+    print(f'{label}: passed on original, confirmed {len(caught)}/{len(faults)}', flush=True)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--large", action="store_true")
+    global HERE
+    if parser.parse_args().large:
+        HERE = HERE / "large"
     report = json.loads((HERE / 'results.json').read_text(encoding='utf-8'))
     for group, runs in report['runs'].items():
         for round_id, sample in runs.items():

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "L01",
+    "description": "Allow the long-delay exemption for club rentals.",
+    "old": "late_minutes > 1440 and not account",
+    "new": "late_minutes > 1440 and plan == \"retail\""
+  },
+  {
+    "id": "L02",
+    "description": "Allow a short hire charge on the sixth day of the week.",
+    "old": "if stub and days < 5:",
+    "new": "if stub and days <= 5:"
+  },
+  {
+    "id": "L03",
+    "description": "Keep the full outage credit when replacement equipment was supplied.",
+    "old": "            credit_minutes = billable\n        elif case[\"replacement\"]:\n            credit_minutes = min(credit_minutes, 180)",
+    "new": "            credit_minutes = billable"
+  },
+  {
+    "id": "L04",
+    "description": "Apply the full club discount to flexible bookings.",
+    "old": "    if plan == \"club\" and case[\"flex\"]:\n        discount = min(750, discount)\n    saving = _share(base, discount)",
+    "new": "    saving = _share(base, discount)"
+  },
+  {
+    "id": "L05",
+    "description": "Apply flexible pricing to accepted extensions.",
+    "old": "early >= 360 and status != \"accepted\"",
+    "new": "early >= 360"
+  },
+  {
+    "id": "L06",
+    "description": "Treat a pending spill as an ordinary cleared return.",
+    "old": "inspection = \"hazard\"",
+    "new": "inspection = \"clear\""
+  },
+  {
+    "id": "L07",
+    "description": "Require more than half of the booked time offline to waive hire.",
+    "old": "credit_minutes * 2 >= billable",
+    "new": "credit_minutes * 2 > billable"
+  },
+  {
+    "id": "L08",
+    "description": "Calculate the long-delay premium on the first day as well.",
+    "old": "_share(overtime - day, 2000)",
+    "new": "_share(overtime, 2000)"
+  },
+  {
+    "id": "L09",
+    "description": "Retain the full grace period at transfer depots.",
+    "old": "    if remote:\n        grace = min(grace, 20)\n    if unattended and not case[\"scan_ok\"]:",
+    "new": "    if unattended and not case[\"scan_ok\"]:"
+  },
+  {
+    "id": "L10",
+    "description": "Include transfer in the account tax exemption.",
+    "old": "taxable = clean + delivery",
+    "new": "taxable = clean"
+  },
+  {
+    "id": "L11",
+    "description": "Reject requests made at the exact end of the reschedule window.",
+    "old": "signed > reschedule",
+    "new": "signed >= reschedule"
+  },
+  {
+    "id": "L12",
+    "description": "Give accounts reduced repair liability without incident verification.",
+    "old": "account and case[\"verified\"]",
+    "new": "account"
+  },
+  {
+    "id": "L13",
+    "description": "Give a spill assessment priority over a pending locker inspection.",
+    "old": "elif unattended and not case[\"inspected\"]:",
+    "new": "elif unattended and not case[\"inspected\"] and condition != \"spill\":"
+  },
+  {
+    "id": "L14",
+    "description": "Omit the four-week discount on completed periods.",
+    "old": "    amount = (weeks * 5 + full_days) * rate + partial\n    if weeks >= 4:\n        amount -= (weeks // 4) * 2 * rate",
+    "new": "    amount = (weeks * 5 + full_days) * rate + partial"
+  },
+  {
+    "id": "L15",
+    "description": "Apply the hourly ceiling after the first half hour.",
+    "old": "compact and remainder <= 60",
+    "new": "compact and remainder <= 30"
+  },
+  {
+    "id": "L16",
+    "description": "Use the hour rate of the drill for the sander.",
+    "old": "(7600, 1500, 2600, 16500, 8000)",
+    "new": "(7600, 850, 2600, 16500, 8000)"
+  },
+  {
+    "id": "L17",
+    "description": "Apply the short hire rate only below four hours.",
+    "old": "compact and stub <= 240",
+    "new": "compact and stub < 240"
+  },
+  {
+    "id": "L18",
+    "description": "Use the original booking for the full outage waiver threshold.",
+    "old": "credit_minutes * 2 >= billable",
+    "new": "credit_minutes * 2 >= booked"
+  },
+  {
+    "id": "L19",
+    "description": "Use the full damage estimate when reserving funds for covered repairs.",
+    "old": "min(estimate, excess) if case[\"waiver\"] else estimate",
+    "new": "estimate"
+  },
+  {
+    "id": "L20",
+    "description": "Replace ordinary grace with the closure credit.",
+    "old": "grace += min(case[\"closure\"], 720)",
+    "new": "grace = min(case[\"closure\"], 720)"
+  },
+  {
+    "id": "L21",
+    "description": "Grant an overtime credit even after a replacement was provided.",
+    "old": "if verified and not case[\"replacement\"] and late_minutes:",
+    "new": "if verified and late_minutes:"
+  },
+  {
+    "id": "L22",
+    "description": "Use the credited hire duration for the overtime adjustment.",
+    "old": "_ceil(fault, 60) * hour",
+    "new": "_ceil(credit_minutes, 60) * hour"
+  },
+  {
+    "id": "L23",
+    "description": "Apply change fees to late requests from fleet members.",
+    "old": "signed > 0 and plan != \"fleet\"",
+    "new": "signed > 0"
+  },
+  {
+    "id": "L24",
+    "description": "Charge the transfer fee when the depot was closed for exactly two hours.",
+    "old": "case[\"closure\"] >= 120",
+    "new": "case[\"closure\"] > 120"
+  },
+  {
+    "id": "L25",
+    "description": "Raise the partial four-week ceiling by one day.",
+    "old": "(weeks // 4 + 1) * 18 * rate",
+    "new": "(weeks // 4 + 1) * 19 * rate"
+  },
+  {
+    "id": "L26",
+    "description": "Honor the repair waiver after a spill.",
+    "old": "case[\"waiver\"] and condition != \"spill\"",
+    "new": "case[\"waiver\"]"
+  },
+  {
+    "id": "L27",
+    "description": "Grant the retail grace period after an invalid locker scan.",
+    "old": "grace = 0",
+    "new": "grace = 15"
+  },
+  {
+    "id": "L28",
+    "description": "Exclude returns exactly six hours early from flexible pricing.",
+    "old": "early >= 360",
+    "new": "early > 360"
+  },
+  {
+    "id": "L29",
+    "description": "Credit closure time for locker returns.",
+    "old": "if case[\"closure\"] and not unattended:",
+    "new": "if case[\"closure\"]:"
+  },
+  {
+    "id": "L30",
+    "description": "Apply the fleet mud charge before checking for prepaid cleaning.",
+    "old": "if case[\"wash_pass\"]:\n            clean = 0",
+    "new": "if case[\"wash_pass\"] and (plan != \"fleet\" or remote):\n            clean = 0"
+  },
+  {
+    "id": "L31",
+    "description": "Deduct grace from the delay on heavy equipment.",
+    "old": "    late_minutes = delay - grace if delay > grace else 0\n    if late_minutes and not compact:\n        # Heavy equipment blocks the next dispatch for the full delay.\n        late_minutes = delay",
+    "new": "    late_minutes = delay - grace if delay > grace else 0"
+  },
+  {
+    "id": "L32",
+    "description": "Extend the fleet mud discount to other depots.",
+    "old": "elif plan == \"fleet\" and not remote:",
+    "new": "elif plan == \"fleet\":"
+  },
+  {
+    "id": "L33",
+    "description": "Use the return grace limit for late extension requests.",
+    "old": "signed > reschedule",
+    "new": "signed > grace"
+  },
+  {
+    "id": "L34",
+    "description": "Allow all reported closure time beyond twelve hours.",
+    "old": "min(case[\"closure\"], 720)",
+    "new": "case[\"closure\"]"
+  },
+  {
+    "id": "L35",
+    "description": "Charge for extension requests made at the due time.",
+    "old": "signed > 0 and plan != \"fleet\"",
+    "new": "signed >= 0 and plan != \"fleet\""
+  },
+  {
+    "id": "L36",
+    "description": "Disallow any wash pass credit for spills.",
+    "old": "        clean = wash * 3 + (3500 if compact else 6900)\n        if case[\"wash_pass\"]:\n            clean -= wash",
+    "new": "        clean = wash * 3 + (3500 if compact else 6900)"
+  },
+  {
+    "id": "L37",
+    "description": "Base the long hire discount on the original contract duration.",
+    "old": "account and billable >= 10080",
+    "new": "account and booked >= 10080"
+  },
+  {
+    "id": "L38",
+    "description": "Treat a club member as an account for automatic approval.",
+    "old": "extra > 1440 or not account",
+    "new": "extra > 1440 or plan == \"retail\""
+  },
+  {
+    "id": "L39",
+    "description": "Include dust removal with the trade plan.",
+    "old": "plan not in (\"club\", \"fleet\")",
+    "new": "plan not in (\"club\", \"trade\", \"fleet\")"
+  },
+  {
+    "id": "L40",
+    "description": "Allow staff confirmation to override an inventory block.",
+    "old": "if case[\"blocked\"] or signed > reschedule:",
+    "new": "if (case[\"blocked\"] and not case[\"confirmed\"]) or signed > reschedule:"
+  },
+  {
+    "id": "L41",
+    "description": "Halve the fleet locker reserve even when the scan failed.",
+    "old": "plan == \"fleet\" and case[\"scan_ok\"]",
+    "new": "plan == \"fleet\""
+  },
+  {
+    "id": "L42",
+    "description": "Exclude rentals lasting exactly a week from the extra account discount.",
+    "old": "account and billable >= 10080",
+    "new": "account and billable > 10080"
+  },
+  {
+    "id": "L43",
+    "description": "Increase the queue deduction cap to two hours.",
+    "old": "min(case[\"queue\"], 90)",
+    "new": "min(case[\"queue\"], 120)"
+  },
+  {
+    "id": "L44",
+    "description": "Exclude one-hour outages from hire credits.",
+    "old": "verified and fault >= 60",
+    "new": "verified and fault > 60"
+  },
+  {
+    "id": "L45",
+    "description": "Require approval for an account extension lasting exactly one day.",
+    "old": "extra > 1440 or not account",
+    "new": "extra >= 1440 or not account"
+  },
+  {
+    "id": "L46",
+    "description": "Honor expired memberships through check-in.",
+    "old": "case[\"plan\"] if case[\"current\"] else \"retail\"",
+    "new": "case[\"plan\"]"
+  },
+  {
+    "id": "L47",
+    "description": "Use the original duration for the fleet transfer fee waiver.",
+    "old": "plan == \"fleet\" and due >= 10080",
+    "new": "plan == \"fleet\" and booked >= 10080"
+  },
+  {
+    "id": "L48",
+    "description": "Round each quarter-hour charge down before multiplying.",
+    "old": "_share(hour, 2500)",
+    "new": "(hour // 4)"
+  }
+]

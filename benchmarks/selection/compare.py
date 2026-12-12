@@ -1,5 +1,6 @@
 """Summarize paired results and compute an exact random-choice reference."""
 import json
+import argparse
 from math import comb
 from pathlib import Path
 
@@ -29,13 +30,17 @@ def compare(results):
     count = sum(totals.values())
     diff = totals["persona_only"] - totals["standard_only"]
     wins = [arms["persona"][run]["score"] - arms["standard"][run]["score"] for run in ("1","2")]
-    assert diff == sum(wins) and count == 192
+    assert diff == sum(wins) and count == results['aggregate']['standard']['possible']
     return dict(paired_counts=totals, difference_points=round(100*diff/count, 3),
                 gain_per_round=wins, target_reached=10*diff >= count and min(wins)>0,
                 random_expected_per_round=round(expectation, 3), details=report)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--large", action="store_true")
+    if parser.parse_args().large:
+        HERE = HERE / "large"
     data = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
     report = compare(data)
     for task, details in report["details"].items():

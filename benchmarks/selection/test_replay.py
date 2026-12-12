@@ -69,6 +69,17 @@ class RegressionTest(unittest.TestCase):
         self.pool.write_text(json.dumps(self.rows + self.rows), encoding='utf-8')
         self.choose(valid=False)
 
+    def test_reviewed_risks(self):
+        path = self.root / 'proposals.json'
+        path.write_text(json.dumps([['return base', 'return base - 1 if units == 7 else base']]))
+        picks = self.choose('--risks', path)
+        self.assertIn(12, json.loads(picks.stdout))
+        self.assertIn("Priority score", picks.stderr)
+        path.write_text(json.dumps([['base', 'total']]))
+        self.assertIn('exactly one', self.choose('--risks', path, valid=False).stderr)
+        path.write_text(json.dumps([['return base', 'return (']]))
+        self.assertIn('compile', self.choose('--risks', path, valid=False).stderr)
+
     def test_bad_controls(self):
         self.source.write_text("def calculate(c): return c.pop('units')\n", encoding='utf-8')
         self.assertIn('modified', self.choose(valid=False).stderr)

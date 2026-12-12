@@ -7,6 +7,7 @@ import sys
 import types
 
 TASKS = ("returns", "queue", "transit", "booking")
+LARGE_TASKS = ("parcels", "print", "rental")
 ARMS = ("standard", "persona")
 RUNS = ("1", "2")
 FAULTS = 24
@@ -71,13 +72,13 @@ def outputs(path, source, pool, reference=False):
     return first
 
 
-def inspect_task(folder):
+def inspect_task(folder, fault_count=FAULTS):
     pool = read_pool(folder / "pool.py")
     path = folder / "subject.py"
     source = path.read_text(encoding="utf-8")
     expected = outputs(path, source, pool, reference=True)
     faults = json.loads((folder / "faults.json").read_text(encoding="utf-8"))
-    require(type(faults) is list and len(faults) == FAULTS, f"need {FAULTS} faults")
+    require(type(faults) is list and len(faults) == fault_count, f"need {fault_count} faults")
     detections = {}
     seen = {}
     report = []
@@ -118,16 +119,21 @@ def grade_entry(path, size, detections):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="validate only the fixtures")
+    parser.add_argument("--large", action="store_true", help="score the three larger programs")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
+    names, count = TASKS, FAULTS
+    if args.large:
+        root = root / 'large'
+        names, count = LARGE_TASKS, 48
     tasks = {}
     detections = {}
-    for task in TASKS:
+    for task in names:
         try:
-            tasks[task], detections[task] = inspect_task(root / "cases" / task)
+            tasks[task], detections[task] = inspect_task(root / "cases" / task, count)
         except Exception as exc:
             parser.error(f"{task}: {exc}")
-        print(f"{task}: {tasks[task]['pool_size']} inputs, {FAULTS} valid faults")
+        print(f"{task}: {tasks[task]['pool_size']} inputs, {count} valid faults")
     if args.check:
         return
 
@@ -135,22 +141,22 @@ def main():
     aggregate = {}
     for arm in ARMS:
         runs[arm] = {}
-        totals = dict.fromkeys(TASKS, 0)
+        totals = dict.fromkeys(names, 0)
         invalid = 0
         for run in RUNS:
             entries = {}
-            for task in TASKS:
+            for task in names:
                 path = root / "submissions" / arm / run / f"{task}.json"
                 entry = grade_entry(path, tasks[task]["pool_size"], detections[task])
                 if "error" in entry:
-                    print(f"{arm}/{run}/{task}: 0/{FAULTS} INVALID: {entry['error']}")
+                    print(f"{arm}/{run}/{task}: 0/{count} INVALID: {entry['error']}")
                     invalid += 1
                 entries[task] = entry
                 totals[task] += entry["score"]
             score = sum(entry["score"] for entry in entries.values())
-            runs[arm][run] = dict(tasks=entries, score=score, possible=FAULTS * len(TASKS))
+            runs[arm][run] = dict(tasks=entries, score=score, possible=count * len(names))
         aggregate[arm] = dict(by_task=totals, invalid=invalid, score=sum(totals.values()),
-                              possible=FAULTS * len(TASKS) * len(RUNS))
+                              possible=count * len(names) * len(RUNS))
         print(f"{arm}: {aggregate[arm]['score']}/{aggregate[arm]['possible']}, {invalid} invalid")
     result = dict(tasks=tasks, runs=runs, aggregate=aggregate)
     (root / "results.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

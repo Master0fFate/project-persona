@@ -1,0 +1,290 @@
+[
+  {
+    "id": "I01",
+    "description": "Route the break-even quantity to offset.",
+    "old": "copies > 750",
+    "new": "copies >= 750"
+  },
+  {
+    "id": "I02",
+    "description": "Allow short two-spot jobs on the digital route.",
+    "old": "case[\"spot_inks\"] > 0",
+    "new": "case[\"spot_inks\"] == 1"
+  },
+  {
+    "id": "I03",
+    "description": "Apply the border tolerance to digital jobs only.",
+    "old": "3 if case[\"border\"] else",
+    "new": "3 if case[\"border\"] and not offset else"
+  },
+  {
+    "id": "I04",
+    "description": "Check only for an undersized box on the height axis.",
+    "old": "abs(h - actual_h)",
+    "new": "(actual_h - h)"
+  },
+  {
+    "id": "I05",
+    "description": "Flag a border exactly at the minimum width.",
+    "old": "case[\"border_width\"] < 40",
+    "new": "case[\"border_width\"] <= 40"
+  },
+  {
+    "id": "I06",
+    "description": "Exclude the minimum trim dimension.",
+    "old": "min(w, h) < 700",
+    "new": "min(w, h) <= 700"
+  },
+  {
+    "id": "I07",
+    "description": "Omit the duplex check for a glued block.",
+    "old": "(stitched or glued) and sides == 1",
+    "new": "stitched and sides == 1"
+  },
+  {
+    "id": "I08",
+    "description": "Pad all perfect-bound books to four pages.",
+    "old": "stitched or (glued and offset)",
+    "new": "stitched or glued"
+  },
+  {
+    "id": "I09",
+    "description": "Treat authorized blank pages as preapproved.",
+    "old": "holds.append(\"confirm_blanks\")",
+    "new": "pass"
+  },
+  {
+    "id": "I10",
+    "description": "Assume two-sided printing for all wire blocks.",
+    "old": "2 if stitched or glued else sides",
+    "new": "2 if stitched or glued or drilled else sides"
+  },
+  {
+    "id": "I11",
+    "description": "Use uncoated bulk for recycled stock.",
+    "old": "\"recycled\": 138",
+    "new": "\"recycled\": 122"
+  },
+  {
+    "id": "I12",
+    "description": "Include the outer section in creep.",
+    "old": "(sections - 1) * gauge",
+    "new": "sections * gauge"
+  },
+  {
+    "id": "I13",
+    "description": "Allow a single folded section for stitching.",
+    "old": "if padded < 8 or block > 60:",
+    "new": "if block > 60:"
+  },
+  {
+    "id": "I14",
+    "description": "Permit one extra millimetre of saddle thickness.",
+    "old": "padded < 8 or block > 60",
+    "new": "padded < 8 or block > 70"
+  },
+  {
+    "id": "I15",
+    "description": "Start saddle sample checks above five millimetres.",
+    "old": "elif block >= 50:",
+    "new": "elif block > 50:"
+  },
+  {
+    "id": "I16",
+    "description": "Leave the cover allowance off the spine.",
+    "old": "spine = block + 5",
+    "new": "spine = block"
+  },
+  {
+    "id": "I17",
+    "description": "Check minimum glue thickness with the cover included.",
+    "old": "if block < 30 or block > 480:",
+    "new": "if spine < 30 or block > 480:"
+  },
+  {
+    "id": "I18",
+    "description": "Request pull tests for gloss only.",
+    "old": "if coated and gsm >= 170:",
+    "new": "if stock == \"gloss\" and gsm >= 170:"
+  },
+  {
+    "id": "I19",
+    "description": "Exclude exact fits on the wire chart.",
+    "old": "if block <= capacity:",
+    "new": "if block < capacity:"
+  },
+  {
+    "id": "I20",
+    "description": "Use the previous wire diameter for the largest size.",
+    "old": "(220, 254)",
+    "new": "(220, 191)"
+  },
+  {
+    "id": "I21",
+    "description": "Reject the shortest supported punch length.",
+    "old": "h < 1000 or h > 4200",
+    "new": "h <= 1000 or h > 4200"
+  },
+  {
+    "id": "I22",
+    "description": "Require extra bleed at the die cut minimum.",
+    "old": "case[\"bleed\"][i] < required",
+    "new": "(case[\"bleed\"][i] < required or (required == 40 and case[\"bleed\"][i] == 40))"
+  },
+  {
+    "id": "I23",
+    "description": "Extend the inside spread exemption to perfect binding.",
+    "old": "0 if stitched and i == 0",
+    "new": "0 if (stitched or glued) and i == 0"
+  },
+  {
+    "id": "I24",
+    "description": "Read the head bleed when inspecting the foot.",
+    "old": "case[\"bleed\"][i] < required",
+    "new": "case[\"bleed\"][1 if i == 3 else i] < required"
+  },
+  {
+    "id": "I25",
+    "description": "Omit the deep spine safety allowance.",
+    "old": "clear[0] += 20",
+    "new": "pass"
+  },
+  {
+    "id": "I26",
+    "description": "Use the extra punch allowance for the largest wire only.",
+    "old": "drilled and wire >= 191",
+    "new": "drilled and wire > 191"
+  },
+  {
+    "id": "I27",
+    "description": "Ignore displacement at the outside live edge.",
+    "old": "40 + creep",
+    "new": "40"
+  },
+  {
+    "id": "I28",
+    "description": "Exclude a poster exactly at the large format threshold.",
+    "old": "w * h >= 12000000",
+    "new": "w * h > 12000000"
+  },
+  {
+    "id": "I29",
+    "description": "Apply large format relief to line images.",
+    "old": "1000 if kind == \"line\" else (150 if large else 300)",
+    "new": "150 if large else (1000 if kind == \"line\" else 300)"
+  },
+  {
+    "id": "I30",
+    "description": "Report the highest resolution in each class.",
+    "old": "min(dpi, worst.get(kind, dpi))",
+    "new": "max(dpi, worst.get(kind, dpi))"
+  },
+  {
+    "id": "I31",
+    "description": "Stop jobs exactly at the resolution review boundary.",
+    "old": "worst[kind] * 5 < target * 4",
+    "new": "worst[kind] * 5 <= target * 4"
+  },
+  {
+    "id": "I32",
+    "description": "Apply the thin sheet ink deduction to simplex too.",
+    "old": "sides == 2 and gsm < 100",
+    "new": "gsm < 100"
+  },
+  {
+    "id": "I33",
+    "description": "Reject ink coverage equal to the specified limit.",
+    "old": "sum(case[\"cmyk\"]) > limit",
+    "new": "sum(case[\"cmyk\"]) >= limit"
+  },
+  {
+    "id": "I34",
+    "description": "Omit the second pass review for varnish.",
+    "old": "holds.append(\"second_pass\")",
+    "new": "pass"
+  },
+  {
+    "id": "I35",
+    "description": "Apply the recycled film restriction only to matt film.",
+    "old": "gsm < 150 or stock == \"recycled\"",
+    "new": "gsm < 150 or (stock == \"recycled\" and finish == \"matt_film\")"
+  },
+  {
+    "id": "I36",
+    "description": "Raise minimum lamination weight above 150 gsm.",
+    "old": "if film and (gsm < 150",
+    "new": "if film and (gsm <= 150"
+  },
+  {
+    "id": "I37",
+    "description": "Extend curl review through 250 gsm.",
+    "old": "sides == 1 and gsm < 250",
+    "new": "sides == 1 and gsm <= 250"
+  },
+  {
+    "id": "I38",
+    "description": "Accept uncoated sheets for UV at heavy weights.",
+    "old": "if not coated or gsm < 170:",
+    "new": "if stock == \"recycled\" or gsm < 170:"
+  },
+  {
+    "id": "I39",
+    "description": "Use standard varnish clearance for glued books.",
+    "old": "(50 if glued else 20)",
+    "new": "20"
+  },
+  {
+    "id": "I40",
+    "description": "Apply film scoring to every binding by mistake.",
+    "old": "stitched and (gsm > 150 or film)",
+    "new": "stitched and gsm > 150 or film"
+  },
+  {
+    "id": "I41",
+    "description": "Reject knife clearance at the allowed minimum.",
+    "old": "case[\"knife_gap\"] < 35",
+    "new": "case[\"knife_gap\"] <= 35"
+  },
+  {
+    "id": "I42",
+    "description": "Skip the jig check on die-cut wire jobs.",
+    "old": "if drilled or glued:",
+    "new": "if glued:"
+  },
+  {
+    "id": "I43",
+    "description": "Reserve colour bar space only for two spot inks.",
+    "old": "if case[\"spot_inks\"]:",
+    "new": "if case[\"spot_inks\"] == 2:"
+  },
+  {
+    "id": "I44",
+    "description": "Permit light coated saddle panels across grain.",
+    "old": "stitched and (gsm >= 130 or coated)",
+    "new": "stitched and gsm >= 130"
+  },
+  {
+    "id": "I45",
+    "description": "Prefer rotation on an imposition tie.",
+    "old": "\"turned\" if turned > straight",
+    "new": "\"turned\" if turned >= straight"
+  },
+  {
+    "id": "I46",
+    "description": "Round the digital form count down on repeat forms.",
+    "old": "forms = _ceil(panels, up)",
+    "new": "forms = _ceil(panels, up) if offset else max(1, panels // up)"
+  },
+  {
+    "id": "I47",
+    "description": "Charge setup for only the first spot plate.",
+    "old": "12 * case[\"spot_inks\"]",
+    "new": "12 * min(1, case[\"spot_inks\"])"
+  },
+  {
+    "id": "I48",
+    "description": "Treat cutting and finish spoilage as alternatives.",
+    "old": "if case[\"die_cut\"]:\n            rate += 20",
+    "new": "elif case[\"die_cut\"]:\n            rate += 20"
+  }
+]

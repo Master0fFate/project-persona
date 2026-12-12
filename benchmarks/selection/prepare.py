@@ -3,12 +3,15 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
-from score import TASKS, ARMS, RUNS, read_pool
+from score import TASKS, LARGE_TASKS, ARMS, RUNS, read_pool
 
 
-def prepare(root, check=False):
-    for task in TASKS:
-        case = Path(__file__).parent / 'cases' / task
+def prepare(root, check=False, large=False):
+    base = Path(__file__).parent
+    if large:
+        base = base / "large"
+    for task in (LARGE_TASKS if large else TASKS):
+        case = base / 'cases' / task
         pool = read_pool(case / 'pool.py')
         bundle = {name:(case / name).read_bytes() for name in ('subject.py', 'brief.md')}
         bundle['pool.json'] = (json.dumps(pool, ensure_ascii=False, indent=2)+'\n').encode()
@@ -32,5 +35,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument("--large", action="store_true")
     args = parser.parse_args()
-    prepare(args.directory, args.check)
+    prepare(args.directory, args.check, args.large)

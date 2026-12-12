@@ -1,0 +1,290 @@
+[
+  {
+    "id": "P01",
+    "description": "Use the previous Cedar maximum for the longest side.",
+    "old": "31500, 1750, 3300",
+    "new": "31500, 1700, 3300"
+  },
+  {
+    "id": "P02",
+    "description": "Enter a lower additional unit charge for Kite priority.",
+    "old": "\"priority\": (770, 82)",
+    "new": "\"priority\": (770, 80)"
+  },
+  {
+    "id": "P03",
+    "description": "Copy Cedar's included liability into the Brook tariff.",
+    "old": "6000, 7500, 250000",
+    "new": "6000, 10000, 250000"
+  },
+  {
+    "id": "P04",
+    "description": "Bill island shipments at the regional fuel percentage.",
+    "old": "(540, 20, 850, 2)",
+    "new": "(540, 20, 525, 2)"
+  },
+  {
+    "id": "P05",
+    "description": "Stack the export cutoff adjustment with the express adjustment.",
+    "old": "elif lane == \"export\":\n        cutoff",
+    "new": "if lane == \"export\":\n        cutoff"
+  },
+  {
+    "id": "P06",
+    "description": "Let parcels ready at the cutoff go out the same day.",
+    "old": "case[\"minute\"] >= cutoff",
+    "new": "case[\"minute\"] > cutoff"
+  },
+  {
+    "id": "P07",
+    "description": "Treat Saturday as an ordinary dispatch day.",
+    "old": "if ready % 7 >= 5:",
+    "new": "if ready % 7 > 5:"
+  },
+  {
+    "id": "P08",
+    "description": "Omit priority service from the manual handling delay.",
+    "old": "if manual and service != \"economy\":",
+    "new": "if manual and service == \"express\":"
+  },
+  {
+    "id": "P09",
+    "description": "Start the extra export inspection day at the exact value threshold.",
+    "old": "case[\"value\"] > 150000",
+    "new": "case[\"value\"] >= 150000"
+  },
+  {
+    "id": "P10",
+    "description": "Allow Brook to deliver on Saturdays.",
+    "old": "and case[\"carrier\"] != \"brook\" and case[\"address\"]",
+    "new": "and case[\"address\"]"
+  },
+  {
+    "id": "P11",
+    "description": "Allow Saturday delivery only to homes, excluding lockers.",
+    "old": "case[\"address\"] != \"business\"",
+    "new": "case[\"address\"] == \"home\""
+  },
+  {
+    "id": "P12",
+    "description": "Skip the export volume restriction for economy service.",
+    "old": "if lane == \"export\" or service == \"express\":",
+    "new": "if lane == \"export\" and service != \"economy\" or service == \"express\":"
+  },
+  {
+    "id": "P13",
+    "description": "Give volume customers the domestic divisor bonus on island routes too.",
+    "old": "elif volume_plan and domestic:",
+    "new": "elif volume_plan:"
+  },
+  {
+    "id": "P14",
+    "description": "Apply the express volume divisor directly even when the carrier has a smaller divisor.",
+    "old": "divisor = min(divisor, 4500)",
+    "new": "divisor = 4500"
+  },
+  {
+    "id": "P15",
+    "description": "Bill Kite economy in full kilograms.",
+    "old": "or carrier == \"kite\" else 1000",
+    "new": "or carrier == \"kite\" and service != \"economy\" else 1000"
+  },
+  {
+    "id": "P16",
+    "description": "Classify exactly 15 kg as heavy.",
+    "old": "heavy = actual > 15000",
+    "new": "heavy = actual >= 15000"
+  },
+  {
+    "id": "P17",
+    "description": "Apply bulky handling at the exact girth threshold.",
+    "old": "girth_total > 2400",
+    "new": "girth_total >= 2400"
+  },
+  {
+    "id": "P18",
+    "description": "Wait until declared value exceeds the signature threshold.",
+    "old": "value >= 50000",
+    "new": "value > 50000"
+  },
+  {
+    "id": "P19",
+    "description": "Omit the signature requirement for insured exports.",
+    "old": "        or (lane == \"export\" and case[\"insured\"])\n",
+    "new": ""
+  },
+  {
+    "id": "P20",
+    "description": "Double the maximum cover on chilled goods.",
+    "old": "limit = min(limit, 50000)",
+    "new": "limit = min(limit, 100000)"
+  },
+  {
+    "id": "P21",
+    "description": "Give the cold-chain coverage cap precedence over the locker cap.",
+    "old": "if locker:\n        limit = min(limit, 30000)",
+    "new": "elif locker:\n        limit = min(limit, 30000)"
+  },
+  {
+    "id": "P22",
+    "description": "Reject parcels that weigh exactly the maximum.",
+    "old": "if actual > mass_cap:",
+    "new": "if actual >= mass_cap:"
+  },
+  {
+    "id": "P23",
+    "description": "Refer parcels at exactly twice the carrier mass limit to freight.",
+    "old": "if billed > 2 * mass_cap:",
+    "new": "if billed >= 2 * mass_cap:"
+  },
+  {
+    "id": "P24",
+    "description": "Remove Kite's island express exception.",
+    "old": "and service == \"express\" and carrier != \"kite\":",
+    "new": "and service == \"express\":"
+  },
+  {
+    "id": "P25",
+    "description": "Disallow Brook priority exports alongside economy exports.",
+    "old": "carrier == \"brook\" and service == \"economy\":",
+    "new": "carrier == \"brook\" and service != \"express\":"
+  },
+  {
+    "id": "P26",
+    "description": "Allow Kite express at domestic lockers.",
+    "old": "if not domestic or carrier == \"kite\" and service == \"express\":",
+    "new": "if not domestic:"
+  },
+  {
+    "id": "P27",
+    "description": "Reject a locker parcel at the exact width limit.",
+    "old": "width > 400",
+    "new": "width >= 400"
+  },
+  {
+    "id": "P28",
+    "description": "Use only the sender's signature request for locker refusal.",
+    "old": "if signature:\n            reasons.append(\"HANDOVER\")",
+    "new": "if case[\"signature\"]:\n            reasons.append(\"HANDOVER\")"
+  },
+  {
+    "id": "P29",
+    "description": "Refuse full insurance at the exact coverage ceiling.",
+    "old": "case[\"insured\"] and value > limit",
+    "new": "case[\"insured\"] and value >= limit"
+  },
+  {
+    "id": "P30",
+    "description": "Remove the island battery exemption for Cedar.",
+    "old": "or lane == \"island\" and carrier != \"cedar\"",
+    "new": "or lane == \"island\""
+  },
+  {
+    "id": "P31",
+    "description": "Drop the depot requirement for Brook battery collections.",
+    "old": "        if carrier == \"brook\" and case[\"pickup\"]:\n            reasons.append(\"DEPOT_ONLY\")\n",
+    "new": ""
+  },
+  {
+    "id": "P32",
+    "description": "Omit the Brook export restriction on liquids.",
+    "old": "or locker or lane == \"export\" and carrier == \"brook\"",
+    "new": "or locker"
+  },
+  {
+    "id": "P33",
+    "description": "Allow chilled parcels to use lockers when all other cold-chain checks pass.",
+    "old": "carrier == \"brook\" or locker or account == \"retail\"",
+    "new": "carrier == \"brook\" or account == \"retail\""
+  },
+  {
+    "id": "P34",
+    "description": "Count the days waiting for dispatch against the shelf life.",
+    "old": "timing[\"delivery_in\"] - timing[\"dispatch_in\"] > 2",
+    "new": "timing[\"delivery_in\"] > 2"
+  },
+  {
+    "id": "P35",
+    "description": "Apply the retail island collection exclusion to merchants.",
+    "old": "case[\"pickup\"] and account == \"retail\" and lane == \"island\"",
+    "new": "case[\"pickup\"] and account != \"volume\" and lane == \"island\""
+  },
+  {
+    "id": "P36",
+    "description": "Use a ten percent export discount cap.",
+    "old": "min(discount_bp, 800)",
+    "new": "min(discount_bp, 1000)"
+  },
+  {
+    "id": "P37",
+    "description": "Deny the additional locker discount to volume customers.",
+    "old": "domestic and locker and account != \"retail\"",
+    "new": "domestic and locker and account == \"merchant\""
+  },
+  {
+    "id": "P38",
+    "description": "Let the tube fee replace heavy handling when a heavy parcel is tubular.",
+    "old": "425 if heavy else 0",
+    "new": "425 if heavy and not case[\"tube\"] else 0"
+  },
+  {
+    "id": "P39",
+    "description": "Extend the volume handling reduction to exports.",
+    "old": "if volume_plan and not bulky and lane != \"export\":",
+    "new": "if volume_plan and not bulky:"
+  },
+  {
+    "id": "P40",
+    "description": "Omit the additional island battery charge.",
+    "old": "    if contents == \"battery\" and lane == \"island\":\n        special += 200\n",
+    "new": ""
+  },
+  {
+    "id": "P41",
+    "description": "Compute the collection surcharge from chargeable mass.",
+    "old": "if heavy:\n            pickup += 175",
+    "new": "if billed > 15000:\n            pickup += 175"
+  },
+  {
+    "id": "P42",
+    "description": "Limit Brook's home delivery waiver to metro shipments.",
+    "old": "carrier == \"brook\" and domestic",
+    "new": "carrier == \"brook\" and lane == \"metro\""
+  },
+  {
+    "id": "P43",
+    "description": "Credit express locker deliveries too.",
+    "old": "elif locker and service != \"express\":",
+    "new": "elif locker:"
+  },
+  {
+    "id": "P44",
+    "description": "Require the value to exceed the insured proof waiver threshold.",
+    "old": "value >= 100000 and case[\"insured\"]",
+    "new": "value > 100000 and case[\"insured\"]"
+  },
+  {
+    "id": "P45",
+    "description": "Round down the extra insured value to complete premium blocks.",
+    "old": "_ceil(coverage - included, 10000)",
+    "new": "((coverage - included) // 10000)"
+  },
+  {
+    "id": "P46",
+    "description": "Reduce the insurance rate on all lanes for volume customers.",
+    "old": "if volume_plan and domestic:\n            rate -= 15",
+    "new": "if volume_plan:\n            rate -= 15"
+  },
+  {
+    "id": "P47",
+    "description": "Apply Kite's clearance reduction only on volume contracts.",
+    "old": "carrier == \"kite\" and account != \"retail\":",
+    "new": "carrier == \"kite\" and volume_plan:"
+  },
+  {
+    "id": "P48",
+    "description": "Leave the contents charge out of the island fuel calculation.",
+    "old": "    if lane == \"island\":\n        fuel_base += special\n",
+    "new": ""
+  }
+]
