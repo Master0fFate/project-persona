@@ -40,7 +40,7 @@ This small, synthetic sample measures the contents of QA reports. It does not me
 
 ## Related studies
 
-The [release benchmark](selection/release/README.md) measures time and fault detection when one assistant selects checks for seven programs. The [timed regression comparison](selection/timed/README.md) measures the time to select ten checks and the faults they catch. The [selector development check](selection/development.md) compares two versions on seven public programs.
+The [release benchmark](selection/release/README.md) measures time and fault detection when one assistant selects checks for seven programs. The [timed regression comparison](selection/timed/README.md) gives each program one minute and ten checks. The [selector development checks](selection/development.md) compare the commands alone and test what happens when the inputs arrive in a different order.
 
 The [refactor trial](refactor/README.md) checks complete test suites against 108 deliberate changes in two rounds. The [ten-check comparison](selection/README.md) measures which examples expose real output changes. The [larger follow-up](selection/large/README.md) uses three new programs with more interacting rules.
 

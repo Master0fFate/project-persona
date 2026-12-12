@@ -1,6 +1,6 @@
 # Regression selection for a whole release
 
-The [single-program trial](../timed/README.md) found a faster first pass and fewer detections. In practice, one release can affect several programs. We added a batch command to reuse the same selector across a directory. Does that help an assistant choose checks for a whole release?
+The [first single-program trial](../timed/study.md) found a faster first pass and fewer detections. In practice, one release can affect several programs. We added a batch command to reuse the same selector across a directory. Does that help an assistant choose checks for a whole release?
 
 ## Scope
 

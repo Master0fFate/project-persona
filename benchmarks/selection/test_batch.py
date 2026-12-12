@@ -21,9 +21,9 @@ class Batch(unittest.TestCase):
             (folder/'pool.json').write_text(json.dumps(list(range(10))))
         (self.root/'one'/'keep.json').write_text('[9]')
 
-    def batch(self, *args, valid=True):
+    def batch(self, *args, valid=True, mode='--quick'):
         result = subprocess.run([sys.executable, '-B', str(SCRIPTS/'batch.py'), str(self.root),
-                                 '--budget', '2', '--quick', *args], capture_output=True, text=True,
+                                 '--budget', '2', mode, *args], capture_output=True, text=True,
                                 timeout=20)
         self.assertEqual(result.returncode == 0, valid, result.stderr)
         if not valid:
@@ -38,6 +38,18 @@ class Batch(unittest.TestCase):
         self.assertEqual(result['one'], [9, 5])
         self.assertEqual(len(result['two']), 2)
         self.assertIn(5, result['two'])
+
+    def test_balanced_matches_single_module(self):
+        folder = self.root / 'two'
+        (folder / 'subject.py').write_text('def evaluate(x): return None if x is None else x // 3\n')
+        (folder / 'pool.json').write_text(json.dumps([None, 7, 0, 1, 2, 8]))
+        pick = self.batch(mode='--balanced')
+        solo = subprocess.check_output([sys.executable, '-B', str(SCRIPTS/'replay.py'),
+                                        'subject.py', 'pool.json', '--budget', '2', '--balanced'],
+                                       cwd=folder, stderr=subprocess.PIPE, timeout=20)
+        self.assertEqual(pick['two'], json.loads(solo))
+        self.assertIn(2, pick['two'])  # A zero value is a valid observation.
+        self.assertIn('not allowed', self.batch('--balanced', valid=False))
 
     def test_no_partial_output(self):
         (self.root/'two'/'keep.json').write_text('[true]')

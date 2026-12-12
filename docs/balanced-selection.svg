@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+<title id="title">Faults caught over time</title>
+<desc id="description">Project Persona caught 171 faults in 48.5 seconds. Standard caught 157 faults in 159.8 seconds. Cumulative totals for rail, stock, streaming and water.</desc>
+<rect width="100%" height="100%" fill="#10192D" rx="20"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<text x="32" y="47" fill="#F5F8FF" font-size="27" font-weight="650" text-anchor="start">Faults caught over time</text>
+<text x="966" y="46" fill="#C5D2E8" font-size="18" font-weight="400" text-anchor="end">First selection  ·  10 checks per program</text>
+<path d="M73 380.0H713" stroke="#344561"/>
+<text x="59" y="386.0" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">0</text>
+<path d="M73 310.25H713" stroke="#344561"/>
+<text x="59" y="316.25" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">48</text>
+<path d="M73 240.5H713" stroke="#344561"/>
+<text x="59" y="246.5" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">96</text>
+<path d="M73 170.75H713" stroke="#344561"/>
+<text x="59" y="176.75" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">144</text>
+<path d="M73 101.0H713" stroke="#344561"/>
+<text x="59" y="107.0" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">192</text>
+<path d="M73.0 101V380" stroke="#26364F"/>
+<text x="73.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">0</text>
+<path d="M201.0 101V380" stroke="#26364F"/>
+<text x="201.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">35</text>
+<path d="M329.0 101V380" stroke="#26364F"/>
+<text x="329.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">70</text>
+<path d="M457.0 101V380" stroke="#26364F"/>
+<text x="457.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">105</text>
+<path d="M585.0 101V380" stroke="#26364F"/>
+<text x="585.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">140</text>
+<path d="M713.0 101V380" stroke="#26364F"/>
+<text x="713.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">175</text>
+<text x="393" y="448" fill="#C5D2E8" font-size="18" font-weight="400" text-anchor="middle">Time to choose checks (seconds)</text>
+<path d="M745 100V380" stroke="#344561"/>
+<polyline points="73.0,380.0 117.24,334.95 160.69,269.56 203.61,199.81 250.49,131.52" fill="none" stroke="#8DBBFF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="117.24" cy="334.95" r="7" fill="#8DBBFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="160.69" cy="269.56" r="7" fill="#8DBBFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="203.61" cy="199.81" r="7" fill="#8DBBFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="250.49" cy="131.52" r="7" fill="#8DBBFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="778" cy="121" r="7" fill="#8DBBFF" stroke="#10192D" stroke-width="2"/>
+<text x="796" y="127" fill="#8DBBFF" font-size="19" font-weight="650" text-anchor="start">Project Persona</text>
+<text x="769" y="170" fill="#F5F8FF" font-size="30" font-weight="650" text-anchor="start">171 faults</text>
+<text x="770" y="201" fill="#C5D2E8" font-size="20" font-weight="400" text-anchor="start">48.5 seconds</text>
+<polyline points="73.0,380.0 190.28,339.31 348.6,278.28 505.99,215.8 657.4,151.86" fill="none" stroke="#FFD065" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M190.28 330.31l9 9-9 9-9-9Z" fill="#FFD065" stroke="#10192D" stroke-width="2"/>
+<path d="M348.6 269.28l9 9-9 9-9-9Z" fill="#FFD065" stroke="#10192D" stroke-width="2"/>
+<path d="M505.99 206.8l9 9-9 9-9-9Z" fill="#FFD065" stroke="#10192D" stroke-width="2"/>
+<path d="M657.4 142.86l9 9-9 9-9-9Z" fill="#FFD065" stroke="#10192D" stroke-width="2"/>
+<path d="M778 264l9 9-9 9-9-9Z" fill="#FFD065" stroke="#10192D" stroke-width="2"/>
+<text x="796" y="279" fill="#FFD065" font-size="19" font-weight="650" text-anchor="start">Standard</text>
+<text x="769" y="322" fill="#F5F8FF" font-size="30" font-weight="650" text-anchor="start">157 faults</text>
+<text x="770" y="353" fill="#C5D2E8" font-size="20" font-weight="400" text-anchor="start">159.8 seconds</text>
+</g></svg>

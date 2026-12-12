@@ -86,7 +86,9 @@ One rental check used exactly 60 minutes of downtime. Changing `>= 60` to `> 60`
 
 [Results by program](benchmarks/selection/release/README.md) · [Run the benchmark](benchmarks/selection/release/README.md#reproduce-the-results) · [Selector changes](benchmarks/selection/development.md)
 
-**With one minute per program**, Standard caught more faults in a [separate four-program trial](benchmarks/selection/timed/README.md). Standard caught 164 of 192 and Project Persona caught 152. After review, the scores were 168 and 166.
+**With one minute per program**, Project Persona caught **171 of 192 faults** in 48.5 seconds. Standard caught **157** in 159.8 seconds. Project Persona caught more faults and finished sooner on all four programs. After unrestricted review, both caught 168.
+
+We developed the balanced selector on these public tasks. In the [first trial](benchmarks/selection/timed/study.md), Standard caught 164 and Project Persona caught 152. See the [new time and detection graph](benchmarks/selection/timed/README.md) and [input order checks](benchmarks/selection/development.md#check-the-effect-of-input-order).
 
 **Manual QA planning** took [36% less time](benchmarks/planning/timing/README.md) with Project Persona. Both methods covered every feasible pair of settings across eight plans. Standard took 271.6 seconds and Project Persona took 173.7 seconds.
 
