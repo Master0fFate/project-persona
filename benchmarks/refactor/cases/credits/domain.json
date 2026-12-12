@@ -1,0 +1,16 @@
+{
+  "tier": ["guest", "core", "plus", "premier"],
+  "channel": ["counter", "web", "app"],
+  "regular_cents": {"min": 0, "max": 50000},
+  "sale_cents": {"min": 0, "max": 50000},
+  "excluded_cents": {"min": 0, "max": 50000},
+  "shipping_cents": {"min": 0, "max": 5000},
+  "offer": ["none", "save10", "app8", "club15"],
+  "voucher_kind": ["gift", "promo", "service"],
+  "voucher_cents": {"min": 0, "max": 50000},
+  "days_left": {"min": -30, "max": 365},
+  "point_balance": {"min": 0, "max": 100000},
+  "points_requested": {"min": 0, "max": 100000},
+  "bonus_day": [false, true],
+  "birthday": [false, true]
+}

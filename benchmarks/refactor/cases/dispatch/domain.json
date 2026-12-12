@@ -1,0 +1,17 @@
+{
+  "zone": ["market", "river", "park", "airport"],
+  "job": ["inspection", "seal", "pump", "controls"],
+  "urgency": ["routine", "priority", "outage"],
+  "plan": ["standard", "care"],
+  "received": {"min": 360, "max": 1260},
+  "window": ["day", "late", "anytime"],
+  "packs": {"min": 0, "max": 6},
+  "reserve": {"min": 0, "max": 3},
+  "work_minutes": {"min": 10, "max": 150},
+  "maya_ready": {"min": 360, "max": 1320},
+  "joel_ready": {"min": 360, "max": 1320},
+  "nina_ready": {"min": 360, "max": 1320},
+  "traffic_pct": {"min": 60, "max": 200},
+  "preferred": ["none", "maya", "joel", "nina"],
+  "overhead": [false, true]
+}

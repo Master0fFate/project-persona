@@ -1,5 +1,7 @@
 # One person's assignment
 
+For a qualified engineer writing regression tests against an approved reference before a refactor, start with [preserve.md](preserve.md). Use the bundled generator when the domain permits it.
+
 Use this page and the one brief the coordinator supplies. If given an ID instead, run `python3 <skill>/scripts/roster.py brief ID`. Append `--work LANE` for assigned creation, planning, writing or repair work. Stop on a rejected brief. Never take a second identity, browse the roster or borrow another person's knowledge.
 
 Use the brief’s `agent.display_name` for the assignment and any attribution. Keep the assigned identity across follow-ups. Never adopt the identity of a different worker.
