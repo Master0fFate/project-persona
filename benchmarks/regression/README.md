@@ -1,5 +1,9 @@
 # Can the tests catch a wrong result?
 
+**Later tests with a fixed budget** · [Ten checks per program](../selection/README.md) · [Larger programs](../selection/large/README.md)
+
+## Original test-writing study
+
 Each assistant received a documented, correct Python function and wrote a test suite. A separate scorer ran the tests against an unchanged copy and then against versions with one fault each. Each faulty version has an example input that exposes it. The test authors did not receive these examples or the faulty code.
 
 | Task | Standard | Earlier release | Project Persona |

@@ -37,6 +37,7 @@ Paste this into your agent with a project open.
 | “Plan the smallest version of this idea we can ship.” | A release plan with owners, dependencies and a test for completion. |
 | “Build a return form for a busy stockroom.” | A working form, a task for the picker and a check of the saved result. |
 | “Plan 12 manual checks across these devices and network conditions.” | A set of valid combinations, with any coverage gaps identified. |
+| “Keep ten of these 800 examples for the release check.” | A short list of cases that expose different mistakes, with runnable tests for an approved Python reference. |
 | “Run QA.” | Two or three relevant people check the work. They add a specialist if a question remains open. |
 | “Audit this weekly report before I send it.” | A check of the source figures, the chart and the claim they support. |
 | “Verify yesterday’s fix. Leave the files alone.” | A read-only verdict on the original failure and a nearby case that should still work. |
@@ -52,6 +53,17 @@ For the warehouse task, the requirement is one count per physical carton. Two ca
 | **Sam Rivera** · Test automation lead | Scans A, A, B, A. The saved counts must be **1, 1, 2, 2**. |
 
 Each person has a work history, familiar tools and explicit limits. The picker can test the app. She cannot edit its code. A review stays read-only unless you ask for changes.
+
+<details>
+<summary><strong>How the test selector works</strong></summary>
+
+A buyer has 30 days from delivery to return an item. Two orders arrive on the purchase date. A third arrives five days later. If an engineer starts the clock at purchase, only the third order can expose the mistake. Test the return 29 days after delivery. The approved rule accepts it. The changed rule rejects it.
+
+The [selector](skills/project-persona/references/replay.md) tries small changes to a trusted Python function. A test author can add mistakes like this wrong date. The tool finds which examples expose each change, groups duplicate effects and looks for a small set that catches different errors. You can reserve checks for known failures.
+
+> Use Project Persona. Pick ten cases from this pool. Keep the two customer incidents. Check the interaction between the deadline and the refund. Generate tests against the approved version, then run them on the new one.
+
+</details>
 
 ## Benchmark
 

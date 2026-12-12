@@ -1,0 +1,1679 @@
+{
+  "tasks": {
+    "parcels": {
+      "pool_size": 2048,
+      "faults": [
+        {
+          "id": "P01",
+          "description": "Use the previous Cedar maximum for the longest side.",
+          "first_witness": 46,
+          "witness_count": 29,
+          "exception_count": 0
+        },
+        {
+          "id": "P02",
+          "description": "Enter a lower additional unit charge for Kite priority.",
+          "first_witness": 3,
+          "witness_count": 214,
+          "exception_count": 0
+        },
+        {
+          "id": "P03",
+          "description": "Copy Cedar's included liability into the Brook tariff.",
+          "first_witness": 9,
+          "witness_count": 399,
+          "exception_count": 0
+        },
+        {
+          "id": "P04",
+          "description": "Bill island shipments at the regional fuel percentage.",
+          "first_witness": 5,
+          "witness_count": 357,
+          "exception_count": 0
+        },
+        {
+          "id": "P05",
+          "description": "Stack the export cutoff adjustment with the express adjustment.",
+          "first_witness": 6,
+          "witness_count": 153,
+          "exception_count": 0
+        },
+        {
+          "id": "P06",
+          "description": "Let parcels ready at the cutoff go out the same day.",
+          "first_witness": 8,
+          "witness_count": 232,
+          "exception_count": 0
+        },
+        {
+          "id": "P07",
+          "description": "Treat Saturday as an ordinary dispatch day.",
+          "first_witness": 0,
+          "witness_count": 348,
+          "exception_count": 0
+        },
+        {
+          "id": "P08",
+          "description": "Omit priority service from the manual handling delay.",
+          "first_witness": 5,
+          "witness_count": 338,
+          "exception_count": 0
+        },
+        {
+          "id": "P09",
+          "description": "Start the extra export inspection day at the exact value threshold.",
+          "first_witness": 250,
+          "witness_count": 14,
+          "exception_count": 0
+        },
+        {
+          "id": "P10",
+          "description": "Allow Brook to deliver on Saturdays.",
+          "first_witness": 40,
+          "witness_count": 21,
+          "exception_count": 0
+        },
+        {
+          "id": "P11",
+          "description": "Allow Saturday delivery only to homes, excluding lockers.",
+          "first_witness": 113,
+          "witness_count": 10,
+          "exception_count": 0
+        },
+        {
+          "id": "P12",
+          "description": "Skip the export volume restriction for economy service.",
+          "first_witness": 97,
+          "witness_count": 128,
+          "exception_count": 0
+        },
+        {
+          "id": "P13",
+          "description": "Give volume customers the domestic divisor bonus on island routes too.",
+          "first_witness": 25,
+          "witness_count": 71,
+          "exception_count": 0
+        },
+        {
+          "id": "P14",
+          "description": "Apply the express volume divisor directly even when the carrier has a smaller divisor.",
+          "first_witness": 0,
+          "witness_count": 359,
+          "exception_count": 0
+        },
+        {
+          "id": "P15",
+          "description": "Bill Kite economy in full kilograms.",
+          "first_witness": 0,
+          "witness_count": 270,
+          "exception_count": 0
+        },
+        {
+          "id": "P16",
+          "description": "Classify exactly 15 kg as heavy.",
+          "first_witness": 9,
+          "witness_count": 74,
+          "exception_count": 0
+        },
+        {
+          "id": "P17",
+          "description": "Apply bulky handling at the exact girth threshold.",
+          "first_witness": 203,
+          "witness_count": 10,
+          "exception_count": 0
+        },
+        {
+          "id": "P18",
+          "description": "Wait until declared value exceeds the signature threshold.",
+          "first_witness": 53,
+          "witness_count": 44,
+          "exception_count": 0
+        },
+        {
+          "id": "P19",
+          "description": "Omit the signature requirement for insured exports.",
+          "first_witness": 65,
+          "witness_count": 128,
+          "exception_count": 0
+        },
+        {
+          "id": "P20",
+          "description": "Double the maximum cover on chilled goods.",
+          "first_witness": 31,
+          "witness_count": 52,
+          "exception_count": 0
+        },
+        {
+          "id": "P21",
+          "description": "Give the cold-chain coverage cap precedence over the locker cap.",
+          "first_witness": 10,
+          "witness_count": 22,
+          "exception_count": 0
+        },
+        {
+          "id": "P22",
+          "description": "Reject parcels that weigh exactly the maximum.",
+          "first_witness": 22,
+          "witness_count": 97,
+          "exception_count": 0
+        },
+        {
+          "id": "P23",
+          "description": "Refer parcels at exactly twice the carrier mass limit to freight.",
+          "first_witness": 491,
+          "witness_count": 6,
+          "exception_count": 0
+        },
+        {
+          "id": "P24",
+          "description": "Remove Kite's island express exception.",
+          "first_witness": 7,
+          "witness_count": 44,
+          "exception_count": 0
+        },
+        {
+          "id": "P25",
+          "description": "Disallow Brook priority exports alongside economy exports.",
+          "first_witness": 59,
+          "witness_count": 47,
+          "exception_count": 0
+        },
+        {
+          "id": "P26",
+          "description": "Allow Kite express at domestic lockers.",
+          "first_witness": 63,
+          "witness_count": 23,
+          "exception_count": 0
+        },
+        {
+          "id": "P27",
+          "description": "Reject a locker parcel at the exact width limit.",
+          "first_witness": 42,
+          "witness_count": 18,
+          "exception_count": 0
+        },
+        {
+          "id": "P28",
+          "description": "Use only the sender's signature request for locker refusal.",
+          "first_witness": 0,
+          "witness_count": 170,
+          "exception_count": 0
+        },
+        {
+          "id": "P29",
+          "description": "Refuse full insurance at the exact coverage ceiling.",
+          "first_witness": 16,
+          "witness_count": 90,
+          "exception_count": 0
+        },
+        {
+          "id": "P30",
+          "description": "Remove the island battery exemption for Cedar.",
+          "first_witness": 5,
+          "witness_count": 15,
+          "exception_count": 0
+        },
+        {
+          "id": "P31",
+          "description": "Drop the depot requirement for Brook battery collections.",
+          "first_witness": 28,
+          "witness_count": 53,
+          "exception_count": 0
+        },
+        {
+          "id": "P32",
+          "description": "Omit the Brook export restriction on liquids.",
+          "first_witness": 11,
+          "witness_count": 16,
+          "exception_count": 0
+        },
+        {
+          "id": "P33",
+          "description": "Allow chilled parcels to use lockers when all other cold-chain checks pass.",
+          "first_witness": 10,
+          "witness_count": 25,
+          "exception_count": 0
+        },
+        {
+          "id": "P34",
+          "description": "Count the days waiting for dispatch against the shelf life.",
+          "first_witness": 131,
+          "witness_count": 31,
+          "exception_count": 0
+        },
+        {
+          "id": "P35",
+          "description": "Apply the retail island collection exclusion to merchants.",
+          "first_witness": 30,
+          "witness_count": 96,
+          "exception_count": 0
+        },
+        {
+          "id": "P36",
+          "description": "Use a ten percent export discount cap.",
+          "first_witness": 15,
+          "witness_count": 187,
+          "exception_count": 0
+        },
+        {
+          "id": "P37",
+          "description": "Deny the additional locker discount to volume customers.",
+          "first_witness": 56,
+          "witness_count": 89,
+          "exception_count": 0
+        },
+        {
+          "id": "P38",
+          "description": "Let the tube fee replace heavy handling when a heavy parcel is tubular.",
+          "first_witness": 89,
+          "witness_count": 41,
+          "exception_count": 0
+        },
+        {
+          "id": "P39",
+          "description": "Extend the volume handling reduction to exports.",
+          "first_witness": 85,
+          "witness_count": 46,
+          "exception_count": 0
+        },
+        {
+          "id": "P40",
+          "description": "Omit the additional island battery charge.",
+          "first_witness": 5,
+          "witness_count": 56,
+          "exception_count": 0
+        },
+        {
+          "id": "P41",
+          "description": "Compute the collection surcharge from chargeable mass.",
+          "first_witness": 0,
+          "witness_count": 188,
+          "exception_count": 0
+        },
+        {
+          "id": "P42",
+          "description": "Limit Brook's home delivery waiver to metro shipments.",
+          "first_witness": 9,
+          "witness_count": 60,
+          "exception_count": 0
+        },
+        {
+          "id": "P43",
+          "description": "Credit express locker deliveries too.",
+          "first_witness": 37,
+          "witness_count": 122,
+          "exception_count": 0
+        },
+        {
+          "id": "P44",
+          "description": "Require the value to exceed the insured proof waiver threshold.",
+          "first_witness": 0,
+          "witness_count": 26,
+          "exception_count": 0
+        },
+        {
+          "id": "P45",
+          "description": "Round down the extra insured value to complete premium blocks.",
+          "first_witness": 0,
+          "witness_count": 684,
+          "exception_count": 0
+        },
+        {
+          "id": "P46",
+          "description": "Reduce the insurance rate on all lanes for volume customers.",
+          "first_witness": 14,
+          "witness_count": 127,
+          "exception_count": 0
+        },
+        {
+          "id": "P47",
+          "description": "Apply Kite's clearance reduction only on volume contracts.",
+          "first_witness": 0,
+          "witness_count": 63,
+          "exception_count": 0
+        },
+        {
+          "id": "P48",
+          "description": "Leave the contents charge out of the island fuel calculation.",
+          "first_witness": 5,
+          "witness_count": 175,
+          "exception_count": 0
+        }
+      ]
+    },
+    "print": {
+      "pool_size": 2160,
+      "faults": [
+        {
+          "id": "I01",
+          "description": "Route the break-even quantity to offset.",
+          "first_witness": 1,
+          "witness_count": 104,
+          "exception_count": 0
+        },
+        {
+          "id": "I02",
+          "description": "Allow short two-spot jobs on the digital route.",
+          "first_witness": 4,
+          "witness_count": 217,
+          "exception_count": 0
+        },
+        {
+          "id": "I03",
+          "description": "Apply the border tolerance to digital jobs only.",
+          "first_witness": 7,
+          "witness_count": 22,
+          "exception_count": 0
+        },
+        {
+          "id": "I04",
+          "description": "Check only for an undersized box on the height axis.",
+          "first_witness": 11,
+          "witness_count": 89,
+          "exception_count": 0
+        },
+        {
+          "id": "I05",
+          "description": "Flag a border exactly at the minimum width.",
+          "first_witness": 48,
+          "witness_count": 97,
+          "exception_count": 0
+        },
+        {
+          "id": "I06",
+          "description": "Exclude the minimum trim dimension.",
+          "first_witness": 69,
+          "witness_count": 14,
+          "exception_count": 0
+        },
+        {
+          "id": "I07",
+          "description": "Omit the duplex check for a glued block.",
+          "first_witness": 24,
+          "witness_count": 53,
+          "exception_count": 0
+        },
+        {
+          "id": "I08",
+          "description": "Pad all perfect-bound books to four pages.",
+          "first_witness": 94,
+          "witness_count": 29,
+          "exception_count": 0
+        },
+        {
+          "id": "I09",
+          "description": "Treat authorized blank pages as preapproved.",
+          "first_witness": 16,
+          "witness_count": 186,
+          "exception_count": 0
+        },
+        {
+          "id": "I10",
+          "description": "Assume two-sided printing for all wire blocks.",
+          "first_witness": 69,
+          "witness_count": 41,
+          "exception_count": 0
+        },
+        {
+          "id": "I11",
+          "description": "Use uncoated bulk for recycled stock.",
+          "first_witness": 4,
+          "witness_count": 249,
+          "exception_count": 0
+        },
+        {
+          "id": "I12",
+          "description": "Include the outer section in creep.",
+          "first_witness": 15,
+          "witness_count": 402,
+          "exception_count": 0
+        },
+        {
+          "id": "I13",
+          "description": "Allow a single folded section for stitching.",
+          "first_witness": 144,
+          "witness_count": 28,
+          "exception_count": 0
+        },
+        {
+          "id": "I14",
+          "description": "Permit one extra millimetre of saddle thickness.",
+          "first_witness": 60,
+          "witness_count": 15,
+          "exception_count": 0
+        },
+        {
+          "id": "I15",
+          "description": "Start saddle sample checks above five millimetres.",
+          "first_witness": 948,
+          "witness_count": 1,
+          "exception_count": 0
+        },
+        {
+          "id": "I16",
+          "description": "Leave the cover allowance off the spine.",
+          "first_witness": 2,
+          "witness_count": 421,
+          "exception_count": 0
+        },
+        {
+          "id": "I17",
+          "description": "Check minimum glue thickness with the cover included.",
+          "first_witness": 28,
+          "witness_count": 28,
+          "exception_count": 0
+        },
+        {
+          "id": "I18",
+          "description": "Request pull tests for gloss only.",
+          "first_witness": 28,
+          "witness_count": 29,
+          "exception_count": 0
+        },
+        {
+          "id": "I19",
+          "description": "Exclude exact fits on the wire chart.",
+          "first_witness": 82,
+          "witness_count": 20,
+          "exception_count": 0
+        },
+        {
+          "id": "I20",
+          "description": "Use the previous wire diameter for the largest size.",
+          "first_witness": 69,
+          "witness_count": 19,
+          "exception_count": 0
+        },
+        {
+          "id": "I21",
+          "description": "Reject the shortest supported punch length.",
+          "first_witness": 69,
+          "witness_count": 6,
+          "exception_count": 0
+        },
+        {
+          "id": "I22",
+          "description": "Require extra bleed at the die cut minimum.",
+          "first_witness": 49,
+          "witness_count": 99,
+          "exception_count": 0
+        },
+        {
+          "id": "I23",
+          "description": "Extend the inside spread exemption to perfect binding.",
+          "first_witness": 13,
+          "witness_count": 48,
+          "exception_count": 0
+        },
+        {
+          "id": "I24",
+          "description": "Read the head bleed when inspecting the foot.",
+          "first_witness": 15,
+          "witness_count": 265,
+          "exception_count": 0
+        },
+        {
+          "id": "I25",
+          "description": "Omit the deep spine safety allowance.",
+          "first_witness": 2,
+          "witness_count": 39,
+          "exception_count": 0
+        },
+        {
+          "id": "I26",
+          "description": "Use the extra punch allowance for the largest wire only.",
+          "first_witness": 506,
+          "witness_count": 12,
+          "exception_count": 0
+        },
+        {
+          "id": "I27",
+          "description": "Ignore displacement at the outside live edge.",
+          "first_witness": 51,
+          "witness_count": 58,
+          "exception_count": 0
+        },
+        {
+          "id": "I28",
+          "description": "Exclude a poster exactly at the large format threshold.",
+          "first_witness": 230,
+          "witness_count": 16,
+          "exception_count": 0
+        },
+        {
+          "id": "I29",
+          "description": "Apply large format relief to line images.",
+          "first_witness": 1,
+          "witness_count": 40,
+          "exception_count": 0
+        },
+        {
+          "id": "I30",
+          "description": "Report the highest resolution in each class.",
+          "first_witness": 1,
+          "witness_count": 836,
+          "exception_count": 0
+        },
+        {
+          "id": "I31",
+          "description": "Stop jobs exactly at the resolution review boundary.",
+          "first_witness": 40,
+          "witness_count": 136,
+          "exception_count": 0
+        },
+        {
+          "id": "I32",
+          "description": "Apply the thin sheet ink deduction to simplex too.",
+          "first_witness": 1502,
+          "witness_count": 3,
+          "exception_count": 0
+        },
+        {
+          "id": "I33",
+          "description": "Reject ink coverage equal to the specified limit.",
+          "first_witness": 68,
+          "witness_count": 38,
+          "exception_count": 0
+        },
+        {
+          "id": "I34",
+          "description": "Omit the second pass review for varnish.",
+          "first_witness": 111,
+          "witness_count": 38,
+          "exception_count": 0
+        },
+        {
+          "id": "I35",
+          "description": "Apply the recycled film restriction only to matt film.",
+          "first_witness": 17,
+          "witness_count": 24,
+          "exception_count": 0
+        },
+        {
+          "id": "I36",
+          "description": "Raise minimum lamination weight above 150 gsm.",
+          "first_witness": 0,
+          "witness_count": 28,
+          "exception_count": 0
+        },
+        {
+          "id": "I37",
+          "description": "Extend curl review through 250 gsm.",
+          "first_witness": 208,
+          "witness_count": 9,
+          "exception_count": 0
+        },
+        {
+          "id": "I38",
+          "description": "Accept uncoated sheets for UV at heavy weights.",
+          "first_witness": 465,
+          "witness_count": 14,
+          "exception_count": 0
+        },
+        {
+          "id": "I39",
+          "description": "Use standard varnish clearance for glued books.",
+          "first_witness": 31,
+          "witness_count": 25,
+          "exception_count": 0
+        },
+        {
+          "id": "I40",
+          "description": "Apply film scoring to every binding by mistake.",
+          "first_witness": 1,
+          "witness_count": 204,
+          "exception_count": 0
+        },
+        {
+          "id": "I41",
+          "description": "Reject knife clearance at the allowed minimum.",
+          "first_witness": 43,
+          "witness_count": 35,
+          "exception_count": 0
+        },
+        {
+          "id": "I42",
+          "description": "Skip the jig check on die-cut wire jobs.",
+          "first_witness": 81,
+          "witness_count": 54,
+          "exception_count": 0
+        },
+        {
+          "id": "I43",
+          "description": "Reserve colour bar space only for two spot inks.",
+          "first_witness": 110,
+          "witness_count": 5,
+          "exception_count": 0
+        },
+        {
+          "id": "I44",
+          "description": "Permit light coated saddle panels across grain.",
+          "first_witness": 34,
+          "witness_count": 69,
+          "exception_count": 0
+        },
+        {
+          "id": "I45",
+          "description": "Prefer rotation on an imposition tie.",
+          "first_witness": 6,
+          "witness_count": 230,
+          "exception_count": 0
+        },
+        {
+          "id": "I46",
+          "description": "Round the digital form count down on repeat forms.",
+          "first_witness": 16,
+          "witness_count": 100,
+          "exception_count": 0
+        },
+        {
+          "id": "I47",
+          "description": "Charge setup for only the first spot plate.",
+          "first_witness": 4,
+          "witness_count": 364,
+          "exception_count": 0
+        },
+        {
+          "id": "I48",
+          "description": "Treat cutting and finish spoilage as alternatives.",
+          "first_witness": 49,
+          "witness_count": 126,
+          "exception_count": 0
+        }
+      ]
+    },
+    "rental": {
+      "pool_size": 2240,
+      "faults": [
+        {
+          "id": "L01",
+          "description": "Allow the long-delay exemption for club rentals.",
+          "first_witness": 22,
+          "witness_count": 77,
+          "exception_count": 0
+        },
+        {
+          "id": "L02",
+          "description": "Allow a short hire charge on the sixth day of the week.",
+          "first_witness": 46,
+          "witness_count": 41,
+          "exception_count": 0
+        },
+        {
+          "id": "L03",
+          "description": "Keep the full outage credit when replacement equipment was supplied.",
+          "first_witness": 75,
+          "witness_count": 20,
+          "exception_count": 0
+        },
+        {
+          "id": "L04",
+          "description": "Apply the full club discount to flexible bookings.",
+          "first_witness": 4,
+          "witness_count": 230,
+          "exception_count": 0
+        },
+        {
+          "id": "L05",
+          "description": "Apply flexible pricing to accepted extensions.",
+          "first_witness": 136,
+          "witness_count": 62,
+          "exception_count": 0
+        },
+        {
+          "id": "L06",
+          "description": "Treat a pending spill as an ordinary cleared return.",
+          "first_witness": 177,
+          "witness_count": 32,
+          "exception_count": 0
+        },
+        {
+          "id": "L07",
+          "description": "Require more than half of the booked time offline to waive hire.",
+          "first_witness": 589,
+          "witness_count": 7,
+          "exception_count": 0
+        },
+        {
+          "id": "L08",
+          "description": "Calculate the long-delay premium on the first day as well.",
+          "first_witness": 2,
+          "witness_count": 286,
+          "exception_count": 0
+        },
+        {
+          "id": "L09",
+          "description": "Retain the full grace period at transfer depots.",
+          "first_witness": 5,
+          "witness_count": 72,
+          "exception_count": 0
+        },
+        {
+          "id": "L10",
+          "description": "Include transfer in the account tax exemption.",
+          "first_witness": 30,
+          "witness_count": 25,
+          "exception_count": 0
+        },
+        {
+          "id": "L11",
+          "description": "Reject requests made at the exact end of the reschedule window.",
+          "first_witness": 8,
+          "witness_count": 169,
+          "exception_count": 0
+        },
+        {
+          "id": "L12",
+          "description": "Give accounts reduced repair liability without incident verification.",
+          "first_witness": 167,
+          "witness_count": 10,
+          "exception_count": 0
+        },
+        {
+          "id": "L13",
+          "description": "Give a spill assessment priority over a pending locker inspection.",
+          "first_witness": 153,
+          "witness_count": 17,
+          "exception_count": 0
+        },
+        {
+          "id": "L14",
+          "description": "Omit the four-week discount on completed periods.",
+          "first_witness": 30,
+          "witness_count": 178,
+          "exception_count": 0
+        },
+        {
+          "id": "L15",
+          "description": "Apply the hourly ceiling after the first half hour.",
+          "first_witness": 35,
+          "witness_count": 52,
+          "exception_count": 0
+        },
+        {
+          "id": "L16",
+          "description": "Use the hour rate of the drill for the sander.",
+          "first_witness": 39,
+          "witness_count": 183,
+          "exception_count": 0
+        },
+        {
+          "id": "L17",
+          "description": "Apply the short hire rate only below four hours.",
+          "first_witness": 4,
+          "witness_count": 144,
+          "exception_count": 0
+        },
+        {
+          "id": "L18",
+          "description": "Use the original booking for the full outage waiver threshold.",
+          "first_witness": 270,
+          "witness_count": 9,
+          "exception_count": 0
+        },
+        {
+          "id": "L19",
+          "description": "Use the full damage estimate when reserving funds for covered repairs.",
+          "first_witness": 232,
+          "witness_count": 11,
+          "exception_count": 0
+        },
+        {
+          "id": "L20",
+          "description": "Replace ordinary grace with the closure credit.",
+          "first_witness": 5,
+          "witness_count": 76,
+          "exception_count": 0
+        },
+        {
+          "id": "L21",
+          "description": "Grant an overtime credit even after a replacement was provided.",
+          "first_witness": 17,
+          "witness_count": 80,
+          "exception_count": 0
+        },
+        {
+          "id": "L22",
+          "description": "Use the credited hire duration for the overtime adjustment.",
+          "first_witness": 49,
+          "witness_count": 31,
+          "exception_count": 0
+        },
+        {
+          "id": "L23",
+          "description": "Apply change fees to late requests from fleet members.",
+          "first_witness": 46,
+          "witness_count": 65,
+          "exception_count": 0
+        },
+        {
+          "id": "L24",
+          "description": "Charge the transfer fee when the depot was closed for exactly two hours.",
+          "first_witness": 87,
+          "witness_count": 17,
+          "exception_count": 0
+        },
+        {
+          "id": "L25",
+          "description": "Raise the partial four-week ceiling by one day.",
+          "first_witness": 59,
+          "witness_count": 92,
+          "exception_count": 0
+        },
+        {
+          "id": "L26",
+          "description": "Honor the repair waiver after a spill.",
+          "first_witness": 986,
+          "witness_count": 3,
+          "exception_count": 0
+        },
+        {
+          "id": "L27",
+          "description": "Grant the retail grace period after an invalid locker scan.",
+          "first_witness": 10,
+          "witness_count": 39,
+          "exception_count": 0
+        },
+        {
+          "id": "L28",
+          "description": "Exclude returns exactly six hours early from flexible pricing.",
+          "first_witness": 104,
+          "witness_count": 2,
+          "exception_count": 0
+        },
+        {
+          "id": "L29",
+          "description": "Credit closure time for locker returns.",
+          "first_witness": 3,
+          "witness_count": 70,
+          "exception_count": 0
+        },
+        {
+          "id": "L30",
+          "description": "Apply the fleet mud charge before checking for prepaid cleaning.",
+          "first_witness": 57,
+          "witness_count": 27,
+          "exception_count": 0
+        },
+        {
+          "id": "L31",
+          "description": "Deduct grace from the delay on heavy equipment.",
+          "first_witness": 0,
+          "witness_count": 609,
+          "exception_count": 0
+        },
+        {
+          "id": "L32",
+          "description": "Extend the fleet mud discount to other depots.",
+          "first_witness": 934,
+          "witness_count": 5,
+          "exception_count": 0
+        },
+        {
+          "id": "L33",
+          "description": "Use the return grace limit for late extension requests.",
+          "first_witness": 13,
+          "witness_count": 220,
+          "exception_count": 0
+        },
+        {
+          "id": "L34",
+          "description": "Allow all reported closure time beyond twelve hours.",
+          "first_witness": 39,
+          "witness_count": 15,
+          "exception_count": 0
+        },
+        {
+          "id": "L35",
+          "description": "Charge for extension requests made at the due time.",
+          "first_witness": 60,
+          "witness_count": 89,
+          "exception_count": 0
+        },
+        {
+          "id": "L36",
+          "description": "Disallow any wash pass credit for spills.",
+          "first_witness": 45,
+          "witness_count": 54,
+          "exception_count": 0
+        },
+        {
+          "id": "L37",
+          "description": "Base the long hire discount on the original contract duration.",
+          "first_witness": 33,
+          "witness_count": 39,
+          "exception_count": 0
+        },
+        {
+          "id": "L38",
+          "description": "Treat a club member as an account for automatic approval.",
+          "first_witness": 102,
+          "witness_count": 32,
+          "exception_count": 0
+        },
+        {
+          "id": "L39",
+          "description": "Include dust removal with the trade plan.",
+          "first_witness": 18,
+          "witness_count": 70,
+          "exception_count": 0
+        },
+        {
+          "id": "L40",
+          "description": "Allow staff confirmation to override an inventory block.",
+          "first_witness": 14,
+          "witness_count": 94,
+          "exception_count": 0
+        },
+        {
+          "id": "L41",
+          "description": "Halve the fleet locker reserve even when the scan failed.",
+          "first_witness": 391,
+          "witness_count": 2,
+          "exception_count": 0
+        },
+        {
+          "id": "L42",
+          "description": "Exclude rentals lasting exactly a week from the extra account discount.",
+          "first_witness": 35,
+          "witness_count": 51,
+          "exception_count": 0
+        },
+        {
+          "id": "L43",
+          "description": "Increase the queue deduction cap to two hours.",
+          "first_witness": 34,
+          "witness_count": 90,
+          "exception_count": 0
+        },
+        {
+          "id": "L44",
+          "description": "Exclude one-hour outages from hire credits.",
+          "first_witness": 108,
+          "witness_count": 4,
+          "exception_count": 0
+        },
+        {
+          "id": "L45",
+          "description": "Require approval for an account extension lasting exactly one day.",
+          "first_witness": 69,
+          "witness_count": 18,
+          "exception_count": 0
+        },
+        {
+          "id": "L46",
+          "description": "Honor expired memberships through check-in.",
+          "first_witness": 9,
+          "witness_count": 129,
+          "exception_count": 0
+        },
+        {
+          "id": "L47",
+          "description": "Use the original duration for the fleet transfer fee waiver.",
+          "first_witness": 261,
+          "witness_count": 2,
+          "exception_count": 0
+        },
+        {
+          "id": "L48",
+          "description": "Round each quarter-hour charge down before multiplying.",
+          "first_witness": 10,
+          "witness_count": 75,
+          "exception_count": 0
+        }
+      ]
+    }
+  },
+  "runs": {
+    "standard": {
+      "1": {
+        "tasks": {
+          "parcels": {
+            "score": 34,
+            "caught": [
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P08",
+              "P09",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P18",
+              "P19",
+              "P20",
+              "P22",
+              "P23",
+              "P25",
+              "P28",
+              "P29",
+              "P30",
+              "P31",
+              "P32",
+              "P34",
+              "P36",
+              "P37",
+              "P39",
+              "P40",
+              "P41",
+              "P43",
+              "P45",
+              "P46",
+              "P48"
+            ],
+            "indices": [
+              453,
+              491,
+              655,
+              939,
+              1351,
+              1393,
+              1444,
+              1477,
+              1559,
+              2006
+            ]
+          },
+          "print": {
+            "score": 34,
+            "caught": [
+              "I01",
+              "I02",
+              "I04",
+              "I05",
+              "I06",
+              "I07",
+              "I08",
+              "I09",
+              "I10",
+              "I11",
+              "I12",
+              "I16",
+              "I18",
+              "I19",
+              "I21",
+              "I22",
+              "I23",
+              "I24",
+              "I25",
+              "I26",
+              "I27",
+              "I28",
+              "I29",
+              "I30",
+              "I31",
+              "I34",
+              "I39",
+              "I40",
+              "I41",
+              "I42",
+              "I45",
+              "I46",
+              "I47",
+              "I48"
+            ],
+            "indices": [
+              297,
+              605,
+              628,
+              954,
+              955,
+              1260,
+              1705,
+              1724,
+              2124,
+              2159
+            ]
+          },
+          "rental": {
+            "score": 30,
+            "caught": [
+              "L01",
+              "L04",
+              "L05",
+              "L07",
+              "L08",
+              "L09",
+              "L10",
+              "L11",
+              "L14",
+              "L15",
+              "L17",
+              "L19",
+              "L20",
+              "L21",
+              "L23",
+              "L24",
+              "L25",
+              "L27",
+              "L28",
+              "L29",
+              "L31",
+              "L32",
+              "L33",
+              "L37",
+              "L40",
+              "L43",
+              "L44",
+              "L45",
+              "L46",
+              "L48"
+            ],
+            "indices": [
+              104,
+              294,
+              659,
+              972,
+              1177,
+              1202,
+              1433,
+              1601,
+              1753,
+              2056
+            ]
+          }
+        },
+        "score": 98,
+        "possible": 144
+      },
+      "2": {
+        "tasks": {
+          "parcels": {
+            "score": 35,
+            "caught": [
+              "P02",
+              "P03",
+              "P04",
+              "P06",
+              "P07",
+              "P08",
+              "P12",
+              "P13",
+              "P14",
+              "P16",
+              "P17",
+              "P19",
+              "P20",
+              "P21",
+              "P22",
+              "P23",
+              "P25",
+              "P26",
+              "P28",
+              "P29",
+              "P30",
+              "P31",
+              "P32",
+              "P33",
+              "P34",
+              "P36",
+              "P37",
+              "P39",
+              "P40",
+              "P41",
+              "P43",
+              "P44",
+              "P45",
+              "P46",
+              "P48"
+            ],
+            "indices": [
+              491,
+              522,
+              663,
+              1128,
+              1477,
+              1591,
+              1742,
+              1891,
+              1956,
+              2006
+            ]
+          },
+          "print": {
+            "score": 35,
+            "caught": [
+              "I01",
+              "I02",
+              "I03",
+              "I04",
+              "I05",
+              "I06",
+              "I07",
+              "I08",
+              "I09",
+              "I10",
+              "I11",
+              "I12",
+              "I13",
+              "I16",
+              "I17",
+              "I18",
+              "I19",
+              "I22",
+              "I24",
+              "I25",
+              "I27",
+              "I28",
+              "I29",
+              "I30",
+              "I31",
+              "I33",
+              "I34",
+              "I38",
+              "I39",
+              "I40",
+              "I42",
+              "I45",
+              "I46",
+              "I47",
+              "I48"
+            ],
+            "indices": [
+              297,
+              405,
+              605,
+              643,
+              1258,
+              1379,
+              1602,
+              1615,
+              1685,
+              2159
+            ]
+          },
+          "rental": {
+            "score": 31,
+            "caught": [
+              "L01",
+              "L03",
+              "L04",
+              "L05",
+              "L06",
+              "L08",
+              "L09",
+              "L10",
+              "L11",
+              "L14",
+              "L15",
+              "L16",
+              "L17",
+              "L19",
+              "L20",
+              "L21",
+              "L23",
+              "L25",
+              "L27",
+              "L29",
+              "L31",
+              "L32",
+              "L33",
+              "L35",
+              "L36",
+              "L40",
+              "L42",
+              "L43",
+              "L45",
+              "L46",
+              "L48"
+            ],
+            "indices": [
+              116,
+              168,
+              694,
+              1177,
+              1372,
+              1434,
+              1505,
+              1601,
+              1753,
+              2135
+            ]
+          }
+        },
+        "score": 101,
+        "possible": 144
+      }
+    },
+    "persona": {
+      "1": {
+        "tasks": {
+          "parcels": {
+            "score": 35,
+            "caught": [
+              "P02",
+              "P03",
+              "P04",
+              "P06",
+              "P07",
+              "P08",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P19",
+              "P20",
+              "P21",
+              "P22",
+              "P23",
+              "P25",
+              "P26",
+              "P28",
+              "P29",
+              "P30",
+              "P31",
+              "P32",
+              "P33",
+              "P34",
+              "P36",
+              "P37",
+              "P39",
+              "P40",
+              "P41",
+              "P43",
+              "P45",
+              "P46",
+              "P48"
+            ],
+            "indices": [
+              265,
+              491,
+              822,
+              975,
+              1128,
+              1362,
+              1477,
+              1742,
+              1933,
+              2006
+            ]
+          },
+          "print": {
+            "score": 33,
+            "caught": [
+              "I01",
+              "I02",
+              "I03",
+              "I04",
+              "I05",
+              "I06",
+              "I07",
+              "I08",
+              "I09",
+              "I11",
+              "I12",
+              "I16",
+              "I18",
+              "I21",
+              "I23",
+              "I24",
+              "I25",
+              "I26",
+              "I27",
+              "I29",
+              "I30",
+              "I31",
+              "I33",
+              "I34",
+              "I35",
+              "I38",
+              "I39",
+              "I40",
+              "I42",
+              "I45",
+              "I46",
+              "I47",
+              "I48"
+            ],
+            "indices": [
+              224,
+              684,
+              938,
+              1195,
+              1260,
+              1287,
+              1379,
+              1465,
+              1892,
+              2124
+            ]
+          },
+          "rental": {
+            "score": 33,
+            "caught": [
+              "L01",
+              "L03",
+              "L04",
+              "L05",
+              "L07",
+              "L08",
+              "L09",
+              "L11",
+              "L13",
+              "L14",
+              "L15",
+              "L16",
+              "L17",
+              "L19",
+              "L20",
+              "L21",
+              "L23",
+              "L25",
+              "L27",
+              "L28",
+              "L29",
+              "L31",
+              "L32",
+              "L33",
+              "L35",
+              "L37",
+              "L38",
+              "L39",
+              "L40",
+              "L43",
+              "L45",
+              "L46",
+              "L48"
+            ],
+            "indices": [
+              104,
+              294,
+              972,
+              1177,
+              1273,
+              1434,
+              1505,
+              1670,
+              1753,
+              2233
+            ]
+          }
+        },
+        "score": 101,
+        "possible": 144
+      },
+      "2": {
+        "tasks": {
+          "parcels": {
+            "score": 32,
+            "caught": [
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P08",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P18",
+              "P19",
+              "P20",
+              "P21",
+              "P22",
+              "P26",
+              "P28",
+              "P29",
+              "P31",
+              "P33",
+              "P36",
+              "P37",
+              "P39",
+              "P40",
+              "P41",
+              "P43",
+              "P45",
+              "P46",
+              "P48"
+            ],
+            "indices": [
+              81,
+              522,
+              595,
+              663,
+              954,
+              1111,
+              1385,
+              1388,
+              1477,
+              1629
+            ]
+          },
+          "print": {
+            "score": 32,
+            "caught": [
+              "I01",
+              "I02",
+              "I04",
+              "I05",
+              "I06",
+              "I07",
+              "I09",
+              "I10",
+              "I11",
+              "I12",
+              "I16",
+              "I18",
+              "I19",
+              "I21",
+              "I22",
+              "I23",
+              "I24",
+              "I25",
+              "I26",
+              "I27",
+              "I28",
+              "I29",
+              "I30",
+              "I31",
+              "I34",
+              "I39",
+              "I40",
+              "I42",
+              "I45",
+              "I46",
+              "I47",
+              "I48"
+            ],
+            "indices": [
+              1287,
+              1911,
+              1262,
+              954,
+              1260,
+              2159,
+              2085,
+              1724,
+              1705,
+              2124
+            ]
+          },
+          "rental": {
+            "score": 32,
+            "caught": [
+              "L01",
+              "L03",
+              "L04",
+              "L05",
+              "L07",
+              "L08",
+              "L09",
+              "L10",
+              "L11",
+              "L14",
+              "L15",
+              "L16",
+              "L17",
+              "L19",
+              "L20",
+              "L21",
+              "L23",
+              "L25",
+              "L27",
+              "L29",
+              "L30",
+              "L31",
+              "L32",
+              "L33",
+              "L35",
+              "L40",
+              "L42",
+              "L43",
+              "L44",
+              "L45",
+              "L46",
+              "L48"
+            ],
+            "indices": [
+              294,
+              906,
+              1110,
+              1177,
+              1434,
+              1601,
+              1711,
+              1816,
+              1998,
+              2056
+            ]
+          }
+        },
+        "score": 96,
+        "possible": 144
+      }
+    }
+  },
+  "aggregate": {
+    "standard": {
+      "by_task": {
+        "parcels": 69,
+        "print": 69,
+        "rental": 61
+      },
+      "invalid": 0,
+      "score": 199,
+      "possible": 288
+    },
+    "persona": {
+      "by_task": {
+        "parcels": 67,
+        "print": 65,
+        "rental": 65
+      },
+      "invalid": 0,
+      "score": 197,
+      "possible": 288
+    }
+  }
+}

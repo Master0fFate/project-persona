@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="424" viewBox="0 0 1000 424" role="img" aria-labelledby="title description">
+<title id="title">Faults missed with ten checks per task</title>
+<desc id="description">Cumulative misses over two rounds of 144 faults. Standard 89. Project Persona 91. Lower is better.</desc>
+<rect width="1000" height="424" rx="22" fill="#10192D"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<text x="35" y="46" font-size="24" font-weight="650" fill="#F6F9FF">Faults missed with ten checks per task</text>
+<text x="965" y="45" font-size="16" text-anchor="end" fill="#C5CFE3">Cumulative misses  ·  Two rounds</text>
+<path d="M80 330.0H756" stroke="#293750"/><text x="58" y="335.0" font-size="16" fill="#B5C1D8" text-anchor="end">0</text>
+<path d="M80 270.0H756" stroke="#293750"/><text x="58" y="275.0" font-size="16" fill="#B5C1D8" text-anchor="end">23</text>
+<path d="M80 210.0H756" stroke="#293750"/><text x="58" y="215.0" font-size="16" fill="#B5C1D8" text-anchor="end">46</text>
+<path d="M80 150.0H756" stroke="#293750"/><text x="58" y="155.0" font-size="16" fill="#B5C1D8" text-anchor="end">69</text>
+<path d="M80 90.0H756" stroke="#293750"/><text x="58" y="95.0" font-size="16" fill="#B5C1D8" text-anchor="end">92</text>
+<text x="80" y="373" fill="#D1DBED" font-size="17" text-anchor="middle">Start</text>
+<text x="303" y="373" fill="#D1DBED" font-size="17" text-anchor="middle">Parcels</text>
+<text x="525" y="373" fill="#D1DBED" font-size="17" text-anchor="middle">Print jobs</text>
+<text x="748" y="373" fill="#D1DBED" font-size="17" text-anchor="middle">Rentals</text>
+<polyline points="80,330.0 303,254.35 525,173.48 748,92.61" fill="none" stroke="#84ACFF" stroke-width="4"  stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="330.0" r="6" fill="#84ACFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="303" cy="254.35" r="6" fill="#84ACFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="525" cy="173.48" r="6" fill="#84ACFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="748" cy="92.61" r="6" fill="#84ACFF" stroke="#10192D" stroke-width="2"/>
+<text x="780" y="88.61" font-size="18" fill="#84ACFF" font-weight="600">Project Persona</text>
+<text x="780" y="118.61" font-size="25" fill="#F6F9FF" font-weight="650">91 missed</text>
+<polyline points="80,330.0 303,259.57 525,189.13 748,97.83" fill="none" stroke="#FFD05F" stroke-width="4" stroke-dasharray="7 9" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="80" cy="330.0" r="6" fill="#FFD05F" stroke="#10192D" stroke-width="2"/>
+<circle cx="303" cy="259.57" r="6" fill="#FFD05F" stroke="#10192D" stroke-width="2"/>
+<circle cx="525" cy="189.13" r="6" fill="#FFD05F" stroke="#10192D" stroke-width="2"/>
+<circle cx="748" cy="97.83" r="6" fill="#FFD05F" stroke="#10192D" stroke-width="2"/>
+<text x="780" y="148.61" font-size="18" fill="#FFD05F" font-weight="600">Standard</text>
+<text x="780" y="178.61" font-size="25" fill="#F6F9FF" font-weight="650">89 missed</text>
+</g></svg>

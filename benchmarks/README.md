@@ -40,4 +40,6 @@ This small, synthetic sample measures the contents of QA reports. It does not me
 
 ## Later studies
 
+The [ten-check comparison](selection/README.md) measures which examples expose real output changes. The [larger follow-up](selection/large/README.md) uses three new programs with more interacting rules.
+
 The original five-case study above remains available. The [regression trial](regression/README.md) runs executable tests on faulty versions. The [planning trial](planning/README.md) checks coverage under a limited number of manual cases. The [timing trial](planning/timing/README.md) compares preparation time at matching coverage.

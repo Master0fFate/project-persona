@@ -31,7 +31,7 @@ Each task had 24 faults. Select a score to inspect the submitted indices. Random
 
 Four agents wrote the tasks independently. Another wrote the scorer. We [fixed the skill, tasks, scorer and protocol](https://github.com/Master0fFate/project-persona/commit/7c19daa44fa788f31a0fa5700dcb86039a624b16) before collecting selections. Each fault affects at least one valid input. No two faults in the same task affect exactly the same set of inputs.
 
-We used 16 fresh assistant contexts. All had the same default model, public inputs, working reference, contract and local Python access. Each worked alone. Standard could write its own tools. Project Persona had access to the [regression selector](../../skills/project-persona/references/replay.md). Neither received the faulty versions. We retained the first submission from each assistant and scored both rounds together.
+We used 16 fresh assistant contexts. All had the same default model, public inputs, working reference, contract and local Python access. Each worked alone. Standard could write its own tools. Project Persona had access to the [first regression selector](https://github.com/Master0fFate/project-persona/blob/7c19daa44fa788f31a0fa5700dcb86039a624b16/skills/project-persona/references/replay.md). Neither received the faulty versions. We retained the first submission from each assistant and scored both rounds together.
 
 We also generated executable Python tests for every submission, including Standard. These used the same approved snapshots for a given input. We ran each suite against its original and all 24 changes in separate processes. The results matched the independent scorer. No clean suite failed.
 
@@ -42,6 +42,8 @@ The random reference is a calculation. For each fault with K distinguishing inpu
 The practical target was a gain of at least ten percentage points overall and a higher score in each round. The result did not meet that target. The two rounds use four synthetic programs. They share inputs and faults. Time and tokens were unrestricted. This comparison measures test selection under a fixed replay budget. It does not measure overall software quality, real production failures or statistical significance.
 
 The [earlier test-writing study](../regression/README.md) had different rules. There, both methods caught 70 of 70 changes. We have kept those results separate.
+
+The [next study](large/README.md) keeps the ten-check budget. It uses three new programs and a revised selector that can try mistakes proposed by a domain reviewer.
 
 ## Verify the results
 

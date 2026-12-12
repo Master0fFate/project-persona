@@ -1,19 +1,28 @@
 """Draw the cumulative number of undetected changes from both rounds."""
 from itertools import accumulate
+import argparse
 import json
 from math import ceil
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-data = json.loads((HERE / 'results.json').read_text(encoding='utf-8'))
-tasks = {'returns': 'Returns', 'queue': 'Job queue', 'transit': 'Transit', 'booking': 'Booking'}
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--large", action="store_true")
+if parser.parse_args().large:
+    folder, output = HERE/"large", "large-misses.svg"
+    tasks = {"parcels":"Parcels", "print":"Print jobs", "rental":"Rentals"}
+else:
+    folder, output = HERE, "faults-missed.svg"
+    tasks = {"returns":"Returns", "queue":"Job queue", "transit":"Transit", "booking":"Booking"}
+data = json.loads((folder / "results.json").read_text(encoding="utf-8"))
+per_round = data["runs"]["standard"]["1"]["possible"]
 
 
 def missed(group):
     agg = data['aggregate'][group]
     if agg['invalid']:
         raise ValueError('Check invalid selections before charting.')
-    values = [48 - agg['by_task'][t] for t in tasks]
+    values = [2 * len(data['tasks'][t]['faults']) - agg['by_task'][t] for t in tasks]
     assert sum(values) == agg['possible'] - agg['score']
     return [0, *accumulate(values)]
 
@@ -23,7 +32,7 @@ step = max(1, ceil(max(a[-1], b[-1]) / 4))
 
 
 def x(i):
-    return 80 + 167*i
+    return 80 + round(668*i/len(tasks))
 
 
 def y(v):
@@ -32,7 +41,7 @@ def y(v):
 
 out = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="424" viewBox="0 0 1000 424" role="img" aria-labelledby="title description">
 <title id="title">Faults missed with ten checks per task</title>''',
-       f'<desc id="description">Cumulative misses over two rounds of 96 faults. Standard {a[-1]}. Project Persona {b[-1]}. Lower is better.</desc>',
+       f'<desc id="description">Cumulative misses over two rounds of {per_round} faults. Standard {a[-1]}. Project Persona {b[-1]}. Lower is better.</desc>',
        '''<rect width="1000" height="424" rx="22" fill="#10192D"/>
 <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
 <text x="35" y="46" font-size="24" font-weight="650" fill="#F6F9FF">Faults missed with ten checks per task</text>
@@ -52,4 +61,4 @@ for values, color, label, pattern in [(b,'#84ACFF','Project Persona',''), (a,'#F
     out.append(f'<text x="780" y="{end-4}" font-size="18" fill="{color}" font-weight="600">{label}</text>')
     out.append(f'<text x="780" y="{end+26}" font-size="25" fill="#F6F9FF" font-weight="650">{values[-1]} missed</text>')
 out.append('</g></svg>')
-(HERE.parents[1] / 'docs' / 'faults-missed.svg').write_text('\n'.join(out)+'\n', encoding='utf-8')
+(HERE.parents[1] / 'docs' / output).write_text('\n'.join(out)+'\n', encoding='utf-8')
