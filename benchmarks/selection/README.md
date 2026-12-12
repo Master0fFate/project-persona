@@ -33,7 +33,7 @@ Four agents wrote the tasks independently. Another wrote the scorer. We [fixed t
 
 We used 16 fresh assistant contexts. All had the same default model, public inputs, working reference, contract and local Python access. Each worked alone. Standard could write its own tools. Project Persona had access to the [first regression selector](https://github.com/Master0fFate/project-persona/blob/7c19daa44fa788f31a0fa5700dcb86039a624b16/skills/project-persona/references/replay.md). Neither received the faulty versions. We retained the first submission from each assistant and scored both rounds together.
 
-We also generated executable Python tests for every submission, including Standard. These used the same approved snapshots for a given input. We ran each suite against its original and all 24 changes in separate processes. The results matched the independent scorer. No clean suite failed.
+We also generated executable Python tests for every submission, including Standard. These used the same approved snapshots for a given input. We ran each suite against the approved module and all 24 changes in separate processes. The results matched the independent scorer. No clean suite failed.
 
 The random reference is a calculation. For each fault with K distinguishing inputs in a pool of N, the chance of a miss is C(N−K, 10) / C(N, 10). Add the detection probabilities to get the expected count.
 

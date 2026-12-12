@@ -36,9 +36,9 @@ Each suite runs on the approved module first. The scorer loads one altered modul
 
 ### Scorer verification
 
-The first grader misclassified assertions inside helper functions. A Python subtest can catch an assertion before its traceback reaches the calling test method. This caused 284 inconclusive runs. We reproduced the error with a small [test of the grader](test_score.py), corrected the caller check and reran all 12 original suites. The scoring rules and submissions stayed the same.
+The first grader misclassified assertions inside helper functions. A Python subtest can catch an assertion before its traceback reaches the calling test method. This caused 284 inconclusive runs. We reproduced the error with a small [test of the grader](test_score.py), corrected the caller check and reran all 12 submitted suites. The scoring rules and submissions stayed the same.
 
-An [independent replay](replay.py) used Python's standard unittest result object. It confirmed the corrected scores for every submission. Both sides produced assertion failures on all 216 changed versions. Ten Project Persona runs also produced a `KeyError` when a dispatch decision omitted an expected field. Under the original rules, those ten results were inconclusive and earned no credit. See the [assertion and error counts](unittest.json).
+An [independent replay](replay.py) used Python's standard unittest result object. It confirmed the corrected scores for every submission. Both sides produced assertion failures on all 216 changed versions. Ten Project Persona runs also produced a `KeyError` when a dispatch decision omitted an expected field. Under the scoring rules, those ten results were inconclusive and earned no credit. See the [assertion and error counts](unittest.json).
 
 ## Repair check
 
@@ -46,18 +46,18 @@ We changed the test-writing guidance to check that a field exists before reading
 
 We applied the field check to disposable copies of both affected suites. The [repair script](recheck.py) replaces direct field reads in equality checks with a lookup that returns a unique sentinel when a key is absent. A missing field now fails the assertion with a comparison result. Expected values, inputs and the implementation stay fixed.
 
-| Dispatch suite | Original | After repair |
+| Dispatch suite | As submitted | After repair |
 |---|---:|---:|
 | First run | 35/36 | 36/36 |
 | Second run | 27/36 | 36/36 |
 
-Both copies also passed on the original module. This is a development check on known failures. It does not replace the results from new assistants or demonstrate a lead over Standard.
+Both copies also passed on the unchanged module. This is a development check on known failures. It does not replace the results from new assistants or demonstrate a lead over Standard.
 
 ## What this means
 
 The tests protect a known reference against later changes. A snapshot can preserve an existing error. A person still needs to check important results against the business rules. Three synthetic functions cannot establish a general quality or reliability improvement. The two rounds reuse the same faults.
 
-In the [original experiment](../regression/README.md), both methods detected 70 of 70 changes. The new comparison supplies an explicit input dictionary and permits saved results from an approved version. The [first](../selection/README.md) and [second](../selection/large/README.md) ten-check studies measure selection from existing examples. They have separate results.
+In the [test-writing study](../regression/README.md), both methods detected 70 of 70 changes. The new comparison supplies an explicit input dictionary and permits saved results from an approved version. The [first](../selection/README.md) and [second](../selection/large/README.md) ten-check studies measure selection from existing examples. They have separate results.
 
 ## Reproduce the scores
 

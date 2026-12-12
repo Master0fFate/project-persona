@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="476" viewBox="0 0 1000 476" role="img" aria-labelledby="title description">
+<title id="title">Fault detections over time</title>
+<desc id="description">Project Persona recorded 564 detections in 85.5 seconds. Standard recorded 524 detections in 133.3 seconds. Cumulative detections over three runs of the same 240 faults.</desc>
+<rect width="100%" height="100%" fill="#10192D" rx="20"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<text x="32" y="47" fill="#F5F8FF" font-size="27" font-weight="650" text-anchor="start">Fault detections over time</text>
+<text x="966" y="46" fill="#C5D2E8" font-size="18" font-weight="400" text-anchor="end">7 programs  ·  70 checks per run  ·  3 runs</text>
+<path d="M73 380.0H713" stroke="#344561"/>
+<text x="59" y="386.0" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">0</text>
+<path d="M73 333.5H713" stroke="#344561"/>
+<text x="59" y="339.5" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">120</text>
+<path d="M73 287.0H713" stroke="#344561"/>
+<text x="59" y="293.0" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">240</text>
+<path d="M73 240.5H713" stroke="#344561"/>
+<text x="59" y="246.5" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">360</text>
+<path d="M73 194.0H713" stroke="#344561"/>
+<text x="59" y="200.0" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">480</text>
+<path d="M73 147.5H713" stroke="#344561"/>
+<text x="59" y="153.5" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">600</text>
+<path d="M73 101.0H713" stroke="#344561"/>
+<text x="59" y="107.0" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="end">720</text>
+<path d="M73.0 101V380" stroke="#26364F"/>
+<text x="73.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">0</text>
+<path d="M201.0 101V380" stroke="#26364F"/>
+<text x="201.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">30</text>
+<path d="M329.0 101V380" stroke="#26364F"/>
+<text x="329.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">60</text>
+<path d="M457.0 101V380" stroke="#26364F"/>
+<text x="457.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">90</text>
+<path d="M585.0 101V380" stroke="#26364F"/>
+<text x="585.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">120</text>
+<path d="M713.0 101V380" stroke="#26364F"/>
+<text x="713.0" y="410" fill="#C5D2E8" font-size="17" font-weight="400" text-anchor="middle">150</text>
+<text x="393" y="448" fill="#C5D2E8" font-size="18" font-weight="400" text-anchor="middle">Time to choose checks (seconds)</text>
+<path d="M745 100V380" stroke="#344561"/>
+<polyline points="73.0,380.0 197.23,307.15 315.69,234.3 437.86,161.45" fill="none" stroke="#8DBBFF" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="197.23" cy="307.15" r="7" fill="#8DBBFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="315.69" cy="234.3" r="7" fill="#8DBBFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="437.86" cy="161.45" r="7" fill="#8DBBFF" stroke="#10192D" stroke-width="2"/>
+<circle cx="778" cy="121" r="7" fill="#8DBBFF" stroke="#10192D" stroke-width="2"/>
+<text x="796" y="127" fill="#8DBBFF" font-size="19" font-weight="650" text-anchor="start">Project Persona</text>
+<text x="769" y="170" fill="#F5F8FF" font-size="25" font-weight="650" text-anchor="start">564 detections</text>
+<text x="770" y="201" fill="#C5D2E8" font-size="20" font-weight="400" text-anchor="start">85.5 seconds</text>
+<polyline points="73.0,380.0 233.77,309.48 400.75,245.93 641.93,176.95" fill="none" stroke="#FFD065" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 8"/>
+<path d="M233.77 300.48l9 9-9 9-9-9Z" fill="#FFD065" stroke="#10192D" stroke-width="2"/>
+<path d="M400.75 236.93l9 9-9 9-9-9Z" fill="#FFD065" stroke="#10192D" stroke-width="2"/>
+<path d="M641.93 167.95l9 9-9 9-9-9Z" fill="#FFD065" stroke="#10192D" stroke-width="2"/>
+<path d="M778 264l9 9-9 9-9-9Z" fill="#FFD065" stroke="#10192D" stroke-width="2"/>
+<text x="796" y="279" fill="#FFD065" font-size="19" font-weight="650" text-anchor="start">Standard</text>
+<text x="769" y="322" fill="#F5F8FF" font-size="25" font-weight="650" text-anchor="start">524 detections</text>
+<text x="770" y="353" fill="#C5D2E8" font-size="20" font-weight="400" text-anchor="start">133.3 seconds</text>
+</g></svg>

@@ -37,6 +37,6 @@ python3 benchmarks/planning/timing/verify.py
 python3 benchmarks/planning/timing/chart.py
 ```
 
-The verifier checks each plan against its recorded hash and the task constraints. It recalculates all pair counts independently, reconstructs the durations from monotonic timestamps and checks them against the first-round archive. It cannot authenticate the original clock or recreate past latency.
+The verifier checks each plan against its recorded hash and the task constraints. It recalculates all pair counts independently, reconstructs the durations from monotonic timestamps and checks them against the first-round archive. It cannot authenticate the clock or recreate past latency.
 
 [Prompt and procedure](protocol.md) · [Task files](../cases) · [Receipts and plans](submissions) · [Computed results](results.json) · [First round](first-run.json)

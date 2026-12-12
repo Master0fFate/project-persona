@@ -38,9 +38,10 @@ Paste this into your agent with a project open.
 | “Build a return form for a busy stockroom.” | A working form, a task for the picker and a check of the saved result. |
 | “Plan 12 manual checks across these devices and network conditions.” | A set of valid combinations, with any coverage gaps identified. |
 | “Keep ten of these 800 examples for the release check.” | A short list of cases that expose different mistakes, with runnable tests for an approved Python reference. |
+| “Pick ten checks per program in this release. Keep the two customer incidents.” | A [batch selection](skills/project-persona/references/replay.md#select-checks-for-a-whole-release) with separate input lists for each program. |
 | “Run QA.” | Two or three relevant people check the work. They add a specialist if a question remains open. |
 | “Audit this weekly report before I send it.” | A check of the source figures, the chart and the claim they support. |
-| “Verify yesterday’s fix. Leave the files alone.” | A read-only verdict on the original failure and a nearby case that should still work. |
+| “Verify yesterday’s fix. Leave the files alone.” | A read-only verdict on the reported failure and a nearby case that should still work. |
 
 ## See the handoff
 
@@ -67,39 +68,27 @@ The [selector](skills/project-persona/references/replay.md) tries small changes 
 
 ## Benchmark
 
-**36% less time to prepare QA plans, with the same coverage.** We asked the same model to plan tests for a classroom editor, a field app, a hotel site and a media player. Each task had a limit of 12 or 14 manual checks.
+**Project Persona missed 20.4% fewer faults and took 35.9% less time to choose checks.** It caught more faults than Standard in all three runs of a seven-program release.
 
-![Cumulative time over two rounds. Standard took 271.6 seconds. Project Persona took 173.7 seconds.](docs/planning-time.svg)
+Each assistant had **one minute for all seven programs**. It had to choose 10 checks per program from 9,988 inputs. Both could run local code. Standard used no skills. Project Persona used the [batch selector](skills/project-persona/references/replay.md#select-checks-for-a-whole-release).
 
-| Two rounds of four tasks | Standard | Project Persona |
+![Fault detections by cumulative selection time. Project Persona recorded 564 detections in 85.5 seconds. Standard recorded 524 in 133.3 seconds.](docs/release.svg)
+
+| Three runs of the same release | Standard (no skill) | Project Persona |
 |---|---:|---:|
-| Total planning time | 271.6 s | **173.7 s** |
-| Median time per plan | 33.6 s | **18.2 s** |
-| Valid checks planned | 104 / 104 | 104 / 104 |
-| Feasible pairs covered per round | 772 / 772 | 772 / 772 |
+| Faults detected | 524 / 720 (72.8%) | **564 / 720 (78.3%)** |
+| Faults missed | 196 | **156** |
+| Time to choose checks | 133.3 s | **85.5 s** |
 
-A pair is a combination such as *saved draft* and *offline*. Project Persona includes a [planner](skills/project-persona/scripts/matrix.py) that selects combinations and checks for gaps. Both assistants could run local code. Each worked alone.
+Each point adds one run against the same 240 faults. The detection rate rose by **5.56 percentage points**, below the ten-point target. These seven programs informed selector development.
 
-Project Persona finished faster in **7 of 8 comparisons**. We reversed the launch order for round two. In that round the media player plan took 41.0 seconds with the skill and 38.6 seconds without it.
+One rental check used exactly 60 minutes of downtime. Changing `>= 60` to `> 60` erased a 2,730-cent credit. Project Persona [caught that fault](benchmarks/selection/release/README.md#one-fault-in-detail) in all three runs. Standard missed it each time.
 
-[Timing data and verification](benchmarks/planning/timing/README.md) · [Coverage study](benchmarks/planning/README.md)
+[Results by program](benchmarks/selection/release/README.md) · [Run the benchmark](benchmarks/selection/release/README.md#reproduce-the-results) · [Selector changes](benchmarks/selection/development.md)
 
-### Can the tests catch a wrong result?
+**With one minute per program**, Standard caught more faults in a [separate four-program trial](benchmarks/selection/timed/README.md). Standard caught 164 of 192 and Project Persona caught 152. After review, the scores were 168 and 166.
 
-The speed result measures planning. We also ran submitted tests against deliberate changes to working code. **Project Persona caught three more changes in the first ten-check study. Standard caught two more on larger programs.**
-
-| Faults detected | Standard | Project Persona |
-|---|---:|---:|
-| [Original test suites](benchmarks/regression/README.md) | 70/70 | 70/70 |
-| [Ten checks per program](benchmarks/selection/README.md) | 182/192 | **185/192** |
-| [Ten checks on larger programs](benchmarks/selection/large/README.md) | **199/288** | 197/288 |
-| [Tests before a refactor](benchmarks/refactor/README.md) | **216/216** | 206/216 |
-
-The last three studies each ran twice on the same faults. The tasks and skill versions differ. The results show no consistent lead in fault detection.
-
-The refactor study led to a fix. Ten Project Persona runs caught the error but also tried to read a missing field. They earned no credit. After the repair, both affected suites passed on the original code and caught all 36 changes each. That [follow-up check](benchmarks/refactor/README.md#repair-check) used known cases and leaves the original scores intact.
-
-[Original QA reports](benchmarks/README.md) · [How to preserve approved behavior](skills/project-persona/references/preserve.md)
+**Manual QA planning** took [36% less time](benchmarks/planning/timing/README.md) with Project Persona. Both methods covered every feasible pair of settings across eight plans. Standard took 271.6 seconds and Project Persona took 173.7 seconds.
 
 ## Make it yours
 

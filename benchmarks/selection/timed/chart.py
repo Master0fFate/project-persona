@@ -1,4 +1,4 @@
-"""Draw the first ten checks per task, with one time and one count per submission."""
+"""Draw elapsed selection time and detections, one point per completed submission."""
 import argparse
 import json
 from math import ceil
@@ -25,9 +25,21 @@ def points(rows, arm):
     return data
 
 
-def graphic(result):
-    rows = result['tasks']
-    require([row['task'] for row in rows] == list(TASKS), 'Different task order')
+def graphic(result, release=False):
+    if release:
+        rows = result['rounds']
+        require([row['run'] for row in rows] == [1, 2, 3], 'Different run order')
+        title = 'Fault detections over time'
+        subtitle = '7 programs  ·  70 checks per run  ·  3 runs'
+        note = 'Cumulative detections over three runs of the same 240 faults.'
+        unit = 'detections'
+    else:
+        rows = result['tasks']
+        require([row['task'] for row in rows] == list(TASKS), 'Different task order')
+        title = 'Faults caught over time'
+        subtitle = 'First selection  ·  10 checks per program'
+        note = 'Cumulative totals for rail, stock, streaming and water.'
+        unit = 'faults'
     traces = {arm: points(rows, arm) for arm in SERIES}
     longest = max(trace[-1][0] for trace in traces.values())
     step = max(5, 5*ceil(longest/25))
@@ -42,10 +54,13 @@ def graphic(result):
 
     description = ' '.join(f'{name} caught {traces[arm][-1][1]} faults in {traces[arm][-1][0]:.1f} seconds.'
                            for arm, (name, _) in SERIES.items())
+    if release:
+        description = ' '.join(f'{name} recorded {traces[arm][-1][1]} detections '
+                               f'in {traces[arm][-1][0]:.1f} seconds.' for arm, (name, _) in SERIES.items())
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
            f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">',
-           '<title id="title">Faults caught over time</title>',
-           f'<desc id="description">{escape(description)} Cumulative totals for rail, stock, streaming and water.</desc>',
+           f'<title id="title">{title}</title>',
+           f'<desc id="description">{escape(description)} {note}</desc>',
            f'<rect width="100%" height="100%" fill="{BACKGROUND}" rx="20"/>',
            '<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">']
 
@@ -53,9 +68,9 @@ def graphic(result):
         out.append(f'<text x="{px}" y="{py}" fill="{color}" font-size="{size}" '
                    f'font-weight="{weight}" text-anchor="{align}">{escape(str(value))}</text>')
 
-    label(32, 47, 'Faults caught over time', 27, '#F5F8FF', 650)
-    label(966, 46, 'First selection  ·  10 checks per program', 18, align='end')
-    for count in range(0, result['possible'] + 1, 48):
+    label(32, 47, title, 27, '#F5F8FF', 650)
+    label(966, 46, subtitle, 18, align='end')
+    for count in range(0, result['possible'] + 1, 120 if release else 48):
         py = y(count)
         out.append(f'<path d="M{left} {py}H{right}" stroke="#344561"/>')
         label(left-14, py+6, count, align='end')
@@ -84,16 +99,13 @@ def graphic(result):
         offset = 127 if arm == 'persona' else 279
         marker(778, offset-6)
         label(796, offset, name, 19, color, 650)
-        label(769, offset+43, f'{trace[-1][1]} faults', 30, '#F5F8FF', 650)
+        label(769, offset+43, f'{trace[-1][1]} {unit}', 25 if release else 30, '#F5F8FF', 650)
         label(770, offset+74, f'{trace[-1][0]:.1f} seconds', 20)
     out.append('</g></svg>')
     return '\n'.join(out) + '\n'
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true', help='fail if the published graph differs')
-    args = parser.parse_args()
+def first_selection():
     result = json.loads((HERE / 'results.json').read_text(encoding='utf-8'))['first']
     for task in result['tasks']:
         for arm in SERIES:
@@ -101,8 +113,35 @@ if __name__ == '__main__':
             require('error' not in row, 'Invalid submission')
             ns = elapsed(HERE / 'submissions' / row['id'])['first']
             require(ns == row['elapsed_ns'] and row['score'] == len(set(row['caught'])), 'Invalid point')
-    svg = graphic(result)
+    return result
+
+
+def whole_release():
+    from hashlib import sha256
+    root = HERE.parent / 'release'
+    result = json.loads((root / 'results.json').read_text(encoding='utf-8'))
+    require(result['valid'], 'Invalid submission')
+    for run in result['rounds']:
+        for arm in SERIES:
+            row = run[arm]
+            folder = root / 'submissions' / row['id']
+            record = json.loads((folder / 'receipt.json').read_text())
+            require(sha256((folder / 'selection.json').read_bytes()).hexdigest() == record['sha256'],
+                    'Changed selection')
+            ns = record['end_ns'] - record['start_ns']
+            total = sum(len(set(task['caught'])) for task in row['tasks'].values())
+            require(ns == row['elapsed_ns'] and total == row['score'], 'Invalid point')
+    return result
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true', help='fail if the published graph differs')
+    parser.add_argument('--release', action='store_true', help='draw cumulative runs of seven programs')
+    args = parser.parse_args()
+    output = OUTPUT.with_name('release.svg') if args.release else OUTPUT
+    svg = graphic(whole_release() if args.release else first_selection(), args.release)
     if args.check:
-        require(OUTPUT.read_text(encoding='utf-8') == svg, 'Chart differs from results')
+        require(output.read_text(encoding='utf-8') == svg, 'Chart differs from results')
     else:
-        OUTPUT.write_text(svg, encoding='utf-8')
+        output.write_text(svg, encoding='utf-8')
